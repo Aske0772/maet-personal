@@ -21,10 +21,13 @@ const groupByCategory = (lines) =>
 // holds everything about the dish. mode: 'add' (from the deck), 'edit' (from the week)
 // or 'side' (a tilbehør on its own; it follows `parent`, its main course, in days and people).
 export function DishDetail({
-  data, recipe, item, mode, prefs, plan, week = {}, saved, onToggleSave, onConfirm, onReplace, onRemove, onClose,
-  parent = null, chosen = false, onSides = () => {}, onToggleSide, sharedStaples, onToggleSharedStaple
+  data, recipe, item, mode, prefs, plan, week = {}, onToggleSave, onConfirm, onReplace, onRemove, onClose,
+  parent = null, chosen = false, onSides = () => {}, onToggleSide, sharedStaples, onToggleSharedStaple,
+  onEdit, onNewSide, onAttach
 }) {
   const asSide = mode === 'side';
+  const saved = (prefs.saved ?? []).includes(recipe.id);
+  const [attaching, setAttaching] = useState(false);
   const [days, setDays] = useState(item?.days ?? parent?.days ?? 1);
   const [people, setPeople] = useState(item?.people ?? parent?.people ?? prefs.people);
   const [ownStaples, setStaples] = useState(item?.staples ?? []);
@@ -48,7 +51,7 @@ export function DishDetail({
   pickingRef.current = picking;
   // A layer over the dish (the side picker or a side) takes Escape first.
   const layerRef = useRef(false);
-  layerRef.current = sidePicker || sideOpen != null;
+  layerRef.current = sidePicker || sideOpen != null || attaching;
   // The button that opened the picker. The rest of the view is inert while the
   // picker is open, so focus goes back here once it closes.
   const pickerOpener = useRef(null);
@@ -101,7 +104,7 @@ export function DishDetail({
   const toggleStaple = (id) => (onToggleSharedStaple
     ? onToggleSharedStaple(id)
     : setStaples((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id])));
-  const add = () => onConfirm({ days, people, staples, day, sides });
+  const add = () => onConfirm({ days, people, staples, day, sides: sides.filter((id) => recipeById(data)[id]) });
   // Where the dish lands as things stand, shown before anything is picked.
   const shownDay = day ?? layoutWeek([...plan.filter((p) => p.id !== item?.id), { id: '_', days }]).starts._ ?? null;
 
@@ -118,24 +121,30 @@ export function DishDetail({
         <button ref={closeRef} type="button" className="glass-btn" aria-label="Luk" onClick={onClose}>
           <X size={20} />
         </button>
-        {!asSide && (
+        {recipe.own ? onEdit && (
+          <button type="button" className="glass-btn wide-text own-bar-btn" onClick={() => onEdit(recipe.id)}>Redigér</button>
+        ) : onToggleSave && (
           <button
             type="button" className={`glass-btn ${saved ? 'is-saved' : ''}`} aria-pressed={saved}
-            aria-label={saved ? 'Fjern fra gemte' : 'Gem retten'} onClick={onToggleSave}
+            aria-label={saved ? 'Fjern fra gemte' : asSide ? 'Gem tilbehøret' : 'Gem retten'} onClick={() => onToggleSave(recipe.id)}
           >
             <Heart size={20} fill={saved ? 'currentColor' : 'none'} />
           </button>
         )}
       </div>
 
-      <div className="glass-panel" inert={picking || sidePicker || sideOpen ? '' : undefined}>
-        {asSide && <p className="detail-kicker">Tilbehør{parent ? ` til ${parent.title}` : ''}</p>}
+      <div className="glass-panel" inert={picking || sidePicker || sideOpen || attaching ? '' : undefined}>
+        {(asSide || recipe.own) && (
+          <p className="detail-kicker">
+            {asSide ? (recipe.own ? 'Mit tilbehør' : 'Tilbehør') : 'Min ret'}{asSide && parent?.title ? ` til ${parent.title}` : ''}
+          </p>
+        )}
         <h2 className="detail-title">{recipe.title}</h2>
-        <p className="detail-blurb">{recipe.blurb}</p>
+        {recipe.blurb && <p className="detail-blurb">{recipe.blurb}</p>}
         <div className="detail-chips">
           <span className="glass-chip">{DIET_LABEL[recipe.diet]}</span>
-          <span className="glass-chip"><Clock size={14} /> {recipe.minutes} min</span>
-          <span className="glass-chip"><Tag size={14} /> {own.onOffer} af {own.bought} på tilbud</span>
+          {recipe.minutes != null && <span className="glass-chip"><Clock size={14} /> {recipe.minutes} min</span>}
+          {own.bought > 0 && <span className="glass-chip"><Tag size={14} /> {own.onOffer} af {own.bought} på tilbud</span>}
           {asSide && <span className="glass-chip">{people} pers. · {days} {days === 1 ? 'dag' : 'dage'}</span>}
         </div>
 
@@ -262,10 +271,14 @@ export function DishDetail({
           </div>
         ) : (
           <div role="tabpanel">
-            <ol className="detail-steps">
-              {recipe.steps.map((s, i) => <li key={i}>{s}</li>)}
-            </ol>
-            {sideRecipes.map((r) => (
+            {recipe.steps.length > 0 ? (
+              <ol className="detail-steps">
+                {recipe.steps.map((s, i) => <li key={i}>{s}</li>)}
+              </ol>
+            ) : (
+              <p className="ing-group-hint">Ingen fremgangsmåde skrevet. Tryk Redigér for at tilføje en.</p>
+            )}
+            {sideRecipes.filter((r) => r.steps.length > 0).map((r) => (
               <section key={r.id} className="detail-side-steps">
                 <h3 className="ing-group-title">Tilbehør · {r.title}</h3>
                 <ol className="detail-steps">
@@ -283,8 +296,14 @@ export function DishDetail({
         )}
       </div>
 
-      <div className="detail-actions" inert={picking || sidePicker || sideOpen ? '' : undefined}>
-        {asSide ? (
+      <div className="detail-actions" inert={picking || sidePicker || sideOpen || attaching ? '' : undefined}>
+        {asSide && !onToggleSide ? (
+          plan.length > 0 && onAttach ? (
+            <button type="button" className="primary wide" onClick={() => setAttaching(true)}>Tilføj til en ret i ugen</button>
+          ) : (
+            <p className="detail-hint">Åbn en ret og tryk Tilføj tilbehør for at bruge det.</p>
+          )
+        ) : asSide ? (
           <button type="button" className="primary wide" onClick={onToggleSide}>
             {chosen ? 'Fjern fra retten' : `Tilføj til retten${parent?.added == null ? '' : parent.added < 0.5 ? ' · ingen merpris' : ` · +${kr(parent.added)}`}`}
           </button>
@@ -310,10 +329,15 @@ export function DishDetail({
         <SidePicker
           data={data} recipe={recipe} chosen={sides} people={people} days={days} prefs={prefs} atHome={priceOpts.atHome}
           onOpen={(r, added) => setSideOpen({ ...r, added })} onClose={() => setSidePicker(false)}
+          onNew={onNewSide && (() => onNewSide((id) => { setSides([...sides, id]); setSidePicker(false); }))}
         />
       )}
-      {sideOpen && (
+      {attaching && (
+        <AttachPicker data={data} side={recipe} plan={plan} onPick={onAttach} onCancel={() => setAttaching(false)} />
+      )}
+      {sideOpen && recipeById(data)[sideOpen.id] && (
         <DishDetail
+          onToggleSave={onToggleSave} onEdit={onEdit}
           data={data} recipe={recipeById(data)[sideOpen.id]} mode="side" prefs={prefs} plan={plan} week={week}
           parent={{ title: recipe.title, days, people, added: sideOpen.added }} chosen={sides.includes(sideOpen.id)}
           sharedStaples={staples} onToggleSharedStaple={toggleStaple}
@@ -333,11 +357,14 @@ export function DishDetail({
 }
 
 // Tilbehør to add to the dish: every side that fits, best first, two to a row.
-function SidePicker({ data, recipe, chosen, people, days, prefs, atHome, onOpen, onClose }) {
-  const options = useMemo(
-    () => sideOptions(data, recipe, chosen, { people, days, stores: prefs.stores, atHome }),
-    [data, recipe, chosen, people, days, prefs.stores, atHome]
-  );
+function SidePicker({ data, recipe, chosen, people, days, prefs, atHome, onOpen, onNew, onClose }) {
+  // Your own and the ones you saved come first, then what fits the dish best.
+  const options = useMemo(() => {
+    const first = (r) => (r.own ? 0 : (prefs.saved ?? []).includes(r.id) ? 1 : 2);
+    return sideOptions(data, recipe, chosen, { people, days, stores: prefs.stores, atHome })
+      .map((o, i) => ({ ...o, i }))
+      .sort((a, b) => first(a.recipe) - first(b.recipe) || a.i - b.i);
+  }, [data, recipe, chosen, people, days, prefs.stores, prefs.saved, atHome]);
   const ref = useRef(null);
   useEffect(() => {
     ref.current?.querySelector('button')?.focus();
@@ -351,6 +378,14 @@ function SidePicker({ data, recipe, chosen, people, days, prefs, atHome, onOpen,
         <h3 className="replace-title">Tilføj tilbehør</h3>
         <p className="replace-sub">Til {recipe.title}, {people} pers. Prisen er det, tilbehøret lægger oveni.</p>
         <ul className="sides-grid sides-grid--pick" ref={ref}>
+          {onNew && (
+            <li>
+              <button type="button" className="side-add side-add--pick" onClick={onNew}>
+                <Plus size={20} />
+                <span>Lav dit eget</span>
+              </button>
+            </li>
+          )}
           {options.map(({ recipe: r, added }) => (
             <li key={r.id}>
               <button type="button" className="side-tile side-tile--pick" onClick={() => onOpen(r, added)}>
@@ -366,6 +401,50 @@ function SidePicker({ data, recipe, chosen, people, days, prefs, atHome, onOpen,
           ))}
         </ul>
         <button type="button" className="glass-btn wide-text replace-cancel" onClick={onClose}>Luk</button>
+      </div>
+    </div>
+  );
+}
+
+// A tilbehør opened on its own (from Gemte): which dish in the week it goes with.
+function AttachPicker({ data, side, plan, onPick, onCancel }) {
+  const recipes = recipeById(data);
+  const ref = useRef(null);
+  useEffect(() => {
+    ref.current?.querySelector('button')?.focus();
+    const onKey = (e) => { if (e.key === 'Escape') onCancel(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onCancel]);
+  const { starts } = layoutWeek(plan);
+  return (
+    <div className="replace-backdrop" onClick={onCancel}>
+      <div className="replace-sheet" role="dialog" aria-modal="true" aria-label="Tilføj til en ret" onClick={(e) => e.stopPropagation()}>
+        <h3 className="replace-title">Hvilken ret skal den med til?</h3>
+        <p className="replace-sub">{side.title} følger rettens aften og personer.</p>
+        <ul className="week-list" ref={ref}>
+          {plan.map((item) => {
+            const main = recipes[item.recipeId];
+            if (!main) return null;
+            const has = (item.sides ?? []).includes(side.id);
+            return (
+              <li key={item.id}>
+                <button type="button" className="week-item" disabled={has} onClick={() => onPick(item.id)}>
+                  <DishArt recipe={main} className="week-bg" />
+                  <span className="week-shade" aria-hidden="true" />
+                  <span className="week-text">
+                    <span className="week-title">{main.title}</span>
+                    <span className="muted small">
+                      {starts[item.id] != null ? DAY_NAMES[starts[item.id]] : 'Ikke plads i ugen'} · {item.people} pers.
+                    </span>
+                  </span>
+                  {has && <span className="replace-diff">Har den</span>}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        <button type="button" className="glass-btn wide-text replace-cancel" onClick={onCancel}>Annuller</button>
       </div>
     </div>
   );
@@ -491,7 +570,7 @@ function DayPicker({ day, days, onChange }) {
 }
 
 // Compact −/+ pill, like the "30 mins / 180° / Oven" pills in the panel.
-function Counter({ label, value, min = 1, max, onChange }) {
+export function Counter({ label, value, min = 1, max, onChange }) {
   return (
     <div className="counter">
       <span className="counter-label">{label}</span>

@@ -8,7 +8,7 @@ import { useHoldDrag } from '../lib/useHoldDrag.js';
 
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide, onMove, onSuggest, onSwipe, onBudget, week = {} }) {
+export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide, onMove, onSuggest, onSwipe, onFree = onSwipe, onNew, onBudget, week = {} }) {
   const recipes = Object.fromEntries(data.recipes.map((r) => [r.id, r]));
   const { starts, unplaced } = layoutWeek(plan);
   const placed = plan.filter((p) => starts[p.id] != null);
@@ -126,6 +126,7 @@ export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide
         <div className="empty">
           <p>Ingen retter endnu.</p>
           <button type="button" className="primary" onClick={onSwipe}>Find ugens retter</button>
+          {onNew && <button type="button" className="secondary" onClick={onNew}>Lav din egen ret</button>}
         </div>
       ) : (
         <>
@@ -151,7 +152,7 @@ export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide
               </div>
             ))}
             {taken.map((on, i) => !on && (
-              <button key={`free-${i}`} type="button" className="week-free" style={{ gridRow: i + 1 }} onClick={onSwipe}>
+              <button key={`free-${i}`} type="button" className="week-free" style={{ gridRow: i + 1 }} onClick={() => onFree(i)} aria-label={`${DAY_NAMES[i]}: ledig aften. Find eller lav en ret.`}>
                 Ledig aften
               </button>
             ))}

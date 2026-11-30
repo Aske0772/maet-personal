@@ -241,6 +241,29 @@ ul, ol { margin: 0; padding: 0; }
 }
 .saved-price small { font-family: var(--body); font-size: 11px; font-weight: 500; letter-spacing: 0; opacity: 0.85; }
 @media (prefers-reduced-motion: reduce) { .saved-tile { transition: none; } }
+/* Gemte's four categories, and a category opened. */
+.saved-tile--cat { aspect-ratio: 1; }
+.saved-cat { font-family: var(--display); font-size: 21px; font-weight: 750; line-height: 1.05; letter-spacing: -0.02em; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35); }
+.saved-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.saved-head h2 { font-family: var(--display); font-size: 22px; font-weight: 750; letter-spacing: -0.02em; }
+.saved-back { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); }
+.saved-back svg { transform: rotate(180deg); }
+.saved-new {
+  width: 100%; aspect-ratio: 3 / 4; border-radius: 22px; border: 1.5px dashed var(--line); color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 650;
+}
+.saved-new:active { transform: scale(0.97); }
+/* Choices on a free evening. */
+.choice-list { display: flex; flex-direction: column; gap: 8px; }
+.choice {
+  min-height: 60px; padding: 10px 16px; border-radius: 18px; background: var(--surface-2); text-align: left;
+  display: flex; flex-direction: column; justify-content: center; gap: 2px;
+}
+.choice strong { font-size: 16px; font-weight: 700; }
+.choice span { font-size: 13px; color: var(--muted); }
+.choice:active { transform: scale(0.98); }
+.side-add--pick { aspect-ratio: 3 / 4; }
+.week-item:disabled { opacity: 0.55; }
 
 /* Generated dish art */
 .dish-art { display: block; width: 100%; object-fit: cover; }
@@ -381,6 +404,49 @@ ul, ol { margin: 0; padding: 0; }
   width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 6px; color: #fff; font-size: 14px; font-weight: 650; border: 1.5px dashed rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.06);
 }
+/* Mine retter: the editor for your own dish, in the dish view's glass. */
+.own-editor { z-index: 40; }
+.own-title {
+  width: 100%; padding: 4px 0 8px; background: none; border: 0; border-bottom: 1.5px solid rgba(255, 255, 255, 0.35); border-radius: 0;
+  color: #fff; font-family: var(--display); font-size: 28px; font-weight: 750; letter-spacing: -0.02em; line-height: 1.1;
+}
+.own-title::placeholder, .own-search::placeholder, .own-method::placeholder { color: rgba(255, 255, 255, 0.55); }
+.own-title:focus-visible { outline: none; border-bottom-color: var(--accent-on-photo); }
+.own-price { justify-content: space-between; }
+.own-search, .own-method {
+  width: 100%; padding: 0 16px; border-radius: 999px; color: #fff; font: inherit; font-size: 16px;
+  background: rgba(255, 255, 255, 0.1); border: 1px solid var(--glass-border);
+}
+.own-search { height: 46px; }
+.own-method { padding: 12px 16px; border-radius: 16px; line-height: 1.45; resize: vertical; }
+.own-search:focus-visible, .own-method:focus-visible { outline: 2px solid var(--accent-on-photo); outline-offset: 2px; }
+.own-hits { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.own-hit {
+  width: 100%; min-height: 44px; padding: 0 14px; border-radius: 14px; display: flex; align-items: center; gap: 10px;
+  color: #fff; text-align: left; font-weight: 600; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--glass-border);
+}
+.own-hit > span:first-child { flex: 1; min-width: 0; }
+.own-hit-note { font-size: 12px; font-weight: 500; opacity: 0.7; }
+.own-hit:disabled { opacity: 0.55; }
+.own-hit--free { font-weight: 500; font-size: 14px; border-style: dashed; background: none; padding-top: 8px; padding-bottom: 8px; }
+.own-item { gap: 8px; min-height: 0; }
+.own-item .box-name { padding-right: 26px; }
+.own-remove {
+  position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  color: #fff; background: rgba(255, 255, 255, 0.14);
+}
+.own-qty {
+  margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 3px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.own-qty button { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+.own-qty button:active { background: rgba(255, 255, 255, 0.16); }
+.own-qty button:disabled { opacity: 0.3; }
+.own-unit { align-self: flex-start; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; border: 1px solid var(--glass-border); }
+.glass-btn.own-bar-btn { height: 42px; padding: 0 16px; font-size: 14px; }
+.own-editor .glass-panel { margin-top: 8px; min-height: calc(100dvh - 176px); }
+.detail .primary.own-delete { background: #d33a1f; color: #fff; }
+.detail .primary:disabled { opacity: 0.55; }
 .detail-side-steps { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
 .detail .detail .detail-photo { z-index: 0; }
 .detail .detail { z-index: 35; }
