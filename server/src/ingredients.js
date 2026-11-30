@@ -579,7 +579,7 @@ export const INGREDIENTS = {
   },
   nachos: {
     name: 'nachos', unit: 'g', cat: 'kolonial', normal: [200, 15],
-    match: has('nachos'), not: has('ost|dip|sauce')
+    match: has('nachos|tortilla ?chips'), not: has('ost|dip|sauce')
   },
   brod: {
     name: 'brød', unit: 'g', cat: 'brod', normal: [500, 20], convert: { skive: 40, stk: 300 }, minAmount: 200,
@@ -603,7 +603,7 @@ export const INGREDIENTS = {
 // længere oppe (pasta, salat, friske krydderurter …) bruges kun, når opskriften
 // selv er generel. Nye varer tilføjes her og får et navn i ingredient-aliases.js.
 // ---------------------------------------------------------------------------------
-const NOT_HERB = 'tørret|tørrede|pesto|frost|frossen|smør|salt|olie|rod|rødder|ost|dressing|sauce|krydderi|glas|stødt|\\(hel\\)|frø|dip|chips|pølse|skinke|laks|sild|dellen|juice|shot|pastil|tygge|chokolade|choko|bolsje';
+const NOT_HERB = 'tørret|tørrede|pesto|frost|frossen|smør|salt|olie|rod|rødder|ost|dressing|sauce|krydderi|glas|stødt|\\(hel\\)|frø|dip|chips|pølse|skinke|laks|sild|dellen|juice|shot|pastil|tygge|chokolade|choko|bolsje|æble|lime|citron|is(?![a-zæøå])';
 // A bunch or a pot is one; by weight 30 g is one. Less than that is a jar of the dried herb.
 const herb = (name, key, o = {}) => ({
   name, unit: 'stk', cat: 'gront', label: 'bundt', normal: [1, 14], gPerStk: 30, minAmount: 0.9,
@@ -832,7 +832,7 @@ Object.assign(INGREDIENTS, {
   brun_farin: item('brun farin', 'basis', 'g', [500, 12], 'brun farin|(?<![a-zæøå])farin(?![a-zæøå])', null, { staple: true, convert: { density: 0.85 } }),
   akaciehonning: item('akaciehonning', 'basis', 'g', [350, 35], 'akaciehonning|akacie ?honning', null, { staple: true, convert: { density: 1.4 } }),
   dijonsennep: item('dijonsennep', 'basis', 'g', [200, 15], 'dijon', 'dressing|mayo', { staple: true, convert: { density: 1 } }),
-  soed_sennep: item('sød sennep', 'basis', 'g', [300, 12], 'sød sennep|sennep,? sød', 'sild|dressing', { staple: true, convert: { density: 1 } }),
+  soed_sennep: item('sød sennep', 'basis', 'g', [300, 12], 'sød (fransk )?sennep|sennep.{0,3}\\(sød', 'sild|dressing', { staple: true, convert: { density: 1 } }),
   fiskesauce: item('fiskesauce', 'basis', 'ml', [200, 20], 'fiskesauce|fish ?sauce', null, { staple: true }),
   engelsk_sauce: item('engelsk sauce', 'basis', 'ml', [150, 15], 'engelsk sauce|worcester', 'chips', { staple: true }),
   panko: item('pankorasp', 'basis', 'g', [200, 18], 'panko', 'rejer|kylling|paneret', { staple: true, convert: { density: 0.25 } }),

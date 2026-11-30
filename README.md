@@ -49,10 +49,11 @@ server/
   src/sources/lidl.js   Lidls faste priser (lidl.dk)
   src/sources/nemlig.js Nemlig.com's hele sortiment (offentlige kategorisider, 1 side/sek., cache 1 døgn)
   src/sources/size.js   fælles parser til pakkestørrelser ("4 X 125 GR.", "1,5 l")
-  src/ingredients.js    ~120 ingredienser: enhed, normalpris, regex til at genkende tilbud, omregning
+  src/ingredients.js    ~350 ingredienser, én pr. bestemt vare: enhed, normalpris, regex til at genkende tilbud, omregning
   src/match.js          tilbud → ingrediens, inkl. enhedsomregning (kg ↔ stk) og prisfornuftstjek
   src/recipes.js        indlæser data/recipes.json (275 aftensretter)
-  src/parse-ingredient.js + ingredient-aliases.js   "1½ dl fløde" → { flode, 150 }
+  src/parse-ingredient.js + ingredient-aliases.js   "1½ dl piskefløde" → { piskeflode, 150 } – det længste navn i linjen vinder
+  scripts/facit.mjs            skriver data/ingrediens-facit.md: hver opskriftslinje og hvad den bliver til
   scripts/import-recipes.mjs   henter opskrifter (kun fakta) fra Arla, Valdemarsro, Madens Verden, Mummum
   scripts/build-recipes.mjs    fakta + egne trin (data/recipe-text.json) → data/recipes.json + import-report.md
   scripts/recipe-colors.mjs    billedtjek og hovedfarve pr. ret (data/recipe-colors.json)
@@ -64,6 +65,12 @@ web/
   src/lib/search.js     ordsøgning delt af Tilføj vare og Hjemme
   src/components/       Onboarding, SwipeView (fotokort), DishDetail (glaspanel), WeekView, HomeView, ListView
 ```
+
+**Tro mod opskriften.** En ingrediens er én bestemt vare: står der basilikum i opskriften, hedder varen basilikum i retten og på indkøbslisten – ikke "friske krydderurter". De generelle navne (pasta, salat, krydderurter) bruges kun, når opskriften selv er generel. En linje, vi ikke har en vare til (fx "karrysauce"), bliver i retten og kommer på indkøbslisten under "Uden pris"; den bliver aldrig til det nærmeste, vi har. `server/data/ingrediens-facit.md` viser hver opskriftslinje og hvad den bliver til, og `npm test` fejler, når det ændrer sig. Sådan tilføjes en vare:
+
+1. Tilføj varen i `server/src/ingredients.js` og dens navn(e) i `server/src/ingredient-aliases.js`.
+2. Kør `node server/scripts/build-recipes.mjs` og `node server/scripts/facit.mjs`.
+3. Gennemgå diffen i `ingrediens-facit.md`: venstre og højre side skal være samme vare.
 
 **Hvilke retter vises?** En ret kommer i bunken, når mindst én af dens hero-ingredienser (fx kyllingebryst i kylling i karry) er på tilbud i en af dine butikker. Bunken sorteres efter pris pr. portion, trukket frem af tilbudsdybden (tilbudspris mod avisens førpris eller kædernes hyldepris). Retter du planlagde de to forrige uger hviler bagerst, medmindre de er på et tilbud med mindst 50 % rabat. Historikken gemmes kun på telefonen (`web/src/lib/rank.js`).
 

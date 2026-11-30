@@ -4,7 +4,12 @@ name: Tjek opskrifter og søgemønstre
 on:
   pull_request:
   push:
-    branches: ['flere-retter-*', 'tro-mod-opskriften']
+    branches: ['flere-retter-*']
+  workflow_dispatch:
+    inputs:
+      find:
+        description: 'Ord at søge efter i katalogerne, adskilt af komma (fx "kvark,polenta")'
+        required: false
 permissions:
   contents: read
 jobs:
@@ -37,4 +42,7 @@ jobs:
       - run: sed -n '1,/^## [a-z_0-9]* (/p' report.md >> "$GITHUB_STEP_SUMMARY"
       - run: cat report.md
       - name: Søg i katalogerne
-        run: node server/scripts/check-matches.mjs catalog-*.json --find "krøl,kvark,spelt,polenta,kommen,cumin,salvie,sennep,mynte,cashew,groft,pasta (frisk,hellefisk"
+        if: ${{ inputs.find }}
+        env:
+          FIND: ${{ inputs.find }}
+        run: node server/scripts/check-matches.mjs catalog-*.json --find "$FIND"
