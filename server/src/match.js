@@ -6,11 +6,17 @@ const MATCHABLE = Object.entries(INGREDIENTS).filter(([, ing]) => ing.match);
 const NEVER = /foder|kattemad|hundemad|godbid|kæledyr|færdigret|bearnaise|snackpølse/i;
 
 // Which canonical ingredients does an offer heading mention?
+// The product itself, without what it comes with: "Naanbrød m. koriander" is naan,
+// "Hakkede tomater med basilikum" is tomatoes. An avis heading can list several
+// products ("Flæskesteg med svær eller nakkefilet"), so each is looked at on its own.
+const heads = (heading) => heading.split(/ eller |, /i).map((part) => part.replace(/\s(m\.|m\/|med)\s?.*$/i, ''));
+
 export function ingredientsFor(heading) {
   if (NEVER.test(heading)) return [];
-  return MATCHABLE.filter(([, ing]) => ing.match.test(heading) && !ing.not?.test(heading)).map(
-    ([id]) => id
-  );
+  const parts = heads(heading);
+  return MATCHABLE.filter(([, ing]) => ing.match.test(heading) && !ing.not?.test(heading) &&
+    // `whole`: the ingredient is the combination ("flødeost m. hvidløg", "mandler m. salt").
+    (ing.whole || parts.some((p) => ing.match.test(p)))).map(([id]) => id);
 }
 
 // Offer quantity (SI: kg / l / pcs) → amount in the ingredient's own unit.
@@ -63,6 +69,8 @@ export function matchOffer(offer, { shelf = false } = {}) {
     }
     if (!(amount > 0)) continue;
     if (ing.minAmount && amount < ing.minAmount) continue;
+    // A jar of dried herbs is small; a bigger pack of the same name is the fresh plant.
+    if (ing.maxAmount && amount > ing.maxAmount) continue;
     const ratio = offer.price / amount / (ing.normal[1] / ing.normal[0]);
     if (ratio < minRatio || ratio > maxRatio) continue;
     matches.push({ ingredientId: id, amount: round(amount), assumed });

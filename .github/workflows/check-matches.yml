@@ -37,4 +37,4 @@ jobs:
       - run: sed -n '1,/^## [a-z_0-9]* (/p' report.md >> "$GITHUB_STEP_SUMMARY"
       - run: cat report.md
       - name: Søg i katalogerne
-        run: node server/scripts/check-matches.mjs catalog-*.json --find "linser,groft,spidskommen,mynte,kvark,perlespelt,salvie,fond,filo,toast,polenta,krøl,frisk pasta,hellefisk,sød sennep,chili,asparges,grøn peber,oregano,safran,sumak,sennepsfrø,cashewsmør,ciabatta,kalvebouillon,lollo,salat,timian,rosmarin,basilikum,koriander,persille,peberfrugt,oksekød,fersk pasta,tagliatelle,nachos,tortilla chips,fløde,skyr"
+        run: node server/scripts/check-matches.mjs catalog-*.json --find "krøl,kvark,spelt,polenta,kommen,cumin,salvie,sennep,mynte,cashew,groft,pasta (frisk,hellefisk"
