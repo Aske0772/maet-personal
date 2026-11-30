@@ -2,7 +2,7 @@
 // tomater (400 g)") → { id, qty } in the canonical ingredient's own unit (see
 // ingredients.js), so imported recipes are priced like our own.
 import { INGREDIENTS } from './ingredients.js';
-import { matchName, BY_UNIT } from './ingredient-aliases.js';
+import { matchName, firstNamed, BY_UNIT } from './ingredient-aliases.js';
 
 export { matchName };
 
@@ -51,6 +51,7 @@ export function splitLine(raw) {
   const optional = /^(evt\.?|eventuelt|gerne)\s/.test(line) || /\(evt\.?\)/.test(line);
   line = line.replace(/^(evt\.?|eventuelt|gerne|ca\.?|cirka)\s+/, '');
   const bracket = line.match(/\(([^)]*)\)/)?.[1] ?? '';
+  const brackets = [...line.matchAll(/\(+([^)]*)\)/g)].map((m) => m[1]);
   const weightHint = bracket.match(new RegExp(`(${NUM})\\s*(g|gram|kg|ml|dl|l)\\b`));
   line = line.replace(/\([^)]*\)/g, ' ');
   const { amount, rest } = leadingAmount(line);
@@ -69,9 +70,13 @@ export function splitLine(raw) {
   // "12 rensede salatblade": leaves, not heads.
   if (!unit && /blade?(?![a-zæøå])/.test(name.split(/,| - /)[0])) unit = ['kvist', 1];
   // "200 g. kyllingebryst, i strimler" → name stops at the first comma; "af"/"à" fillers go.
-  name = name.split(/,| - | – /)[0].replace(/^(af|à|a)\s+/, '').replace(/\s+/g, ' ').trim();
+  const parts = name.split(/,| - | – /);
+  name = parts[0].replace(/^(af|à|a)\s+/, '').replace(/\s+/g, ' ').trim();
+  // What the recipe says about the thing besides its name: "(grøntsagsbouillon)",
+  // ", fx penne". An alternative ("(eller madlavningsfløde)") is not the thing.
+  const more = [...brackets, ...parts.slice(1)].map((t) => t.trim()).filter((t) => t && !/^-?\s*(eller|el\.|eler)\s/.test(t));
   const hint = weightHint ? { amount: parseNumber(weightHint[1]), unit: weightHint[2] } : null;
-  return { amount, unit, unitWord, name, optional, hint, raw };
+  return { amount, unit, unitWord, name, more, optional, hint, raw };
 }
 
 const toGrams = { g: 1, gram: 1, kg: 1000, ml: 1, dl: 100, l: 1000 };
@@ -138,6 +143,12 @@ export function parseIngredient(raw) {
     return { id: saltPeber[1] === 'groft ' ? 'groft_salt' : 'salt', qty: 3, optional: true, also: 'peber' };
   }
   let id = matchName(parsed.name);
+  // A general name made specific by the recipe itself: "2 bouillonterninger (grøntsagsbouillon)".
+  const kinds = id && INGREDIENTS[id].variants;
+  if (kinds) {
+    const kind = firstNamed(`${parsed.name} ${parsed.more.join(' ')}`, kinds);
+    if (kind) id = kind === 'timian' ? 'frisk_timian' : kind;
+  }
   // "1 tsk chili" is dried, "1 chili" is fresh; "2 kviste timian" is fresh, "1 tsk timian" dried.
   const kind = parsed.unit?.[0];
   if (BY_UNIT[id]?.spoon && kind === 'ml') id = BY_UNIT[id].spoon;

@@ -310,7 +310,8 @@ export function weekPayload(db, week) {
   const ingredients = Object.fromEntries(
     Object.entries(INGREDIENTS).map(([id, i]) => [id, {
       name: i.name, unit: i.unit, cat: i.cat, staple: !!i.staple,
-      normal: i.normal, label: i.label ?? null, gPerStk: i.gPerStk ?? null
+      normal: i.normal, label: i.label ?? null, gPerStk: i.gPerStk ?? null,
+      ...(i.variants ? { variants: i.variants } : {})
     }])
   );
 

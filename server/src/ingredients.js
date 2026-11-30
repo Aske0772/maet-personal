@@ -869,3 +869,32 @@ Object.assign(INGREDIENTS, {
 for (const id of ['kylling', 'oksekod', 'hvid_fisk', 'flode', 'creme_fraiche', 'revet_ost', 'krydderurter', 'svampe', 'salat',
   'peberfrugt', 'frisk_chili', 'bonner', 'ris', 'pasta', 'nudler', 'brod', 'pesto', 'oliven', 'chilisauce', 'woksauce', 'vin',
   'nodder', 'olie', 'bouillon', 'eddike', 'pastaost', 'graeskar', 'tomater']) INGREDIENTS[id].generic = true;
+
+// The specific kinds of a general name. A recipe line that names one of them in
+// brackets or after a comma ("2 bouillonterninger (grøntsagsbouillon)", "pasta, fx
+// penne") is that kind. On the shopping list a general need is bought as a kind the
+// week already buys or you have at home ("fløde" in one dish, "piskefløde" in another
+// → one line of piskefløde). Only kinds in the same unit are listed.
+export const VARIANTS = {
+  flode: ['piskeflode', 'madlavningsflode'],
+  bouillon: ['groentsagsbouillon', 'hoensebouillon', 'oksebouillon', 'kalvebouillon'],
+  olie: ['rapsolie', 'olivenolie', 'sesamolie'],
+  pasta: ['spaghetti', 'penne', 'pastaskruer', 'fettuccine', 'fuldkornspasta'],
+  ris: ['basmatiris', 'brune_ris'],
+  creme_fraiche: ['creme_fraiche_18', 'creme_fraiche_38'],
+  tomater: ['cherrytomater', 'blommetomater', 'cocktailtomater'],
+  kylling: ['kyllingebryst', 'kyllingeinderfilet', 'kyllingeoverlaar'],
+  oksekod: ['oksestrimler', 'oksekod_tern', 'ribeye', 'oksefilet', 'oksemorbrad'],
+  peberfrugt: ['roed_peberfrugt', 'groen_peberfrugt', 'gul_peberfrugt'],
+  frisk_chili: ['roed_chili', 'groen_chili'],
+  pesto: ['groen_pesto', 'roed_pesto'],
+  oliven: ['sorte_oliven'],
+  vin: ['hvidvin', 'roedvin'],
+  pastaost: ['parmesan', 'pecorino'],
+  revet_ost: ['havarti', 'cheddar', 'revet_mozzarella'],
+  svampe: ['champignon'],
+  // "salat" is weighed, the heads are counted: the kind is used for the recipe line only.
+  salat: ['icebergsalat', 'hjertesalat', 'romainesalat', 'kroelsalat', 'rucola'],
+  krydderurter: ['persille', 'bredbladet_persille', 'dild', 'purlog', 'basilikum', 'koriander', 'mynte', 'frisk_timian', 'timian']
+};
+for (const [id, kinds] of Object.entries(VARIANTS)) INGREDIENTS[id].variants = kinds;
