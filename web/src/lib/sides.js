@@ -41,7 +41,7 @@ export function profile(data, recipe) {
 
 // What a side brings to the plate.
 const FILLS = { kartofler: 'starch', korn: 'starch', brod: 'starch', salat: 'green', groent: 'green', dip: null };
-export const KIND_LABEL = { kartofler: 'Kartofler', korn: 'Ris og korn', brod: 'Brød', salat: 'Salat', groent: 'Grønt', dip: 'Dip' };
+export const KIND_LABEL = { kartofler: 'Kartofler', korn: 'Ris og korn', brod: 'Brød', salat: 'Salat', groent: 'Grønt', dip: 'Dip', eget: 'Mit eget' };
 
 // A vegetarian dish gets vegetarian sides; a fish dish no meat on the side.
 const dietFits = (main, side) => side.diet === 'vegetar' || (main.diet === 'kod') || (main.diet === 'fisk' && side.diet === 'fisk');

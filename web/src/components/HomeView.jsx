@@ -48,7 +48,7 @@ export function HomeView({ data, prefs, pantry, onChange, onOpen, week = {}, car
     if (!words.length) return [];
     const found = new Map(); // ingredient id → { id, score, product }
     for (const [id, ing] of Object.entries(ings)) {
-      const score = nameScore(ing.name, words);
+      const score = [ing.name, ...(ing.names ?? [])].map((n) => nameScore(n, words)).filter((x) => x != null).sort((a, b) => a - b)[0] ?? null;
       if (score != null) found.set(id, { id, score });
     }
     for (const p of catalog?.items ?? []) {

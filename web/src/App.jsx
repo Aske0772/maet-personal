@@ -3,7 +3,7 @@ import { fetchWeek } from './lib/api.js';
 import { usePersistent } from './lib/persist.js';
 import { keepAdjust, shoppingList } from './lib/pricing.js';
 import { archiveWeek } from './lib/rank.js';
-import { moveItem } from './lib/week.js';
+import { moveItem, DAY_NAMES } from './lib/week.js';
 import { Onboarding } from './components/Onboarding.jsx';
 import { SwipeView } from './components/SwipeView.jsx';
 import { DishDetail } from './components/DishDetail.jsx';
@@ -14,6 +14,8 @@ import { carryOver, migrateAtHome, pantryAmounts } from './lib/pantry.js';
 import { StorePicker } from './components/StorePicker.jsx';
 import { Sheet, Stepper } from './components/ui.jsx';
 import { Cards, Calendar, List, Home } from './components/icons.jsx';
+import { OwnEditor } from './components/OwnEditor.jsx';
+import { OWN, removeEverywhere, toRecipe, upsert, usedIn } from './lib/own.js';
 
 // pantry: Hjemme, { [ingredientId]: { amount, unit } } – amount null means "har nok".
 // sides: the tilbehør last chosen per dish ({ [recipeId]: [sideId] }), kept when a dish is closed without adding it.
@@ -30,7 +32,15 @@ const WEEK = { week: null, plan: [], seen: [], checked: [], extras: [], adjust: 
 const PAST = { weeks: {} };
 
 export default function App() {
-  const [data, setData] = useState(null);
+  const [fetched, setData] = useState(null);
+  // Mine retter og mine tilbehør: the user's own catalog, kept apart from the week.
+  const [own, setOwn] = usePersistent('mad.own', OWN);
+  // The app's dishes and the user's own as one list, so prices, the week and the
+  // shopping list treat them alike.
+  const data = useMemo(
+    () => (fetched ? { ...fetched, recipes: [...fetched.recipes, ...own.recipes.map((r) => toRecipe(r, fetched.ingredients))] } : null),
+    [fetched, own]
+  );
   const [error, setError] = useState(null);
   const [waiting, setWaiting] = useState(false);
   const [storedPrefs, setPrefs] = usePersistent('mad.prefs', PREFS);
@@ -49,6 +59,11 @@ export default function App() {
   const [past, setPast] = usePersistent('mad.history', PAST);
   const [tab, setTab] = useState('swipe');
   const [sheet, setSheet] = useState(null); // { recipe, item?, mode, fromSwipe? }
+  // The editor for an own dish: { course, initial?, day?, onSaved? } – day: the evening
+  // a new dish goes on; onSaved: what the dish that asked for a new tilbehør does with it.
+  const [editor, setEditor] = useState(null);
+  const [savedCat, setSavedCat] = useState(null); // the category open under Gemte
+  const [freeDay, setFreeDay] = useState(null); // the free evening tapped in the week
   const [storesOpen, setStoresOpen] = useState(false);
   const [history, setHistory] = useState([]);
   const mainRef = useRef(null);
@@ -173,6 +188,37 @@ export default function App() {
     setSheet(null);
   };
 
+  // Saving an own dish: it goes in the catalog, and a new one made from a free
+  // evening goes on that evening too.
+  const saveOwn = (dish) => {
+    const { day, onSaved } = editor;
+    setOwn((o) => upsert(o, dish));
+    if (day != null) {
+      const id = crypto.randomUUID();
+      setState((s) => ({ ...s, plan: moveItem([...s.plan, { id, recipeId: dish.id, days: 1, people: dish.serves, staples: [], sides: [] }], id, day) }));
+    }
+    onSaved?.(dish.id);
+    setEditor(null);
+  };
+  // Deleting takes the dish out of the catalog and of everything that uses it.
+  const deleteOwn = (id) => {
+    const next = removeEverywhere({ store: own, week: state, prefs: storedPrefs }, id);
+    setOwn(next.store);
+    setState(next.week);
+    setPrefs(next.prefs);
+    if (sheet?.recipe.id === id) setSheet(null);
+    setEditor(null);
+  };
+  const editOwn = (id) => {
+    const initial = own.recipes.find((r) => r.id === id);
+    if (initial) setEditor({ course: initial.course, initial });
+  };
+  const showSaved = (cat) => {
+    setPrefs((p) => ({ ...p, diet: 'gemte' }));
+    setSavedCat(cat);
+    setTab('swipe');
+  };
+
   // Tapping + again buys one more; minus takes one off and removes the last.
   const addExtra = (item) => setState((s) => {
     const found = s.extras.find((x) => x.id === item.id);
@@ -239,6 +285,8 @@ export default function App() {
   }
 
   const days = state.plan.reduce((sum, i) => sum + i.days, 0);
+  // The open dish as it is now, so an edit shows at once; gone when it was deleted.
+  const open = sheet && data.recipes.find((r) => r.id === sheet.recipe.id);
 
   return (
     <div className="app">
@@ -248,7 +296,8 @@ export default function App() {
             data={data} prefs={prefs} setPrefs={setPrefs} plan={state.plan} seen={state.seen} past={past} week={week}
             budgetLeft={prefs.budget && list ? prefs.budget - list.total : null}
             onSkip={onSkip} onLike={onLike} onUndo={onUndo} canUndo={history.length > 0}
-            onOpen={(recipe) => setSheet({ recipe, mode: 'add' })}
+            onOpen={(recipe) => setSheet({ recipe, mode: recipe.course === 'side' ? 'side' : 'add' })}
+            savedCat={savedCat} onSavedCat={setSavedCat} onNew={(course) => setEditor({ course })}
             onStores={() => setStoresOpen(true)}
             onReset={() => setState((s) => ({ ...s, seen: s.seen.filter((id) => s.plan.some((p) => p.recipeId === id)) }))}
           />
@@ -260,7 +309,7 @@ export default function App() {
             onOpenSide={(side, item) => setSheet({ recipe: side, item, mode: 'side' })}
             onMove={(id, day) => setState((s) => ({ ...s, plan: moveItem(s.plan, id, day) }))}
             onSuggest={(recipe) => setSheet({ recipe, mode: 'add' })}
-            onSwipe={() => setTab('swipe')}
+            onSwipe={() => setTab('swipe')} onFree={setFreeDay} onNew={() => setEditor({ course: 'main' })}
             onBudget={(budget) => setPrefs((p) => ({ ...p, budget }))}
           />
         )}
@@ -293,14 +342,19 @@ export default function App() {
         <TabButton id="list" tab={tab} setTab={setTab} icon={<List />} label="Indkøb" />
       </nav>
 
-      {sheet && (
+      {open && (
         <DishDetail
           key={sheet.recipe.id + (sheet.item?.id ?? '')}
-          data={data} recipe={sheet.recipe} item={sheet.item} mode={sheet.mode} prefs={prefs} plan={state.plan} week={week}
-          saved={prefs.saved.includes(sheet.recipe.id)}
-          onToggleSave={() => setPrefs((p) => ({ ...p, saved: toggleIn(p.saved, sheet.recipe.id) }))}
+          data={data} recipe={open} item={sheet.item} mode={sheet.mode} prefs={prefs} plan={state.plan} week={week}
+          onToggleSave={(id) => setPrefs((p) => ({ ...p, saved: toggleIn(p.saved, id) }))}
+          onEdit={editOwn} onNewSide={(onSaved) => setEditor({ course: 'side', onSaved })}
+          onAttach={(itemId) => {
+            setState((s) => ({ ...s, plan: s.plan.map((p) => (p.id === itemId && !(p.sides ?? []).includes(open.id) ? { ...p, sides: [...(p.sides ?? []), open.id] } : p)) }));
+            setSheet(null);
+            setTab('week');
+          }}
           onConfirm={confirm} onReplace={replace} onRemove={remove} onClose={closeSheet} onSides={rememberSides}
-          {...(sheet.mode === 'side' ? {
+          {...(sheet.mode === 'side' && sheet.item ? {
             parent: { title: data.recipes.find((r) => r.id === sheet.item.recipeId)?.title, days: sheet.item.days, people: sheet.item.people },
             chosen: true, onToggleSide: removeSide,
             sharedStaples: state.plan.find((p) => p.id === sheet.item.id)?.staples ?? [],
@@ -308,6 +362,33 @@ export default function App() {
               ...s, plan: s.plan.map((p) => (p.id === sheet.item.id ? { ...p, staples: toggleIn(p.staples ?? [], id) } : p))
             }))
           } : {})}
+        />
+      )}
+
+      <Sheet open={freeDay != null} onClose={() => setFreeDay(null)} label="Ledig aften">
+        <h2 className="sheet-title">{freeDay != null ? DAY_NAMES[freeDay] : ''}</h2>
+        <div className="choice-list">
+          <button type="button" className="choice" onClick={() => { setFreeDay(null); setTab('swipe'); }}>
+            <strong>Find en ret</strong><span>Swipe i ugens retter</span>
+          </button>
+          {own.recipes.some((r) => r.course === 'main') && (
+            <button type="button" className="choice" onClick={() => { setFreeDay(null); showSaved('mine-retter'); }}>
+              <strong>Mine retter</strong><span>Vælg en, du har lavet før</span>
+            </button>
+          )}
+          <button type="button" className="choice" onClick={() => { setEditor({ course: 'main', day: freeDay }); setFreeDay(null); }}>
+            <strong>Lav din egen ret</strong><span>Navn og varer – den gemmes i Mine retter</span>
+          </button>
+        </div>
+      </Sheet>
+
+      {editor && (
+        <OwnEditor
+          key={`edit-${editor.initial?.id ?? 'new'}`}
+          data={data} prefs={prefs} course={editor.course} initial={editor.initial}
+          inUse={editor.initial ? usedIn(state, editor.initial.id) : 0}
+          confirmLabel={editor.day != null ? `Gem og tilføj til ${DAY_NAMES[editor.day].toLowerCase()}` : editor.onSaved ? 'Gem og tilføj til retten' : null}
+          onSave={saveOwn} onDelete={deleteOwn} onClose={() => setEditor(null)}
         />
       )}
 

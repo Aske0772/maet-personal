@@ -2,6 +2,10 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { STORES } from './stores.js';
 import { INGREDIENTS, CATEGORIES } from './ingredients.js';
+import { NAMES } from './ingredient-aliases.js';
+
+const searchNames = (id) => [...new Set((NAMES[id] ?? []).filter((n) => typeof n === 'string').map((n) => n.replace(/^[~=]/, '')))]
+  .filter((n) => n !== INGREDIENTS[id].name);
 import { fetchDealerOffers } from './sources/tjek.js';
 import { isDisabled } from './sources/http.js';
 import { fetchRemaShelf, REMA_STORE_ID } from './sources/rema.js';
@@ -312,7 +316,9 @@ export function weekPayload(db, week) {
     Object.entries(INGREDIENTS).map(([id, i]) => [id, {
       name: i.name, unit: i.unit, cat: i.cat, staple: !!i.staple,
       normal: i.normal, label: i.label ?? null, gPerStk: i.gPerStk ?? null,
-      ...(i.variants ? { variants: i.variants } : {})
+      ...(i.variants ? { variants: i.variants } : {}),
+      // Other names it goes by, so a search for "courgette" finds squash.
+      ...(searchNames(id).length ? { names: searchNames(id) } : {})
     }])
   );
 
