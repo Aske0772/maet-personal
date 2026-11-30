@@ -84,3 +84,21 @@ describe('rester', () => {
     expect(fromOwnUnit(500, 'stk', { unit: 'g', gPerStk: 250 })).toBe(2);
   });
 });
+
+describe('rester af en vare, der blev købt under et andet navn', () => {
+  const data = {
+    ingredients: {
+      flode: { name: 'fløde', unit: 'ml', cat: 'mejeri', normal: [250, 10], variants: ['piskeflode'] },
+      piskeflode: { name: 'piskefløde', unit: 'ml', cat: 'mejeri', normal: [500, 15] }
+    },
+    recipes: [
+      { id: 'a', serves: 2, ingredients: [{ id: 'flode', qty: 200 }] },
+      { id: 'b', serves: 2, ingredients: [{ id: 'piskeflode', qty: 250 }] }
+    ]
+  };
+  it('«fløde» og «piskefløde» deler kartonen: kun det, begge retter ikke brugte, kommer i Hjemme', () => {
+    const plan = [{ recipeId: 'a', people: 2, days: 1 }, { recipeId: 'b', people: 2, days: 1 }];
+    const { pantry } = carryOver(data, { plan, checked: ['piskeflode'], bought: { piskeflode: 500 } }, {});
+    expect(pantry).toEqual({ piskeflode: { amount: 50, unit: 'ml' } });
+  });
+});
