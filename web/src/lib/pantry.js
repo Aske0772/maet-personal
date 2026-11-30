@@ -96,9 +96,20 @@ export function carryOver(data, week, pantry = {}, fallback = {}) {
       need[id] = (need[id] ?? 0) + qty * factor;
     }
   }
+  const checked = new Set(week.checked ?? []);
+  // The list bought "fløde" as piskefløde (see shoppingList): count it the same way,
+  // so the rest of the carton is what is left after both dishes.
+  for (const id of Object.keys(need)) {
+    const ing = data.ingredients[id];
+    const kinds = (ing.variants ?? []).filter((k) => data.ingredients[k]?.unit === ing.unit);
+    const into = kinds.filter((k) => need[k] > 0).sort((a, b) => need[b] - need[a])[0]
+      ?? kinds.find((k) => pantry[k]);
+    if (!into) continue;
+    need[into] = (need[into] ?? 0) + need[id];
+    delete need[id];
+  }
   const out = { ...pantry };
   const added = [];
-  const checked = new Set(week.checked ?? []);
   for (const [id, n] of Object.entries(need)) {
     const ing = data.ingredients[id];
     const entry = pantry[id];

@@ -26,7 +26,8 @@ export function qty(need, ing) {
     if (need >= 1000) return `${num1.format(need / 1000)} l`;
     return `${num1.format(need / 100)} dl`;
   }
-  const n = Math.ceil(need * 2 - 1e-9) / 2;
+  // Up to the next half, but 0,52 stk is still ½ (shares of a recipe for 4 are not exact).
+  const n = Math.max(0.5, Math.ceil(need * 2 - 0.1) / 2);
   const label = ing.label ?? 'stk';
   return `${num1.format(n)} ${label}`;
 }
@@ -83,6 +84,13 @@ export function productSize(amount, unit) {
   if (unit === 'kg') return amount >= 1 ? `${num1.format(amount)} kg` : `${Math.round(amount * 1000)} g`;
   if (unit === 'l') return amount >= 1 ? `${num1.format(amount)} l` : `${num1.format(amount * 100)} cl`;
   return `${num1.format(amount)} stk`;
+}
+
+// Loose produce priced per piece ("Løse kartofler · 70 g", "Tomater vej selv"): you
+// pick them one at a time, so a dish needs pieces, not grams.
+export function isLoose(offer) {
+  if (!offer?.title || offer.sizeUnit !== 'kg' || !(offer.size <= 0.3)) return false;
+  return /(^|[^a-zæøå])løs(e|t)?([^a-zæøå]|$)|vej selv|pr\.? ?stk/i.test(offer.title);
 }
 
 // "68,6 kr/kg" – only for weight and volume, where comparing makes sense.

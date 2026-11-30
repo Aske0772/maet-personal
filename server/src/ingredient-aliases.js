@@ -39,7 +39,7 @@ export const NAMES = {
   nakkefilet: ['nakkefilet', 'svinenakke'],
   svinekam: ['svinekam', 'flæskesteg'],
   svinemorbrad: ['svinemørbrad', 'afpudset svinemørbrad', '=mørbrad'],
-  oksestrimler: ['oksestrimler', 'strimler af oksekød', 'oksekød i strimler'],
+  oksestrimler: ['oksestrimler', 'strimler af oksekød', 'oksekød i strimler', /oksekød.{0,30}strimler/],
   oksekod_tern: ['oksekød i tern', 'oksetern', 'grydeklar', 'oksebov', 'okseklump', 'oksebryst', 'højreb'],
   oksekod: ['oksekød', 'skært oksekød'],
   oksemorbrad: ['oksemørbrad'],
@@ -85,9 +85,10 @@ export const NAMES = {
 
   // Mejeri & æg
   aeg: ['=æg', 'æggeblomme', 'æggehvide'],
-  flode: ['=fløde', 'piskefløde eller madlavningsfløde', 'madlavningsfløde eller piskefløde'],
-  piskeflode: ['piskefløde'],
-  madlavningsflode: ['madlavningsfløde', 'kogefløde'],
+  // "X eller Y": the first one named.
+  flode: ['=fløde'],
+  piskeflode: ['piskefløde', 'piskefløde eller madlavningsfløde'],
+  madlavningsflode: ['madlavningsfløde', 'kogefløde', 'madlavningsfløde eller piskefløde'],
   flodeost: ['flødeost', 'naturel flødeost', 'flødeost naturel'],
   hvidlogsflodeost: ['hvidløgsflødeost', 'flødeost med hvidløg'],
   pikant_flodeost: ['pikant flødeost'],
@@ -291,9 +292,9 @@ export const NAMES = {
   teriyakisauce: ['teriyaki'],
   hoisinsauce: ['hoisin'],
   barbecuesauce: ['barbecuesauce', 'barbecuesovs', 'bbq'],
-  vin: ['=vin', 'kogevin', 'madlavningsvin', 'tør rødvin eller hvidvin'],
+  vin: ['=vin', 'kogevin', 'madlavningsvin'],
   hvidvin: ['hvidvin', 'tør hvidvin'],
-  roedvin: ['rødvin', 'tør rødvin'],
+  roedvin: ['rødvin', 'tør rødvin', 'tør rødvin eller hvidvin'],
   portvin: ['portvin', 'sherry'],
   nodder: ['=nødder', 'blandede nødder'],
   pinjekerner: ['pinjekerner'],
@@ -317,9 +318,9 @@ export const NAMES = {
   flagesalt: ['flagesalt'],
   peber: ['=peber', 'friskkværnet peber', 'groftkværnet peber', 'groft kværnet peber', 'sort peber', 'hvid peber'],
   peberkorn: ['peberkorn', 'hele peberkorn'],
-  olie: ['=olie', 'stegeolie', 'olie el. smør', 'raps- eller solsikkeolie', 'solsikkeolie', '=olier'],
+  olie: ['=olie', 'stegeolie', 'olie el. smør', 'solsikkeolie', '=olier'],
   olivenolie: ['olivenolie', 'lidt olivenolie'],
-  rapsolie: ['rapsolie'],
+  rapsolie: ['rapsolie', 'raps- eller solsikkeolie'],
   hvedemel: ['hvedemel', '=mel'],
   majsstivelse: ['majsstivelse', 'maizena'],
   fuldkornshvedemel: ['fuldkornshvedemel', 'fuldkornsmel'],
@@ -330,9 +331,9 @@ export const NAMES = {
   brun_farin: ['brun farin', '=farin'],
   honning: ['honning', 'flydende honning'],
   akaciehonning: ['akaciehonning'],
-  bouillon: ['bouillon', 'terning bouillon', 'terninger bouillon', 'bouillonterning', 'hønse- eller grøntsagsbouillon'],
+  bouillon: ['bouillon', 'terning bouillon', 'terninger bouillon', 'bouillonterning'],
   groentsagsbouillon: ['grøntsagsbouillon', 'grøntsagsbouillonterning', 'terning grøntsagsbouillon', 'terninger grøntsagsbouillon', 'grøntsagsboullion'],
-  hoensebouillon: ['hønsebouillon', 'hønsebouillonterning', 'terning hønsebouillon', 'varm hønsebouillon', 'kyllingebouillon'],
+  hoensebouillon: ['hønse- eller grøntsagsbouillon', 'hønsebouillon', 'hønsebouillonterning', 'terning hønsebouillon', 'varm hønsebouillon', 'kyllingebouillon'],
   oksebouillon: ['oksebouillon', 'oksebouillonterning'],
   kalvebouillon: ['kalvebouillon'],
   kalvefond: ['kalvefond'],
@@ -410,6 +411,19 @@ const compile = (n) => {
   return new RegExp(`(?<![${L}])${escape(n)}`);
 };
 const RULES = Object.entries(NAMES).flatMap(([id, names]) => names.map((n) => [id, compile(n)]));
+
+// Of the given ingredients, the one named first in the text ("fx dild, persille og
+// timian" → dild), or null.
+export function firstNamed(text, ids) {
+  let best = null;
+  let at = Infinity;
+  for (const [id, re] of RULES) {
+    if (!ids.includes(id)) continue;
+    const m = re.exec(text);
+    if (m && m.index < at) { best = id; at = m.index; }
+  }
+  return best;
+}
 
 // The ingredient whose name covers most of the line; the first listed on a tie.
 export function matchName(name) {
