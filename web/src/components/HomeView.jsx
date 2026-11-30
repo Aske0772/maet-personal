@@ -3,7 +3,7 @@ import { fetchCatalog } from '../lib/api.js';
 import { capitalize, krSmall, productSize, andList } from '../lib/format.js';
 import { nameScore, wordsOf } from '../lib/search.js';
 import { formatAmount, pantryAmounts, startAmount, stepFor, unitsFor, usesPantry } from '../lib/pantry.js';
-import { portionPrice } from '../lib/pricing.js';
+import { portionPrice, isSide } from '../lib/pricing.js';
 import { gesture, pull, commits } from '../lib/swipe.js';
 import { Minus, Plus, X } from './icons.jsx';
 
@@ -83,6 +83,7 @@ export function HomeView({ data, prefs, pantry, onChange, onOpen, week = {}, car
   const ideas = useMemo(() => {
     if (!Object.keys(amounts).length) return [];
     return data.recipes
+      .filter((recipe) => !isSide(recipe))
       .map((recipe) => ({ recipe, uses: usesPantry(recipe, amounts, ings) }))
       .filter((x) => x.uses.length > 0)
       .map((x) => ({ ...x, price: portionPrice(data, x.recipe, prefs.stores, prefs.people, amounts) }))
@@ -108,7 +109,7 @@ export function HomeView({ data, prefs, pantry, onChange, onOpen, week = {}, car
 
   const usedIn = useMemo(() => {
     const n = {};
-    for (const r of data.recipes) for (const { id } of r.ingredients) n[id] = (n[id] ?? 0) + 1;
+    for (const r of data.recipes) if (!isSide(r)) for (const { id } of r.ingredients) n[id] = (n[id] ?? 0) + 1;
     return n;
   }, [data.recipes]);
 

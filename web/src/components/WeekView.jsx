@@ -1,14 +1,14 @@
 import { useLayoutEffect, useRef } from 'react';
 import { DishArt } from './ui.jsx';
 import { Chevron } from './icons.jsx';
-import { priceDish, suggestions } from '../lib/pricing.js';
+import { priceDish, suggestions, expandRecipe } from '../lib/pricing.js';
 import { kr, krSmall, updatedLabel, andList, partLabel } from '../lib/format.js';
 import { layoutWeek, weekMonday, DAY_SHORT, DAY_NAMES } from '../lib/week.js';
 import { useHoldDrag } from '../lib/useHoldDrag.js';
 
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-export function WeekView({ data, plan, prefs, list, scroller, onOpen, onMove, onSuggest, onSwipe, onBudget, week = {} }) {
+export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide, onMove, onSuggest, onSwipe, onBudget, week = {} }) {
   const recipes = Object.fromEntries(data.recipes.map((r) => [r.id, r]));
   const { starts, unplaced } = layoutWeek(plan);
   const placed = plan.filter((p) => starts[p.id] != null);
@@ -70,14 +70,15 @@ export function WeekView({ data, plan, prefs, list, scroller, onOpen, onMove, on
     const recipe = recipes[item.recipeId];
     if (!recipe) return null;
     // Its part of the shared packs: two dishes with carrots share one bag and its price.
-    const share = list.shares[item.id] ?? priceDish(data, recipe, { ...item, atHome: prefs.atHome, stores: prefs.stores }).total;
+    const share = list.shares[item.id] ?? priceDish(data, expandRecipe(data, recipe, item.sides), { ...item, atHome: prefs.atHome, stores: prefs.stores }).total;
+    const sides = (item.sides ?? []).map((id) => recipes[id]).filter(Boolean);
     const when = start == null
       ? `${item.days} ${item.days === 1 ? 'dag' : 'dage'}`
       : item.days === 1 ? DAY_NAMES[start] : `${DAY_SHORT[start]}–${DAY_SHORT[start + item.days - 1]}`;
-    return (
+    const main = (
       <button
         type="button" className="week-item" onClick={() => onOpen(recipe, item)}
-        aria-label={`${recipe.title}, ${when}. Hold nede for at flytte.`}
+        aria-label={`${recipe.title}${sides.length ? ` med ${sides.map((x) => x.title).join(' og ')}` : ''}, ${when}. Hold nede for at flytte.`}
       >
         <DishArt recipe={recipe} className="week-bg" />
         <span className="week-shade" aria-hidden="true" />
@@ -88,6 +89,26 @@ export function WeekView({ data, plan, prefs, list, scroller, onOpen, onMove, on
         <span className="week-price">{kr(share)}</span>
         <Chevron size={18} className="muted" />
       </button>
+    );
+    if (!sides.length) return main;
+    // The dish and its tilbehør in one frame: the dish on top, the sides as small
+    // boxes under it. Each opens on its own; the price on the dish is for all of it.
+    return (
+      <div className="week-combo">
+        {main}
+        <div className="week-sides">
+          {sides.map((side) => (
+            <button key={side.id} type="button" className="week-side" onClick={() => onOpenSide(side, item)} aria-label={`Tilbehør: ${side.title}`}>
+              <DishArt recipe={side} className="week-bg" />
+              <span className="week-shade" aria-hidden="true" />
+              <span className="week-side-text">
+                <span className="week-side-plus" aria-hidden="true">+</span>
+                <span className="week-side-title">{side.title}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
     );
   };
 

@@ -10,6 +10,33 @@
 //   estimate  – our own estimate, only when no real price exists (approximate)
 
 const EPS = 1e-9;
+
+// Tilbehør (course 'side') is added to a main course and never stands alone in the week.
+export const isSide = (recipe) => recipe?.course === 'side';
+const byIdCache = new WeakMap();
+export function recipeById(data) {
+  let map = byIdCache.get(data.recipes);
+  if (!map) { map = Object.fromEntries(data.recipes.map((r) => [r.id, r])); byIdCache.set(data.recipes, map); }
+  return map;
+}
+
+// A main course with its tilbehør as one recipe, for prices, the list and Hjemme:
+// each side scaled from its own servings to the main's, and the same ingredient
+// summed (agurk in the dish and in the salad is one need). Unknown ids are dropped.
+export function expandRecipe(data, recipe, sideIds = []) {
+  if (!recipe || !sideIds?.length) return recipe;
+  const byId = recipeById(data);
+  const sides = sideIds.map((id) => byId[id]).filter(isSide);
+  if (!sides.length) return recipe;
+  const qty = new Map(recipe.ingredients.map(({ id, qty: q }) => [id, q]));
+  const extra = [...(recipe.extra ?? [])];
+  for (const side of sides) {
+    const f = recipe.serves / side.serves;
+    for (const { id, qty: q } of side.ingredients) qty.set(id, (qty.get(id) ?? 0) + q * f);
+    for (const x of side.extra ?? []) extra.push({ ...x, amount: x.amount == null ? null : x.amount * f });
+  }
+  return { ...recipe, ingredients: [...qty].map(([id, q]) => ({ id, qty: q })), extra, sides: sides.map((x) => x.id) };
+}
 const packsFor = (need, packSize) => Math.max(1, Math.ceil(need / packSize - EPS));
 export const isExact = (source) => ['tilbud', 'fast', 'hylde'].includes(source?.kind);
 
@@ -127,7 +154,7 @@ export function shoppingList(data, plan, { stores, atHome = [], extras = [], adj
   const unpriced = new Map();
   let meals = 0;
   for (const item of plan) {
-    const recipe = recipes[item.recipeId];
+    const recipe = expandRecipe(data, recipes[item.recipeId], item.sides);
     if (!recipe) continue;
     meals += item.people * item.days;
     const factor = (item.people * item.days) / recipe.serves;
@@ -277,7 +304,7 @@ export function addedCost(data, plan, newItem, opts) {
 // leaves 500 g in the bag: fromWeek 500, buy 100, cost = whatever the list now
 // buys on top. `base` is the list without the dish, when the caller has it.
 export function coverage(data, plan, newItem, opts, base = shoppingList(data, plan, opts)) {
-  const recipe = data.recipes.find((r) => r.id === newItem.recipeId);
+  const recipe = expandRecipe(data, recipeById(data)[newItem.recipeId], newItem.sides);
   if (!recipe) return { lines: [], total: 0 };
   const next = [...plan, { id: '__new', ...newItem }];
   const adjust = keepAdjust(data, plan, next, opts, base);
@@ -335,7 +362,7 @@ export function suggestions(data, plan, { stores, atHome = [], adjust = {}, peop
   const planned = new Set(plan.map((p) => p.recipeId));
   const out = [];
   for (const recipe of data.recipes) {
-    if (planned.has(recipe.id) || !filter(recipe)) continue;
+    if (isSide(recipe) || planned.has(recipe.id) || !filter(recipe)) continue;
     const quick = recipe.ingredients.filter(({ id }) => !data.ingredients[id].staple && base.spare[id] > 0).length;
     if (quick < minShared) continue;
     const cov = coverage(data, plan, { recipeId: recipe.id, people, days: 1, staples: [] }, opts, base);

@@ -300,6 +300,7 @@ export function weekPayload(db, week) {
       source: data.source ?? null,
       tags: data.tags ?? [],
       hero: data.hero,
+      ...(data.course === 'side' ? { course: 'side', kind: data.kind } : {}),
       ingredients: data.ingredients.map(([id, qty]) => ({ id, qty })),
       // Lines of the source recipe we have no ingredient for: shown as written, without a price.
       extra: data.extra ?? [],

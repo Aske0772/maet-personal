@@ -1,3 +1,4 @@
+import { expandRecipe } from './pricing.js';
 // Hjemme: what's in the cupboard, per ingredient. Stored on the phone as
 // prefs.pantry = { [ingredientId]: { amount, unit } }, where amount is in `unit`
 // and null means "har nok" (enough for anything – the old "har hjemme").
@@ -87,7 +88,8 @@ export function carryOver(data, week, pantry = {}, fallback = {}) {
   const recipes = Object.fromEntries(data.recipes.map((r) => [r.id, r]));
   const need = {};
   for (const item of week.plan ?? []) {
-    const recipe = recipes[item.recipeId];
+    // The dish with its tilbehør, as the list bought it.
+    const recipe = expandRecipe(data, recipes[item.recipeId], item.sides);
     if (!recipe) continue;
     const factor = (item.people * item.days) / recipe.serves;
     for (const { id, qty } of recipe.ingredients) {

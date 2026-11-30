@@ -16,10 +16,12 @@ import { Sheet, Stepper } from './components/ui.jsx';
 import { Cards, Calendar, List, Home } from './components/icons.jsx';
 
 // pantry: Hjemme, { [ingredientId]: { amount, unit } } – amount null means "har nok".
-const PREFS = { onboarded: false, stores: [], people: 2, diet: 'alle', atHome: [], pantry: {}, saved: [], budget: null };
+// sides: the tilbehør last chosen per dish ({ [recipeId]: [sideId] }), kept when a dish is closed without adding it.
+const PREFS = { onboarded: false, stores: [], people: 2, diet: 'alle', atHome: [], pantry: {}, saved: [], budget: null, sides: {} };
 // Weekly state is tagged with the ISO week and starts fresh when the avis changes.
 // extras: products added by hand in "Tilføj vare" ({ id, store, title, price, amount, unit, kind, until, qty }).
-// plan items: { id, recipeId, days, people, staples, day? } – day 0 = Monday, see lib/week.js.
+// plan items: { id, recipeId, days, people, staples, sides?, day? } – day 0 = Monday, see lib/week.js;
+// sides: tilbehør recipe ids that follow the dish's day, days and people.
 // adjust: packs bought beyond what the dishes need, per ingredient (+ and − on the list).
 // bought: what the list bought of an ingredient when it was ticked off, so the rest
 // of the bag can go into Hjemme when the week ends.
@@ -127,13 +129,13 @@ export default function App() {
   }, [sheet]);
 
   // day: the evening picked in the dish view, or null to take the first free one.
-  const confirm = ({ days, people, staples, day }) => {
+  const confirm = ({ days, people, staples, day, sides = [] }) => {
     const { recipe, item } = sheet;
     setState((s) => {
       const id = item?.id ?? crypto.randomUUID();
       let plan = item
-        ? s.plan.map((p) => (p.id === item.id ? { ...p, days, people, staples } : p))
-        : [...s.plan, { id, recipeId: recipe.id, days, people, staples }];
+        ? s.plan.map((p) => (p.id === item.id ? { ...p, days, people, staples, sides } : p))
+        : [...s.plan, { id, recipeId: recipe.id, days, people, staples, sides }];
       if (day != null) plan = moveItem(plan, id, day);
       const seen = s.seen.includes(recipe.id) ? s.seen : [...s.seen, recipe.id];
       // Extra packs from + become the new dish's packs, as its price promised.
@@ -144,13 +146,24 @@ export default function App() {
   };
 
   // The new dish takes the old one's place, days and people; the old one goes back in the deck.
-  const replace = (old, { staples }) => {
+  const replace = (old, { staples, sides = [] }) => {
     const { recipe } = sheet;
     setState((s) => {
-      const plan = s.plan.map((p) => (p.id === old.id ? { ...p, id: crypto.randomUUID(), recipeId: recipe.id, staples } : p));
+      const plan = s.plan.map((p) => (p.id === old.id ? { ...p, id: crypto.randomUUID(), recipeId: recipe.id, staples, sides } : p));
       const seen = s.seen.filter((x) => x !== old.recipeId);
       return { ...s, plan, seen: seen.includes(recipe.id) ? seen : [...seen, recipe.id] };
     });
+    setSheet(null);
+  };
+
+  // The tilbehør last chosen for a dish, so it is there the next time the dish is opened.
+  const rememberSides = (recipeId, sides) => setPrefs((p) => ({ ...p, sides: { ...(p.sides ?? {}), [recipeId]: sides } }));
+  // A tilbehør opened on its own from the week: taking it off its dish.
+  const removeSide = () => {
+    const { recipe, item } = sheet;
+    setState((s) => ({ ...s, plan: s.plan.map((p) => (p.id === item.id ? { ...p, sides: (p.sides ?? []).filter((x) => x !== recipe.id) } : p)) }));
+    const main = data.recipes.find((r) => r.id === item.recipeId);
+    if (main) rememberSides(main.id, (item.sides ?? []).filter((x) => x !== recipe.id));
     setSheet(null);
   };
 
@@ -244,6 +257,7 @@ export default function App() {
           <WeekView
             data={data} plan={state.plan} prefs={prefs} list={list} scroller={mainRef} week={week}
             onOpen={(recipe, item) => setSheet({ recipe, item, mode: 'edit' })}
+            onOpenSide={(side, item) => setSheet({ recipe: side, item, mode: 'side' })}
             onMove={(id, day) => setState((s) => ({ ...s, plan: moveItem(s.plan, id, day) }))}
             onSuggest={(recipe) => setSheet({ recipe, mode: 'add' })}
             onSwipe={() => setTab('swipe')}
@@ -285,7 +299,15 @@ export default function App() {
           data={data} recipe={sheet.recipe} item={sheet.item} mode={sheet.mode} prefs={prefs} plan={state.plan} week={week}
           saved={prefs.saved.includes(sheet.recipe.id)}
           onToggleSave={() => setPrefs((p) => ({ ...p, saved: toggleIn(p.saved, sheet.recipe.id) }))}
-          onConfirm={confirm} onReplace={replace} onRemove={remove} onClose={closeSheet}
+          onConfirm={confirm} onReplace={replace} onRemove={remove} onClose={closeSheet} onSides={rememberSides}
+          {...(sheet.mode === 'side' ? {
+            parent: { title: data.recipes.find((r) => r.id === sheet.item.recipeId)?.title, days: sheet.item.days, people: sheet.item.people },
+            chosen: true, onToggleSide: removeSide,
+            sharedStaples: state.plan.find((p) => p.id === sheet.item.id)?.staples ?? [],
+            onToggleSharedStaple: (id) => setState((s) => ({
+              ...s, plan: s.plan.map((p) => (p.id === sheet.item.id ? { ...p, staples: toggleIn(p.staples ?? [], id) } : p))
+            }))
+          } : {})}
         />
       )}
 
