@@ -298,6 +298,9 @@ ul, ol { margin: 0; padding: 0; }
 .ing-box.is-tilbud .box-src { opacity: 0.9; }
 .box-name { font-size: 14px; font-weight: 700; line-height: 1.25; }
 .box-qty { font-size: 13px; opacity: 0.75; }
+/* Køb 1 × 500 g: what goes in the basket. The price below is for all of it. */
+.box-buy { margin-top: 2px; font-size: 13px; font-weight: 650; }
+.box-rest { font-size: 12px; opacity: 0.6; }
 .box-foot { margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
 .box-src { display: flex; flex-direction: column; font-size: 11px; line-height: 1.35; opacity: 0.75; min-width: 0; }
 .box-src.is-approx { opacity: 1; }

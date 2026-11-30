@@ -121,3 +121,11 @@ test('drinks are not fruit and vegetables, and a bag-in-box is not a splash of w
   assert.ok(!matchOffer({ heading: 'Rødvin eller hvidvin', price: 99.95, quantity: { amount: 3, unit: 'l' } }).length);
   assert.ok(!ingredientsFor('Rahbek indbagte rejer, laks eller sej').includes('sej'));
 });
+
+test('what the shelf scan found: a product is not what it tastes of', () => {
+  assert.ok(!ingredientsFor('Ingefærmarmelade').includes('ingefaer'));
+  assert.ok(!ingredientsFor('Squash nul sukker').includes('sukker'));
+  assert.deepEqual(ingredientsFor('Kartoffelskruer m/bbq'), []);
+  assert.ok(!ingredientsFor('Sejfilet (sprødbagt)').includes('sej'));
+  assert.ok(!ingredientsFor('FRESHONA Broccoli, blomkål eller rosenkål').includes('broccoli'));
+});

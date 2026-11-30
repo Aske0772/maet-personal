@@ -194,7 +194,7 @@ export const INGREDIENTS = {
   kartofler: {
     name: 'kartofler', convert: { stk: 100 }, unit: 'g', cat: 'gront', normal: [2000, 22],
     match: has('kartofler|kartoffel(?!mos|chips|salat|mel)|bagekartof|nye kartofler|kartofler'),
-    not: has('chips|mos|salat|både|pommes|fritter|frit|rösti|røsti|pinsa|gratin|sticks|snack|søde|sød kartof|bataljon|flødekartof|kroketter|hasselback|frost|frossen')
+    not: has('skruer|i glas|chips|mos|salat|både|pommes|fritter|frit|rösti|røsti|pinsa|gratin|sticks|snack|søde|sød kartof|bataljon|flødekartof|kroketter|hasselback|frost|frossen')
   },
   sode_kartofler: {
     name: 'søde kartofler', unit: 'g', cat: 'gront', normal: [1000, 25], gPerStk: 400,
@@ -224,7 +224,7 @@ export const INGREDIENTS = {
   broccoli: {
     name: 'broccoli', unit: 'stk', cat: 'gront', normal: [1, 15], gPerStk: 400,
     match: has('broccoli|brocolli'),
-    not: has('broccolini|asparges|frost|frossen|blanding|wok|mix|tærte|suppe|mos|ris(?![a-zæøå])|-ris|sris')
+    not: has('blomkål|rosenkål|broccolini|asparges|frost|frossen|blanding|wok|mix|tærte|suppe|mos|ris(?![a-zæøå])|-ris|sris')
   },
   blomkaal: {
     name: 'blomkål', unit: 'stk', cat: 'gront', normal: [1, 15], gPerStk: 700,
@@ -334,7 +334,7 @@ export const INGREDIENTS = {
   ingefaer: {
     name: 'frisk ingefær', convert: { stk: 30, density: 0.6 }, unit: 'g', cat: 'gront', normal: [100, 6],
     match: has('ingefær'),
-    not: has('shot|juice|kage|drik|te|øl|syltet|kiks|pulver|chokolade|bolsje|ale|lemonade|stødt')
+    not: has('marmelade|shot|juice|kage|drik|te|øl|syltet|kiks|pulver|chokolade|bolsje|ale|lemonade|stødt')
   },
   mango: {
     name: 'mango', unit: 'stk', cat: 'gront', normal: [1, 10], gPerStk: 350,
@@ -344,7 +344,7 @@ export const INGREDIENTS = {
   krydderurter: {
     name: 'friske krydderurter', convert: { mlPerStk: 100, gPerStk: 30, kvist: 0.2 }, unit: 'stk', cat: 'gront', normal: [1, 14], label: 'bundt',
     match: word('krydderurter|persille|basilikum|dild|koriander|purløg|mynte'), gPerStk: 30, minAmount: 0.9,
-    not: has('tørret|pesto|frost|frossen|smør|salt|olie|rod|ost|sauce|stødt|\\(hel\\)|frø|dellen|juice|te(?![a-zæøå])|pastil|choko')
+    not: has('thai|tørret|pesto|frost|frossen|smør|salt|olie|rod|ost|sauce|stødt|\\(hel\\)|frø|dellen|juice|te(?![a-zæøå])|pastil|choko')
   },
   frost_gront: {
     name: 'frosne grøntsager', unit: 'g', cat: 'frost', normal: [750, 18],
@@ -361,7 +361,7 @@ export const INGREDIENTS = {
   pasta: {
     name: 'pasta', convert: { density: 0.5 }, unit: 'g', cat: 'kolonial', normal: [500, 12],
     match: has('(?<![a-zæøå])pasta(?![a-zæøå])|spaghetti|penne|fusilli|farfalle|tagliatelle|makaroni|rigatoni|linguine|skruer|pastaskruer'),
-    not: has('frisk|fuldkorn|salat|sauce|pesto|færdigret|lasagne|tortellini|ravioli|fyldt|squash|suppe|snack|ret(?![a-zæøå])')
+    not: has('kartof|frisk|fuldkorn|salat|sauce|pesto|færdigret|lasagne|tortellini|ravioli|fyldt|squash|suppe|snack|ret(?![a-zæøå])')
   },
   lasagneplader: {
     name: 'lasagneplader', convert: { stk: 20 }, unit: 'g', cat: 'kolonial', normal: [500, 16],
@@ -443,7 +443,7 @@ export const INGREDIENTS = {
   sukker: {
     name: 'sukker', convert: { density: 0.85 }, unit: 'g', cat: 'basis', normal: [1000, 12], staple: true,
     match: word('sukker|stødt melis'),
-    not: has('u/sukker|m/sukker|uden sukker|vanilje|flormelis|farin|kandis|sukkerfri')
+    not: has('squash|saft|nul sukker|u/sukker|m/sukker|uden sukker|vanilje|flormelis|farin|kandis|sukkerfri')
   },
   bouillon: {
     name: 'bouillon', convert: { mlPerStk: 500, stk: 1 }, unit: 'stk', cat: 'basis', normal: [12, 15], staple: true, label: 'terning', gPerStk: 10,
@@ -661,7 +661,7 @@ Object.assign(INGREDIENTS, {
   tigerrejer: item('tigerrejer', 'fisk', 'g', [300, 50], 'tigerreje|kæmpereje|vannamei', 'tempura|panere|chips|sushi|laks|blæksprutte', { minAmount: 100, convert: { stk: 15 } }),
   torsk: item('torsk', 'fisk', 'g', [400, 60], 'torsk', 'rogn|lever|paner|røget|frikadel|fiskepinde|pålæg|tempura|gratin|fars|indbagt|klipfisk', { minAmount: 150, convert: { stk: 125 } }),
   roedspaette: item('rødspættefilet', 'fisk', 'g', [400, 55], 'rødspætte', 'paner|pålæg|fyldt', { minAmount: 150, convert: { stk: 100 } }),
-  sej: item('mørksej', 'fisk', 'g', [400, 45], '(?<![a-zæøå])(mørk)?sej(filet|fileter)?(?![a-zæøå])', 'paner|indbag|røget|fars|rejer|laks', { minAmount: 150, convert: { stk: 125 } }),
+  sej: item('mørksej', 'fisk', 'g', [400, 45], '(?<![a-zæøå])(mørk)?sej(filet|fileter)?(?![a-zæøå])', 'sprødbagt|paner|indbag|røget|fars|rejer|laks', { minAmount: 150, convert: { stk: 125 } }),
   kuller: item('kuller', 'fisk', 'g', [400, 55], 'kuller', 'paner|røget', { minAmount: 150, convert: { stk: 125 } }),
   hellefisk: item('hellefisk', 'fisk', 'g', [300, 70], 'hellefisk', 'røget|pålæg', { minAmount: 100, gPerStk: 125, convert: { stk: 125 } }),
   torskerogn: item('torskerogn', 'fisk', 'g', [200, 20], 'torskerogn', 'salat|pålæg', { convert: { daase: 200, stk: 200 } }),
