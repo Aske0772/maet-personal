@@ -3,7 +3,7 @@ import { DishArt } from './ui.jsx';
 import { X, Heart, Minus, Plus, Clock, Tag, Check } from './icons.jsx';
 import { DIET_LABEL } from './SwipeView.jsx';
 import { priceDish, isExact, coverage } from '../lib/pricing.js';
-import { kr, krSmall, qty, capitalize, sourceParts, freeQty, buyLabel, restLabel } from '../lib/format.js';
+import { kr, krSmall, qty, capitalize, sourceParts, freeQty } from '../lib/format.js';
 import { layoutWeek, DAY_SHORT, DAY_NAMES } from '../lib/week.js';
 
 // Order of ingredient groups in the dish view (keys from server CATEGORIES).
@@ -311,7 +311,7 @@ function IngredientBody({ line, storesById, week }) {
     return (
       <>
         <span className="box-name">{capitalize(line.ing.name)}</span>
-        <span className="box-qty">Bruger {qty(line.need, line.ing)}</span>
+        <span className="box-qty">{qty(line.need, line.ing)}</span>
         <span className="box-note">Har hjemme</span>
       </>
     );
@@ -321,12 +321,7 @@ function IngredientBody({ line, storesById, week }) {
   return (
     <>
       <span className="box-name">{capitalize(line.ing.name)}</span>
-      {/* What the dish uses, and what you actually buy and pay for in the shop. */}
-      <span className="box-qty">Bruger {qty(line.need, line.ing)}</span>
-      <span className="box-buy">Køb {buyLabel(source, line.ing)}</span>
-      {restLabel(source, line.need - line.fromHome, line.ing) && (
-        <span className="box-rest">{restLabel(source, line.need - line.fromHome, line.ing)}</span>
-      )}
+      <span className="box-qty">{qty(line.need, line.ing)}</span>
       <span className="box-foot">
         <span className={`box-src ${exact ? '' : 'is-approx'}`}>
           {store && <span className="box-store">{store}</span>}

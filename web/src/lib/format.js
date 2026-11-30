@@ -93,45 +93,6 @@ export function isLoose(offer) {
   return /(^|[^a-zæøå])løs(e|t)?([^a-zæøå]|$)|vej selv|pr\.? ?stk/i.test(offer.title);
 }
 
-// "2 løse · ca. 140 g": what you put in the bag for a loose product.
-export function looseLabel(source) {
-  const o = source.offer;
-  return `${source.packs} løse · ca. ${productSize(o.size * source.packs, 'kg')}`;
-}
-
-// What you take off the shelf for a dish: "1 × 500 g", "2 stk", "2 løse · ca. 140 g".
-// The price next to it is for all of it, not for the part the dish uses.
-export function buyLabel(source, ing) {
-  const o = source.offer;
-  const n = source.packs;
-  if (isLoose(o)) return looseLabel(source);
-  if (o?.sizeUnit === 'pcs' || (!o?.size && ing.unit === 'stk')) {
-    const per = o?.size ?? source.packSize;
-    return per === 1 || !(per > 0) ? `${num1.format(n)} stk` : `${n} × ${num1.format(per)} stk`;
-  }
-  const size = o?.size ? productSize(o.size, o.sizeUnit) : packSize(source.packSize, ing);
-  // A knoldselleri sold by weight is still one knoldselleri: "1 stk · 500 g".
-  if (ing.unit === 'stk') return `${n} stk · ${n === 1 ? size : `${n} × ${size}`}`;
-  return n === 1 ? size : `${n} × ${size}`;
-}
-
-// What is left of the bought packs once the dish is made, or '' when it is next to nothing.
-// It stays for the week's other dishes.
-export function restLabel(source, need, ing) {
-  const rest = source.packs * source.packSize - need;
-  if (!(rest > source.packSize * 0.05)) return '';
-  // Counted things: whole halves only, rounded down, so it never promises more than is left.
-  // A knoldselleri bought by weight: what is left is weighed too.
-  if (ing.unit === 'stk' && source.offer?.sizeUnit === 'kg' && ing.gPerStk) {
-    return `ca. ${Math.round((rest * ing.gPerStk) / 10) * 10} g til overs`;
-  }
-  if (ing.unit === 'stk') {
-    const halves = Math.floor(rest * 2 + 0.1) / 2;
-    return halves > 0 ? `ca. ${num1.format(halves)} ${ing.label ?? 'stk'} til overs` : 'lidt til overs';
-  }
-  return `ca. ${qty(rest, ing)} til overs`;
-}
-
 // "68,6 kr/kg" – only for weight and volume, where comparing makes sense.
 export function unitPrice(price, amount, unit) {
   if (!(amount > 0) || !(price > 0) || (unit !== 'kg' && unit !== 'l')) return '';
