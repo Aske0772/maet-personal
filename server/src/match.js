@@ -68,6 +68,9 @@ export function matchOffer(offer, { shelf = false } = {}) {
       assumed = true;
     }
     if (!(amount > 0)) continue;
+    // Fruit and vegetables are not sold by the litre: "Lemon ingefær 0,33 l" and
+    // "Squash orange 0,5 l" are drinks.
+    if (ing.cat === 'gront' && /^(l|ml|cl|dl)$/.test(offer.quantity?.unit ?? '')) continue;
     if (ing.minAmount && amount < ing.minAmount) continue;
     // A jar of dried herbs is small; a bigger pack of the same name is the fresh plant.
     if (ing.maxAmount && amount > ing.maxAmount) continue;

@@ -3,7 +3,7 @@ import { DishArt } from './ui.jsx';
 import { X, Heart, Minus, Plus, Clock, Tag, Check } from './icons.jsx';
 import { DIET_LABEL } from './SwipeView.jsx';
 import { priceDish, isExact, coverage } from '../lib/pricing.js';
-import { kr, krSmall, qty, capitalize, sourceParts, freeQty } from '../lib/format.js';
+import { kr, krSmall, qty, capitalize, sourceParts, freeQty, isLoose, looseLabel } from '../lib/format.js';
 import { layoutWeek, DAY_SHORT, DAY_NAMES } from '../lib/week.js';
 
 // Order of ingredient groups in the dish view (keys from server CATEGORIES).
@@ -322,6 +322,7 @@ function IngredientBody({ line, storesById, week }) {
     <>
       <span className="box-name">{capitalize(line.ing.name)}</span>
       <span className="box-qty">{qty(line.need, line.ing)}</span>
+      {isLoose(source.offer) && <span className="box-note">Køb {looseLabel(source)}</span>}
       <span className="box-foot">
         <span className={`box-src ${exact ? '' : 'is-approx'}`}>
           {store && <span className="box-store">{store}</span>}

@@ -229,7 +229,7 @@ export const INGREDIENTS = {
   blomkaal: {
     name: 'blomkål', unit: 'stk', cat: 'gront', normal: [1, 15], gPerStk: 700,
     match: has('blomkål'),
-    not: has('frost|frossen|ris|mos|blanding|mix|suppe|gratin')
+    not: has('frost|frossen|ris|mos|blanding|mix|suppe|gratin|broccoli|rosenkål')
   },
   hvidkaal: {
     name: 'hvidkål', unit: 'stk', cat: 'gront', normal: [1, 14], gPerStk: 900,
@@ -508,7 +508,7 @@ export const INGREDIENTS = {
   },
   vin: {
     name: 'vin', unit: 'ml', cat: 'drikke', normal: [750, 50],
-    match: has('hvidvin|rødvin|kogevin|madlavningsvin'), not: has('eddike|sauce|gløgg|suppe|alkoholfri')
+    match: has('hvidvin|rødvin|kogevin|madlavningsvin'), not: has('eddike|sauce|gløgg|suppe|alkoholfri'), maxAmount: 1000
   },
   aeble: {
     name: 'æbler', unit: 'stk', cat: 'gront', normal: [6, 20], gPerStk: 150,
@@ -623,7 +623,7 @@ Object.assign(INGREDIENTS, {
   persille: herb('persille', 'persille|kruspersille', { not: has(NOT_HERB + '|bredbl') }),
   bredbladet_persille: herb('bredbladet persille', 'bredbladet persille|persille,? bredbl\\.?(adet)?|persille bredbladet'),
   koriander: herb('frisk koriander', 'koriander'),
-  basilikum: herb('basilikum', 'basilikum'),
+  basilikum: herb('basilikum', 'basilikum', { not: has(NOT_HERB + '|thai') }),
   dild: herb('dild', 'dild'),
   mynte: herb('mynte', 'mynte'),
   purlog: herb('purløg', 'purløg'),
@@ -658,10 +658,10 @@ Object.assign(INGREDIENTS, {
   cocktailpolser: item('cocktailpølser', 'kod', 'g', [300, 22], 'cocktailpølser', null),
   brunchpolser: item('brunchpølser', 'kod', 'g', [350, 28], 'brunchpølser', null, { convert: { stk: 30 } }),
   kaalpolser: item('kålpølser', 'kod', 'g', [400, 35], 'kålpølse', null, { convert: { stk: 100 } }),
-  tigerrejer: item('tigerrejer', 'fisk', 'g', [300, 50], 'tigerreje|kæmpereje|vannamei', 'tempura|panere|chips|sushi', { minAmount: 100, convert: { stk: 15 } }),
+  tigerrejer: item('tigerrejer', 'fisk', 'g', [300, 50], 'tigerreje|kæmpereje|vannamei', 'tempura|panere|chips|sushi|laks|blæksprutte', { minAmount: 100, convert: { stk: 15 } }),
   torsk: item('torsk', 'fisk', 'g', [400, 60], 'torsk', 'rogn|lever|paner|røget|frikadel|fiskepinde|pålæg|tempura|gratin|fars|indbagt|klipfisk', { minAmount: 150, convert: { stk: 125 } }),
   roedspaette: item('rødspættefilet', 'fisk', 'g', [400, 55], 'rødspætte', 'paner|pålæg|fyldt', { minAmount: 150, convert: { stk: 100 } }),
-  sej: item('mørksej', 'fisk', 'g', [400, 45], '(?<![a-zæøå])(mørk)?sej(filet|fileter)?(?![a-zæøå])', 'paner|røget|fars', { minAmount: 150, convert: { stk: 125 } }),
+  sej: item('mørksej', 'fisk', 'g', [400, 45], '(?<![a-zæøå])(mørk)?sej(filet|fileter)?(?![a-zæøå])', 'paner|indbag|røget|fars|rejer|laks', { minAmount: 150, convert: { stk: 125 } }),
   kuller: item('kuller', 'fisk', 'g', [400, 55], 'kuller', 'paner|røget', { minAmount: 150, convert: { stk: 125 } }),
   hellefisk: item('hellefisk', 'fisk', 'g', [300, 70], 'hellefisk', 'røget|pålæg', { minAmount: 100, gPerStk: 125, convert: { stk: 125 } }),
   torskerogn: item('torskerogn', 'fisk', 'g', [200, 20], 'torskerogn', 'salat|pålæg', { convert: { daase: 200, stk: 200 } }),
@@ -700,7 +700,7 @@ Object.assign(INGREDIENTS, {
   roed_spidskaal: item('rød spidskål', 'gront', 'stk', [1, 18], 'rød spidskål|spidskål,? rød', 'salat|coleslaw', { gPerStk: 800 }),
   groenkaal: item('grønkål', 'gront', 'g', [200, 15], 'grønkål', 'frost|frossen|stuvet|chips|suppe|pesto', { convert: { density: 0.15 }, gPerStk: 300 }),
   savoykaal: item('savoykål', 'gront', 'stk', [1, 18], 'savoykål', null, { gPerStk: 800 }),
-  rosenkaal: item('rosenkål', 'gront', 'g', [500, 15], 'rosenkål', 'frost|frossen'),
+  rosenkaal: item('rosenkål', 'gront', 'g', [500, 15], 'rosenkål', 'frost|frossen|blomkål|broccoli'),
   broccolini: item('broccolini', 'gront', 'g', [200, 20], 'broccolini|aspargesbroccoli|bimi', null, { convert: { stk: 200 } }),
   persillerod: item('persillerod', 'gront', 'stk', [3, 15], 'persillerod|persillerødder', 'chips|mos', { gPerStk: 120 }),
   roed_peberfrugt: item('rød peberfrugt', 'gront', 'stk', [1, 7], 'peberfrugt|(?<![a-zæøå])rød peber(?![a-zæøå])', 'grøn|gul|orange|mix|trio|grillede|syltede|frost|pesto|spread|chips|pulver|dip|hummus|fyldte|skinke|sauce|ajvar|spids|snack', { gPerStk: 160 }),
@@ -788,12 +788,13 @@ Object.assign(INGREDIENTS, {
   teriyakisauce: item('teriyakisauce', 'kolonial', 'ml', [250, 25], 'teriyaki', 'thaibox|chips|kylling|marineret|vinger|laks|nudler|bøf'),
   hoisinsauce: item('hoisinsauce', 'kolonial', 'ml', [250, 25], 'hoisin', 'and(?![a-zæøå])|kylling'),
   barbecuesauce: item('barbecuesauce', 'kolonial', 'ml', [400, 20], 'bbq.{0,3}sauce|barbecue ?(sauce|sovs)|barbecue(?![a-zæøå])', 'chips|kylling|marineret|vinger|ribs|spareribs|pulled|krydderi|rub'),
-  hvidvin: item('hvidvin', 'drikke', 'ml', [750, 50], 'hvidvin', 'eddike|sauce|alkoholfri'),
-  roedvin: item('rødvin', 'drikke', 'ml', [750, 50], 'rødvin', 'eddike|sauce|alkoholfri|gløgg|suppe'),
+  // A bottle, not a 3 l bag-in-box, for a splash in the sauce.
+  hvidvin: item('hvidvin', 'drikke', 'ml', [750, 50], 'hvidvin', 'eddike|sauce|alkoholfri|rødvin|rosso', { maxAmount: 1000 }),
+  roedvin: item('rødvin', 'drikke', 'ml', [750, 50], 'rødvin', 'eddike|sauce|alkoholfri|gløgg|suppe|hvidvin', { maxAmount: 1000 }),
   portvin: item('portvin', 'drikke', 'ml', [750, 80], 'portvin', 'sild|ost'),
   pinjekerner: item('pinjekerner', 'kolonial', 'g', [60, 22], 'pinjekerner', null, { convert: { density: 0.6 } }),
   mandler: item('mandler', 'kolonial', 'g', [200, 25], 'mandler', 'salt|chokolade|choko|brændte|ristede|røgede|mel|drik|smør|olie|is(?![a-zæøå])|kage|bar(?![a-zæøå])|flager|marcipan|chili', { convert: { density: 0.6 } }),
-  saltmandler: item('saltede mandler', 'kolonial', 'g', [150, 25], 'saltmandler|saltede mandler|mandler.{0,22}salt', 'usalt|karamel|chokolade', { whole: true, convert: { density: 0.6 } }),
+  saltmandler: item('saltede mandler', 'kolonial', 'g', [150, 25], 'saltmandler|saltede mandler|mandler.{0,22}salt', 'usalt|karamel|chokolade|lakrids', { whole: true, convert: { density: 0.6 } }),
   graeskarkerner: item('græskarkerner', 'kolonial', 'g', [200, 20], 'græskarkerner', 'olie|brød|bolle|knæk', { convert: { density: 0.6 } }),
   hasselnodder: item('hasselnødder', 'kolonial', 'g', [200, 28], 'hasselnød', 'chokolade|choko|creme|smør|mel|drik|is(?![a-zæøå])|kage|bar(?![a-zæøå])|nougat|granola|sirup|flager', { convert: { density: 0.6 } }),
   cashewnodder: item('cashewnødder', 'kolonial', 'g', [200, 28], 'cashew', 'salt|chokolade|smør|drik|is(?![a-zæøå])|bar(?![a-zæøå])|chili|ristede|chicken|kylling|honning|mix', { convert: { density: 0.6 } }),

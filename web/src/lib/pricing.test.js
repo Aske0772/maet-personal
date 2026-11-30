@@ -333,3 +333,37 @@ describe('varer uden pris', () => {
     expect(shoppingList(data, [{ id: 'a', recipeId: 'wok', people: 4, days: 1 }], { stores: ['netto'] }).unpriced).toEqual([]);
   });
 });
+
+describe('samme vare under to navne', () => {
+  const fam = {
+    ...data,
+    ingredients: {
+      ...data.ingredients,
+      flode: { name: 'fløde', unit: 'ml', cat: 'mejeri', normal: [250, 10], variants: ['piskeflode', 'madlavningsflode'] },
+      piskeflode: { name: 'piskefløde', unit: 'ml', cat: 'mejeri', normal: [500, 15] },
+      madlavningsflode: { name: 'madlavningsfløde', unit: 'ml', cat: 'mejeri', normal: [250, 8] }
+    },
+    recipes: [
+      ...data.recipes,
+      { id: 'a', title: 'A', serves: 2, hero: [], ingredients: [{ id: 'flode', qty: 200 }] },
+      { id: 'b', title: 'B', serves: 2, hero: [], ingredients: [{ id: 'piskeflode', qty: 250 }] }
+    ]
+  };
+  const plan = [{ id: 'p1', recipeId: 'a', people: 2, days: 1 }, { id: 'p2', recipeId: 'b', people: 2, days: 1 }];
+
+  it('«fløde» og «piskefløde» bliver én linje piskefløde', () => {
+    const list = shoppingList(fam, plan, { stores: ['netto'] });
+    const ids = list.groups.flatMap((g) => g.items.map((i) => i.id));
+    expect(ids).toContain('piskeflode');
+    expect(ids).not.toContain('flode');
+    const line = list.groups.flatMap((g) => g.items).find((i) => i.id === 'piskeflode');
+    expect(line.need).toBe(450);
+    expect(line.dishes).toEqual(['B', 'A']);
+  });
+
+  it('piskefløde i Hjemme dækker «fløde» i retten', () => {
+    const list = shoppingList(fam, [plan[0]], { stores: ['netto'], atHome: { piskeflode: 500 } });
+    expect(list.groups.flatMap((g) => g.items)).toEqual([]);
+    expect(priceDish(fam, fam.recipes.find((r) => r.id === 'a'), { people: 2, days: 1, stores: ['netto'], atHome: { piskeflode: 500 } }).total).toBe(0);
+  });
+});

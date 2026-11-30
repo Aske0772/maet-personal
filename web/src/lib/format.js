@@ -85,6 +85,19 @@ export function productSize(amount, unit) {
   return `${num1.format(amount)} stk`;
 }
 
+// Loose produce priced per piece ("Løse kartofler · 70 g", "Tomater vej selv"): you
+// pick them one at a time, so a dish needs pieces, not grams.
+export function isLoose(offer) {
+  if (!offer?.title || offer.sizeUnit !== 'kg' || !(offer.size <= 0.3)) return false;
+  return /(^|[^a-zæøå])løs(e|t)?([^a-zæøå]|$)|vej selv|pr\.? ?stk/i.test(offer.title);
+}
+
+// "2 løse · ca. 140 g": what you put in the bag for a loose product.
+export function looseLabel(source) {
+  const o = source.offer;
+  return `${source.packs} løse · ca. ${productSize(o.size * source.packs, 'kg')}`;
+}
+
 // "68,6 kr/kg" – only for weight and volume, where comparing makes sense.
 export function unitPrice(price, amount, unit) {
   if (!(amount > 0) || !(price > 0) || (unit !== 'kg' && unit !== 'l')) return '';

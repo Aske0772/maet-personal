@@ -83,7 +83,10 @@ export function priceDish(data, recipe, { people, days, staples = [], atHome = [
   const lines = recipe.ingredients.map(({ id, qty }) => {
     const ing = data.ingredients[id];
     const need = qty * factor;
-    const fromHome = Math.min(need, haveOf(home, id));
+    // "Fløde" in the dish is covered by piskefløde at home.
+    const kinds = (ing.variants ?? []).filter((k) => data.ingredients[k]?.unit === ing.unit);
+    const have = haveOf(home, id) || kinds.reduce((sum, k) => sum + haveOf(home, k), 0);
+    const fromHome = Math.min(need, have);
     const buy = need - fromHome;
     const included = (ing.staple ? staples.includes(id) : true) && buy > EPS;
     const source = included ? cheapest(data, id, buy, stores) : null;
@@ -144,6 +147,21 @@ export function shoppingList(data, plan, { stores, atHome = [], extras = [], adj
       if (!entry.dishes.includes(recipe.title)) entry.dishes.push(recipe.title);
       needs.set(id, entry);
     }
+  }
+
+  // "Fløde" in one dish and "piskefløde" in another is one line of piskefløde: a general
+  // need joins a kind of it (same unit) that the week buys or you have at home.
+  for (const [id, entry] of [...needs]) {
+    const kinds = (entry.ing.variants ?? []).filter((k) => data.ingredients[k]?.unit === entry.ing.unit);
+    const into = kinds.filter((k) => needs.has(k)).sort((a, b) => needs.get(b).need - needs.get(a).need)[0]
+      ?? kinds.find((k) => haveOf(home, k) > EPS);
+    if (!into) continue;
+    const target = needs.get(into) ?? { id: into, ing: data.ingredients[into], need: 0, dishes: [], byItem: {} };
+    target.need += entry.need;
+    for (const [itemId, n] of Object.entries(entry.byItem)) target.byItem[itemId] = (target.byItem[itemId] ?? 0) + n;
+    for (const d of entry.dishes) if (!target.dishes.includes(d)) target.dishes.push(d);
+    needs.set(into, target);
+    needs.delete(id);
   }
 
   const items = [];

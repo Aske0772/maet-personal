@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Check, Share, Undo } from './icons.jsx';
 import { Qty } from './Qty.jsx';
 import { isExact } from '../lib/pricing.js';
-import { kr, packSize, productSize, capitalize, sourceParts, updatedLabel, qty, freeQty } from '../lib/format.js';
+import { kr, packSize, productSize, capitalize, sourceParts, updatedLabel, qty, freeQty, isLoose } from '../lib/format.js';
 import { AddItem } from './AddItem.jsx';
 
 export function ListView({ data, list, checked, stores, countOf, onCheck, onStep, onStepProduct, onBackHome }) {
@@ -13,7 +13,8 @@ export function ListView({ data, list, checked, stores, countOf, onCheck, onStep
   const pack = (i) => {
     if (i.extra) return productSize(i.extra.amount, i.extra.unit);
     const o = i.source.offer;
-    const size = o?.size ? productSize(o.size, o.sizeUnit) : packSize(i.source.packSize, i.ing);
+    // Loose produce: the count is pieces, so the size is per piece.
+    const size = isLoose(o) ? `ca. ${productSize(o.size, o.sizeUnit)} pr. stk` : o?.size ? productSize(o.size, o.sizeUnit) : packSize(i.source.packSize, i.ing);
     // The product name only when it says more than the ingredient ("Letmælk" under Mælk, not "Agurk" under Agurk).
     const title = o && o.title.toLocaleLowerCase('da-DK') !== i.ing.name.toLocaleLowerCase('da-DK') ? o.title : null;
     return [title, size].filter(Boolean).join(' · ');
@@ -28,7 +29,7 @@ export function ListView({ data, list, checked, stores, countOf, onCheck, onStep
     if (amount > 0 && unit !== 'pcs') return `i alt ${productSize(amount * n, unit)}`;
     return '';
   };
-  const product = (i) => `${i.source.packs} × ${pack(i)}`;
+  const product = (i) => (isLoose(i.source.offer) ? `${i.source.packs} løse (${pack(i)})` : `${i.source.packs} × ${pack(i)}`);
   const nameOf = (i) => (i.extra ? i.extra.title : capitalize(i.ing.name));
 
   const unpriced = list.unpriced ?? [];

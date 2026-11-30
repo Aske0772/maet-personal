@@ -66,3 +66,22 @@ test('færdigvarer bliver ikke til det ord, de indeholder', () => {
   assert.equal(parseIngredient('1 liter græskarsuppe').free.name, 'græskarsuppe');
   assert.deepEqual(parseIngredient('2 dl mælkesauce').free, { name: 'mælkesauce', amount: 2, unit: 'dl' });
 });
+
+test('opskriftens egen præcisering i parentes eller efter komma bestemmer varen', () => {
+  const id = (line) => parseIngredient(line).id;
+  assert.equal(id('2 bouillonterninger (grøntsagsbouillon)'), 'groentsagsbouillon');
+  assert.equal(id('1 bouillonterning (gerne hønsebouillon)'), 'hoensebouillon');
+  assert.equal(id('300 g tørret pasta, fx penne'), 'penne');
+  assert.equal(id('200 g tomater (gerne blommetomater)'), 'blommetomater');
+  assert.equal(id('2 dl krydderurter, finthakkede - fx dild, persille, purløg og timian'), 'dild');
+  // An alternative is not the thing itself.
+  assert.equal(id('5 dl fløde (eller madlavningsfløde)'), 'flode');
+  // Only kinds of the same thing: rice cooked in stock is still rice.
+  assert.equal(id('150 g ris (koges som anvist, gerne i bouillon)'), 'ris');
+});
+
+test('«X eller Y» er den først nævnte', () => {
+  assert.equal(parseIngredient('2 spsk raps- eller solsikkeolie').id, 'rapsolie');
+  assert.equal(parseIngredient('2 dl piskefløde eller madlavningsfløde').id, 'piskeflode');
+  assert.equal(parseIngredient('1 dl tør rødvin eller hvidvin').id, 'roedvin');
+});
