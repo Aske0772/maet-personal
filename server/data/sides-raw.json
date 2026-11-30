@@ -1,0 +1,5300 @@
+{
+ "importedAt": "2026-11-30T21:40:49.792Z",
+ "recipes": [
+  {
+   "id": "arla-kartoffelsalat",
+   "site": "arla",
+   "siteName": "Arla",
+   "url": "https://www.arla.dk/opskrifter/kartoffelsalat/",
+   "title": "Kartoffelsalat",
+   "course": "side",
+   "category": "Salater, Tilbehør, Buffet",
+   "minutes": 60,
+   "serves": 4,
+   "ingredients": [
+    "5 dl creme fraiche",
+    "3 spsk hakket persille",
+    "2 spsk klippet purløg",
+    "2 spsk revet skalotteløg",
+    "2 tsk sød fransk sennep",
+    "1 tsk friskpresset citronsaft",
+    "2 tsk groft salt",
+    "friskkværnet hvid peber",
+    "750 g små kogte faste kartofler",
+    "krydderurter, fx brøndkarse"
+   ],
+   "stepCount": 3,
+   "stepFacts": [
+    {
+     "section": "Kartoffelsalat",
+     "verbs": [
+      "bland",
+      "smag"
+     ],
+     "ings": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Kartoffelsalat",
+     "verbs": [
+      "skær",
+      "vend",
+      "trække"
+     ],
+     "ings": [
+      8
+     ],
+     "time": [
+      "½ time"
+     ],
+     "temp": [],
+     "heat": [
+      "trække"
+     ],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Kartoffelsalat",
+     "verbs": [
+      "server",
+      "pynt"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://images.arla.com/recordid/097863CF-34C4-40E6-A32A6C06B4D58CB7/picture.jpg?width=720&height=1000&mode=crop&format=webp",
+   "color": "#e8e8f8"
+  },
+  {
+   "id": "madensverden-lun-kartoffelsalat",
+   "site": "madensverden",
+   "siteName": "Madens Verden",
+   "url": "https://madensverden.dk/lun-kartoffelsalat/",
+   "title": "Lun kartoffelsalat",
+   "course": "side",
+   "category": "Tilbehør",
+   "minutes": 35,
+   "serves": 4,
+   "ingredients": [
+    "400 g kartofler (skal være små)",
+    "1 sjat olivenolie",
+    "1 tsk. paprika",
+    "1 tsk. oregano (tørret)",
+    "1 tsk. løgpulver",
+    "1 tsk. hvidløgspulver",
+    "flagesalt",
+    "100 g blandet grøn salat",
+    "1 rødløg",
+    "6 blommetomater",
+    "1 håndfuld bredbladet persille",
+    "4 spsk. olivenolie",
+    "2 spsk. sherryeddike (eller anden eddike)",
+    "2 spsk. citronsaft (friskpresset)",
+    "1 tsk. sennep",
+    "1 tsk. sukker",
+    "salt og friskkværnet peber"
+   ],
+   "stepCount": 8,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "kom"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "skål"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "bland",
+      "tilsæt"
+     ],
+     "ings": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      11
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "steg",
+      "bag",
+      "fordel",
+      "varm"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [
+      "20 minutter"
+     ],
+     "temp": [
+      200
+     ],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "ovn",
+      "bageplade"
+     ],
+     "done": [
+      "sprøde"
+     ],
+     "order": [],
+     "oven": [
+      "varmluft"
+     ]
+    },
+    {
+     "section": null,
+     "verbs": [
+      "bland",
+      "fordel",
+      "skyl"
+     ],
+     "ings": [
+      7
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "fad"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "skær"
+     ],
+     "ings": [
+      8,
+      9
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "steg",
+      "fordel",
+      "kom"
+     ],
+     "ings": [
+      0,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "rør",
+      "pisk",
+      "smag"
+     ],
+     "ings": [
+      1,
+      6,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "server",
+      "hæld",
+      "lun"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://madensverden.dk/wp-content/uploads/2017/08/billede-med-lun-kartoffelsalat-1.jpg",
+   "color": "#e8f8f8"
+  },
+  {
+   "id": "arla-hasselback-kartofler",
+   "site": "arla",
+   "siteName": "Arla",
+   "url": "https://www.arla.dk/opskrifter/hasselback-kartofler/",
+   "title": "Hasselback kartofler",
+   "course": "side",
+   "category": "Tilbehør",
+   "minutes": 75,
+   "serves": 6,
+   "ingredients": [
+    "10 store kartofler (ca. 1½ kg)",
+    "50 g smeltet smør",
+    "1½ tsk groft salt"
+   ],
+   "stepCount": 3,
+   "stepFacts": [
+    {
+     "section": "Hasselback kartofler",
+     "verbs": [
+      "skær"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Hasselback kartofler",
+     "verbs": [
+      "drys",
+      "læg",
+      "pensl",
+      "smør"
+     ],
+     "ings": [
+      1,
+      2
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "bradepande"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Hasselback kartofler",
+     "verbs": [
+      "steg"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [
+      "1 time"
+     ],
+     "temp": [
+      225
+     ],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "ovn"
+     ],
+     "done": [],
+     "order": [],
+     "oven": [
+      "midt i ovnen"
+     ]
+    }
+   ],
+   "image": "https://images.arla.com/recordid/43C84BB7-C8AE-4F24-8B90DD51F5115B4A/picture.jpg?width=720&height=1000&mode=crop&format=webp",
+   "color": "#989888"
+  },
+  {
+   "id": "madensverden-ovnkartofler-med-rosmarin",
+   "site": "madensverden",
+   "siteName": "Madens Verden",
+   "url": "https://madensverden.dk/ovnkartofler-med-rosmarin/",
+   "title": "Ovnkartofler med rosmarin bagt i ovnen",
+   "course": "side",
+   "category": "Tilbehør",
+   "minutes": 100,
+   "serves": 4,
+   "ingredients": [
+    "600 g små kartofler",
+    "3-4 kviste rosmarin",
+    "olivenolie",
+    "salt"
+   ],
+   "stepCount": 6,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "kom"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "skål"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "vend",
+      "tilsæt"
+     ],
+     "ings": [
+      0,
+      2
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "hak"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "kom"
+     ],
+     "ings": [
+      0,
+      1,
+      3
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "bag",
+      "fordel"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "fad"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "bag",
+      "varm"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [
+      "30 minutter"
+     ],
+     "temp": [
+      200
+     ],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": [
+      "varmluft"
+     ]
+    }
+   ],
+   "image": "https://madensverden.dk/wp-content/uploads/2017/03/ovnkartofler-med-rosmarin.jpg",
+   "color": "#f8f8f8"
+  },
+  {
+   "id": "arla-ovnbagte-kartoffelbade",
+   "site": "arla",
+   "siteName": "Arla",
+   "url": "https://www.arla.dk/opskrifter/ovnbagte-kartoffelbade/",
+   "title": "Ovnbagte kartoffelbåde",
+   "course": "side",
+   "category": "Tilbehør",
+   "minutes": 45,
+   "serves": 4,
+   "ingredients": [
+    "1 kg kartofler",
+    "1 spsk rapsolie",
+    "1 tsk flagesalt",
+    "2 dl creme fraiche",
+    "2 små knuste fed hvidløg",
+    "½ tsk groft salt",
+    "friskkværnet peber"
+   ],
+   "stepCount": 5,
+   "stepFacts": [
+    {
+     "section": "Kartoffelbåde",
+     "verbs": [
+      "skær"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Kartoffelbåde",
+     "verbs": [
+      "bland",
+      "kom",
+      "tilsæt"
+     ],
+     "ings": [
+      1
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "skål"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Kartoffelbåde",
+     "verbs": [
+      "bag",
+      "vend",
+      "varm"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [
+      "½ time"
+     ],
+     "temp": [
+      225
+     ],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": [
+      "varmluft",
+      "midt i ovnen"
+     ]
+    },
+    {
+     "section": "Kartoffelbåde",
+     "verbs": [
+      "drys"
+     ],
+     "ings": [
+      2,
+      5
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Hvidløgsdip",
+     "verbs": [
+      "rør",
+      "smag",
+      "server",
+      "drys"
+     ],
+     "ings": [
+      2,
+      4,
+      5,
+      6
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://images.arla.com/recordid/efdb9c9f188d4a5fa7c7aa3300ba95d0/ovnbagte-kartoffelbade.jpg?width=720&height=1000&mode=crop&format=webp",
+   "color": "#a8b8d8"
+  },
+  {
+   "id": "valdemarsro-kartoffelmos",
+   "site": "valdemarsro",
+   "siteName": "Valdemarsro",
+   "url": "https://www.valdemarsro.dk/kartoffelmos/",
+   "title": "Kartoffelmos",
+   "course": "side",
+   "category": "",
+   "minutes": 15,
+   "serves": 4,
+   "ingredients": [
+    "1 kg kartofler, skrællede",
+    "75 g smør, i tern",
+    "1½ dl mælk",
+    "1 knivspids muskatnød, friskrevt",
+    "salt og friskkværnet peber"
+   ],
+   "stepCount": 4,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "kog"
+     ],
+     "ings": [
+      0,
+      1
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [
+      "møre"
+     ],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "lun",
+      "varm"
+     ],
+     "ings": [
+      2
+     ],
+     "time": [],
+     "temp": [
+      50
+     ],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "pisk",
+      "mos",
+      "varm",
+      "tilsæt",
+      "smør"
+     ],
+     "ings": [
+      0,
+      1,
+      2
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [
+      "cremet"
+     ],
+     "order": [
+      "imens",
+      "efter"
+     ],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "smag"
+     ],
+     "ings": [
+      3,
+      4
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://www.valdemarsro.dk/wp-content/2007/09/kartoffelmos-opskrift.jpg",
+   "color": "#f8f8f8"
+  },
+  {
+   "id": "arla-pommes-frites-i-airfryer",
+   "site": "arla",
+   "siteName": "Arla",
+   "url": "https://www.arla.dk/opskrifter/pommes-frites-i-airfryer/",
+   "title": "Pommes frites i airfryer",
+   "course": "side",
+   "category": "Tilbehør, Fastfood",
+   "minutes": null,
+   "serves": 4,
+   "ingredients": [
+    "750 g bagekartofler",
+    "1 spsk smagsneutral olie",
+    "2 tsk groft salt",
+    "1 tsk hvidløgspulver",
+    "1 tsk tørret oregano",
+    "1 tsk tørret timian",
+    "1 tsk tørret basilikum",
+    "½ tsk paprika",
+    "¼ tsk cayennepeber"
+   ],
+   "stepCount": 4,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "skær",
+      "læg"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [
+      "30 min"
+     ],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "hæld"
+     ],
+     "ings": [
+      0,
+      4,
+      5,
+      6
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "bland",
+      "kom"
+     ],
+     "ings": [
+      1
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "skål"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "bag",
+      "kom"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [
+      "25 min"
+     ],
+     "temp": [
+      180
+     ],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "airfryer"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://images.arla.com/recordid/CBF681BB-AE11-4262-918DF41F117929FE/pommes-frites-i-airfryer.jpg?width=720&height=1000&mode=crop&format=webp",
+   "color": "#683808"
+  },
+  {
+   "id": "mummum-soede-kartofler-i-ovn",
+   "site": "mummum",
+   "siteName": "Mummum",
+   "url": "https://mummum.dk/soede-kartofler-i-ovn/",
+   "title": "Søde kartofler i ovn",
+   "course": "side",
+   "category": "Tilbehør",
+   "minutes": 30,
+   "serves": 2,
+   "ingredients": [
+    "800 g. sød kartoffel",
+    "2 fed hvidløg",
+    "3 spsk. raps- eller solsikkeolie",
+    "salt/peber"
+   ],
+   "stepCount": 6,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "varm"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [
+      200
+     ],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "ovn"
+     ],
+     "done": [],
+     "order": [],
+     "oven": [
+      "varmluft"
+     ]
+    },
+    {
+     "section": null,
+     "verbs": [],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "bag",
+      "skær",
+      "kom"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "bageplade"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "pres",
+      "bland"
+     ],
+     "ings": [
+      1,
+      2,
+      3
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "vend",
+      "hæld"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "bag",
+      "vend"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [
+      "20-25 minutter"
+     ],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [
+      "gyldne"
+     ],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://mummum.dk/wp-content/uploads/2024/09/soede-kartofler-i-ovn-min-860x769.jpg.webp",
+   "color": "#c8c8c8"
+  },
+  {
+   "id": "arla-sode-kartoffelfritter-i-airfryer",
+   "site": "arla",
+   "siteName": "Arla",
+   "url": "https://www.arla.dk/opskrifter/sode-kartoffelfritter-i-airfryer/",
+   "title": "Søde kartoffelfritter i airfryer",
+   "course": "side",
+   "category": "Tilbehør, Snacks",
+   "minutes": 25,
+   "serves": 2,
+   "ingredients": [
+    "2 søde kartofler (ca. 500 g)",
+    "1 tsk groft salt",
+    "1 tsk hvidløgspulver",
+    "½ tsk tørrede chiliflager",
+    "2 tsk majsstivelse",
+    "2 spsk smagsneutral olie"
+   ],
+   "stepCount": 4,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "skær"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "bland"
+     ],
+     "ings": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "bland",
+      "kom"
+     ],
+     "ings": [
+      5
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "skål"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "bag",
+      "kom"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [
+      "15 min"
+     ],
+     "temp": [
+      200
+     ],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "airfryer"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://images.arla.com/recordid/3EDAE0FE-3406-4159-BA9EC3BE660CA191/sode-kartoffelfritter-i-airfryer.jpg?width=720&height=1000&mode=crop&format=webp",
+   "color": "#c8c8c8"
+  },
+  {
+   "id": "arla-gron-salat",
+   "site": "arla",
+   "siteName": "Arla",
+   "url": "https://www.arla.dk/opskrifter/gron-salat/",
+   "title": "Grøn salat",
+   "course": "side",
+   "category": "Salater, Tilbehør",
+   "minutes": 15,
+   "serves": 4,
+   "ingredients": [
+    "2 spsk olivenolie",
+    "1 spsk hvidvinseddike",
+    "1 fed hvidløg",
+    "1 tsk honning",
+    "1 tsk salt",
+    "friskkværnet peber",
+    "Saften fra 1 citron (usprøjtet)",
+    "1 håndfuld frisk basilikum",
+    "100 g babysalatblade",
+    "100 g rucolasalat",
+    "1 rødløg i tynde ringe",
+    "30 g ristede pinjekerner"
+   ],
+   "stepCount": 2,
+   "stepFacts": [
+    {
+     "section": "Basilikum vinaigrette",
+     "verbs": [
+      "smag",
+      "kom"
+     ],
+     "ings": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Basilikum vinaigrette",
+     "verbs": [
+      "vend"
+     ],
+     "ings": [
+      8,
+      10,
+      11
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://images.arla.com/recordid/B0DB37CF-3D32-400E-ABC881C058DBDB50/picture.jpg?width=720&height=1000&mode=crop&format=webp",
+   "color": "#d8d8d8"
+  },
+  {
+   "id": "arla-agurkesalat",
+   "site": "arla",
+   "siteName": "Arla",
+   "url": "https://www.arla.dk/opskrifter/agurkesalat/",
+   "title": "Agurkesalat",
+   "course": "side",
+   "category": "Tilbehør, Hjemmelavet",
+   "minutes": 20,
+   "serves": 1,
+   "ingredients": [
+    "1 agurk i meget tynde skiver (ca. 300 g)",
+    "½ tsk groft salt",
+    "4 spsk sukker",
+    "4 spsk lagereddike",
+    "friskkværnet peber og 10 hele peberkorn"
+   ],
+   "stepCount": 4,
+   "stepFacts": [
+    {
+     "section": "Agurkesalat",
+     "verbs": [
+      "vend",
+      "trække"
+     ],
+     "ings": [
+      1
+     ],
+     "time": [
+      "5 min"
+     ],
+     "temp": [],
+     "heat": [
+      "trække"
+     ],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Agurkesalat",
+     "verbs": [
+      "drys",
+      "tilsæt"
+     ],
+     "ings": [
+      2,
+      3,
+      4
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Agurkesalat",
+     "verbs": [
+      "vend",
+      "trække"
+     ],
+     "ings": [],
+     "time": [
+      "10 min"
+     ],
+     "temp": [],
+     "heat": [
+      "trække"
+     ],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Agurkesalat",
+     "verbs": [
+      "smag",
+      "server"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://images.arla.com/recordid/129e30bc22ee4133b1c6aa39009ab7c8/agurkesalat.jpg?width=720&height=1000&mode=crop&format=webp",
+   "color": "#d8c8b8"
+  },
+  {
+   "id": "valdemarsro-asiatisk-agurkesalat",
+   "site": "valdemarsro",
+   "siteName": "Valdemarsro",
+   "url": "https://www.valdemarsro.dk/asiatisk-agurkesalat/",
+   "title": "Asiatisk agurkesalat",
+   "course": "side",
+   "category": "",
+   "minutes": 10,
+   "serves": 4,
+   "ingredients": [
+    "2 agurk",
+    "1 tsk salt",
+    "2 fed hvidløg, finthakket",
+    "2 spsk soja",
+    "1 spsk riseddike",
+    "½ øko lime, saft og fintrevet skal",
+    "2 tsk sukker",
+    "2 tsk sesamolie",
+    "1 tsk ingefær",
+    "½ tsk chiliflager",
+    "1 spsk sesamfrø, ristede",
+    "1 håndfuld frisk koriander"
+   ],
+   "stepCount": 3,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "skær",
+      "kom"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "skål"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "vend",
+      "drys",
+      "trække"
+     ],
+     "ings": [
+      1
+     ],
+     "time": [
+      "10 minutter"
+     ],
+     "temp": [],
+     "heat": [
+      "trække"
+     ],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "rør",
+      "vend",
+      "smag",
+      "server",
+      "drys",
+      "hæld",
+      "rist"
+     ],
+     "ings": [
+      0,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [
+      "inden servering"
+     ],
+     "oven": []
+    }
+   ],
+   "image": "https://www.valdemarsro.dk/wp-content/2024/04/asiatiske-agurkesalat_opskrift.jpg",
+   "color": "#f8e8e8"
+  },
+  {
+   "id": "madensverden-coleslaw",
+   "site": "madensverden",
+   "siteName": "Madens Verden",
+   "url": "https://madensverden.dk/coleslaw/",
+   "title": "Coleslaw",
+   "course": "side",
+   "category": "Salat",
+   "minutes": 100,
+   "serves": 4,
+   "ingredients": [
+    "250 g hvidkål",
+    "150 g gulerødder",
+    "3 spsk. citronsaft (friskpresset)",
+    "2 spsk. æbleeddike",
+    "1 spsk. sukker",
+    "2 dl creme fraiche",
+    "2 dl mayonnaise",
+    "2 tsk sukker",
+    "salt og friskkværnet peber"
+   ],
+   "stepCount": 7,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "riv"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [],
+     "ings": [
+      1
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "bland",
+      "kom"
+     ],
+     "ings": [
+      0,
+      1
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "skål"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "bland",
+      "vend",
+      "læg",
+      "kom"
+     ],
+     "ings": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "rør",
+      "smag",
+      "kom",
+      "tilsæt"
+     ],
+     "ings": [
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "skål"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "vend",
+      "hæld"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "skål"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "server"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://madensverden.dk/wp-content/uploads/2021/04/hjemmelavet-coleslaw.jpg",
+   "color": "#181818"
+  },
+  {
+   "id": "arla-gulerodssalat",
+   "site": "arla",
+   "siteName": "Arla",
+   "url": "https://www.arla.dk/opskrifter/gulerodssalat/",
+   "title": "Gulerodssalat",
+   "course": "side",
+   "category": "Salater, Madpakke, Tilbehør",
+   "minutes": 15,
+   "serves": 4,
+   "ingredients": [
+    "3 spsk friskpresset appelsinsaft",
+    "½ tsk groft salt",
+    "friskkværnet peber",
+    "1 rødt æble i tern (ca. 125 g)",
+    "6 groftrevne gulerødder (ca. 450 g)",
+    "100 g rosiner",
+    "2 dl strimlede blade af bredbladet persille"
+   ],
+   "stepCount": 3,
+   "stepFacts": [
+    {
+     "section": "Gulerodssalat",
+     "verbs": [
+      "pisk"
+     ],
+     "ings": [
+      0,
+      1,
+      2
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "skål"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Gulerodssalat",
+     "verbs": [
+      "vend"
+     ],
+     "ings": [
+      4,
+      5,
+      6
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [
+      "halvdelen",
+      "først"
+     ],
+     "oven": []
+    },
+    {
+     "section": "Gulerodssalat",
+     "verbs": [
+      "server",
+      "pynt"
+     ],
+     "ings": [
+      6
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [
+      "resten"
+     ],
+     "oven": []
+    }
+   ],
+   "image": "https://images.arla.com/recordid/A6095C86-DAB6-4C4A-9A721B92C054814F/gulerodssalat.jpg?width=720&height=1000&mode=crop&format=webp",
+   "color": "#b8c8c8"
+  },
+  {
+   "id": "arla-broccolisalat",
+   "site": "arla",
+   "siteName": "Arla",
+   "url": "https://www.arla.dk/opskrifter/broccolisalat/",
+   "title": "Broccolisalat",
+   "course": "side",
+   "category": "Salater, Tilbehør",
+   "minutes": 30,
+   "serves": 4,
+   "ingredients": [
+    "100 g bacontern",
+    "1 dl fraiche",
+    "1½ spsk sød fransk sennep",
+    "1 spsk friskpresset citronsaft",
+    "¾ tsk groft salt",
+    "friskkværnet peber",
+    "1 broccoli",
+    "1 æble i tynde skiver",
+    "1 rødløg i tynde både",
+    "½ dl tørrede tranebær"
+   ],
+   "stepCount": 6,
+   "stepFacts": [
+    {
+     "section": "Stegt bacon",
+     "verbs": [
+      "steg",
+      "læg",
+      "varm"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [
+      "2 min"
+     ],
+     "temp": [],
+     "heat": [
+      "middel varme",
+      "høj varme"
+     ],
+     "lid": [],
+     "in": [
+      "pande"
+     ],
+     "done": [
+      "gyldne",
+      "sprøde"
+     ],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Stegt bacon",
+     "verbs": [
+      "dryp"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Dressing",
+     "verbs": [
+      "rør"
+     ],
+     "ings": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Dressing",
+     "verbs": [
+      "skær"
+     ],
+     "ings": [
+      6
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Dressing",
+     "verbs": [
+      "vend"
+     ],
+     "ings": [
+      6,
+      7,
+      8
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Dressing",
+     "verbs": [
+      "steg",
+      "drys"
+     ],
+     "ings": [
+      0,
+      9
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://images.arla.com/recordid/E1A8A2AE-3D51-4DE8-AD89982313700843/picture.jpg?width=720&height=1000&mode=crop&format=webp",
+   "color": "#7898b8"
+  },
+  {
+   "id": "mummum-salat-med-agurk-og-tomat",
+   "site": "mummum",
+   "siteName": "Mummum",
+   "url": "https://mummum.dk/salat-med-agurk-og-tomat/",
+   "title": "Salat med agurk og tomat",
+   "course": "side",
+   "category": "Grønne salater",
+   "minutes": 15,
+   "serves": 4,
+   "ingredients": [
+    "5 stk. tomat",
+    "0,5 stk. agurk",
+    "1 stk. rødløg",
+    "1 pk. frisk mozzarella",
+    "1 håndfuld frisk basilikum",
+    "30 g. pinjekerner",
+    "1 dl. balsamico",
+    "2 spsk. olivenolie",
+    "salt/peber"
+   ],
+   "stepCount": 13,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "kom"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "gryde"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "varm"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [
+      "middel varme"
+     ],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "kog",
+      "simr"
+     ],
+     "ings": [],
+     "time": [
+      "10 minutter"
+     ],
+     "temp": [],
+     "heat": [
+      "simre"
+     ],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "hæld",
+      "varm"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "rist"
+     ],
+     "ings": [
+      5
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "pande"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "skær",
+      "halver"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "skær",
+      "halver"
+     ],
+     "ings": [
+      1
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "skær"
+     ],
+     "ings": [
+      2
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "vend"
+     ],
+     "ings": [
+      0,
+      1,
+      2
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "fordel"
+     ],
+     "ings": [
+      3
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "fad"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "fordel"
+     ],
+     "ings": [
+      7
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "fordel",
+      "rist"
+     ],
+     "ings": [
+      4,
+      5,
+      8
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "server"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://mummum.dk/wp-content/uploads/2023/05/4Y7A5694-min-804x860.jpg.webp",
+   "color": "#e8e8e8"
+  },
+  {
+   "id": "madensverden-roedkaalssalat",
+   "site": "madensverden",
+   "siteName": "Madens Verden",
+   "url": "https://madensverden.dk/roedkaalssalat/",
+   "title": "Rødkålssalat",
+   "course": "side",
+   "category": "Salat",
+   "minutes": 10,
+   "serves": 4,
+   "ingredients": [
+    "0,5 rødkål (ikke stokken, skåret fra den øverste ende)",
+    "2 spsk. æbleeddike",
+    "1 æble (afhængig af størrelse, i tynde både)",
+    "1 granatæble (kun kernerne)",
+    "50 g tranebær (tørrede)",
+    "2 spsk. æbleeddike",
+    "3 spsk. olivenolie",
+    "3 spsk. appelsinsaft (friskpresset)",
+    "1 spsk. honning",
+    "salt og friskkværnet peber"
+   ],
+   "stepCount": 6,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "vend",
+      "kom",
+      "tilsæt",
+      "trække"
+     ],
+     "ings": [
+      0,
+      1,
+      5,
+      9
+     ],
+     "time": [
+      "15 minutter"
+     ],
+     "temp": [],
+     "heat": [
+      "trække"
+     ],
+     "lid": [],
+     "in": [
+      "skål"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "skær"
+     ],
+     "ings": [
+      1,
+      2,
+      3,
+      5
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [],
+     "ings": [
+      3
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "kom"
+     ],
+     "ings": [
+      0,
+      3,
+      4
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "rør",
+      "smag"
+     ],
+     "ings": [
+      1,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "vend",
+      "hæld"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://madensverden.dk/wp-content/uploads/2021/11/roedkalssalat.jpg",
+   "color": "#f8f8f8"
+  },
+  {
+   "id": "madensverden-raakostsalat-spidskaal",
+   "site": "madensverden",
+   "siteName": "Madens Verden",
+   "url": "https://madensverden.dk/raakostsalat-spidskaal/",
+   "title": "Råkostsalat med spidskål og gulerødder",
+   "course": "side",
+   "category": "Salat",
+   "minutes": 10,
+   "serves": 4,
+   "ingredients": [
+    "1 lille spidskål (eller en halv stor spidskål)",
+    "2 gulerødder (afhængig af størrelse)",
+    "70 g tranebær (tørrede)",
+    "2 spsk. citronsaft (helst friskpresset)"
+   ],
+   "stepCount": 5,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "skær"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "læg"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "riv"
+     ],
+     "ings": [
+      1
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "drys",
+      "hæld"
+     ],
+     "ings": [
+      2,
+      3
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [
+      "til sidst"
+     ],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "vend",
+      "server"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://madensverden.dk/wp-content/uploads/2017/02/racc8akost-med-spidskacc8al-og-guleroedder.jpg",
+   "color": "#282828"
+  },
+  {
+   "id": "madensverden-basmati-ris",
+   "site": "madensverden",
+   "siteName": "Madens Verden",
+   "url": "https://madensverden.dk/basmati-ris/",
+   "title": "Basmati ris i bouillon med karry og broccoli",
+   "course": "side",
+   "category": "Tilbehør",
+   "minutes": null,
+   "serves": 4,
+   "ingredients": [
+    "1 rødløg",
+    "2 fed hvidløg",
+    "1 rød peberfrugt",
+    "2 tsk. karry",
+    "1/2 tsk. spidskommen",
+    "4 dl basmati ris",
+    "7 dl bouillon (varm )",
+    "1 potte persille",
+    "1 lille broccoli",
+    "salt og friskkværnet peber"
+   ],
+   "stepCount": 7,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "hak",
+      "skær"
+     ],
+     "ings": [
+      0,
+      1,
+      2
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "svits",
+      "varm",
+      "kom"
+     ],
+     "ings": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      8
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "gryde"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "kog",
+      "varm",
+      "kom",
+      "skyl"
+     ],
+     "ings": [
+      5,
+      6,
+      9
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [
+      "koge op"
+     ],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "kog",
+      "tilsæt"
+     ],
+     "ings": [
+      5,
+      9
+     ],
+     "time": [
+      "12 minutter"
+     ],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [
+      "møre"
+     ],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "kog",
+      "damp",
+      "dryp"
+     ],
+     "ings": [
+      5,
+      8,
+      9
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [
+      "imens"
+     ],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "hak"
+     ],
+     "ings": [
+      7
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "kog",
+      "vend",
+      "smag",
+      "server"
+     ],
+     "ings": [
+      2,
+      5,
+      7,
+      8,
+      9
+     ],
+     "time": [
+      "5-10 minutter"
+     ],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [
+      "til sidst"
+     ],
+     "oven": []
+    }
+   ],
+   "image": "https://madensverden.dk/wp-content/uploads/2019/02/basmati-ris-med-karry-og-broccoli.jpg",
+   "color": "#f8e8f8"
+  },
+  {
+   "id": "madensverden-loese-ris",
+   "site": "madensverden",
+   "siteName": "Madens Verden",
+   "url": "https://madensverden.dk/loese-ris/",
+   "title": "Løse ris med ærter, peberfrugt og forårsløg",
+   "course": "side",
+   "category": "Tilbehør",
+   "minutes": 30,
+   "serves": 4,
+   "ingredients": [
+    "250 g ris",
+    "1 bundt forårsløg",
+    "1 rød peberfrugt",
+    "200 g ærter",
+    "1 håndfuld persille (finthakket)",
+    "citronsaft (friskpresset)",
+    "salt og friskkværnet peber"
+   ],
+   "stepCount": 6,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "kog",
+      "trække"
+     ],
+     "ings": [
+      0,
+      6
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "skær"
+     ],
+     "ings": [
+      1,
+      2
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "svits",
+      "varm"
+     ],
+     "ings": [
+      1,
+      2
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [
+      "middel varme"
+     ],
+     "lid": [],
+     "in": [
+      "gryde"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "steg",
+      "tilsæt"
+     ],
+     "ings": [
+      3
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "kog",
+      "vend"
+     ],
+     "ings": [
+      4
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "smag"
+     ],
+     "ings": [
+      2,
+      5,
+      6
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://madensverden.dk/wp-content/uploads/2019/04/loese-ris-med-aerter-og-peberfrugt.jpg",
+   "color": "#c8a888"
+  },
+  {
+   "id": "arla-rissalat",
+   "site": "arla",
+   "siteName": "Arla",
+   "url": "https://www.arla.dk/opskrifter/rissalat/",
+   "title": "Rissalat",
+   "course": "side",
+   "category": "Tilbehør",
+   "minutes": 45,
+   "serves": 10,
+   "ingredients": [
+    "3 dl risblanding med vilde ris (ca. 3 dl)",
+    "1 rød peberfrugt i tern",
+    "1 grøn peberfrugt i tern",
+    "1 gul peberfrugt i tern",
+    "1 grofthakket rødløg",
+    "200 g bladselleri i tynde skiver",
+    "200 g blandede, tørrede frugter og nødder",
+    "100 g tørrede abrikoser i strimler",
+    "100 g svesker i strimler",
+    "100 g afdryppede ananas fra dåse, i stykker",
+    "75 g mild mangochutney, fx med ananas",
+    "¾ dl græsk yoghurt",
+    "1 tsk garam masala"
+   ],
+   "stepCount": 2,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "kog"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [
+      "efter"
+     ],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "vend",
+      "smag",
+      "tilsæt"
+     ],
+     "ings": [
+      1,
+      2,
+      3,
+      10,
+      11,
+      12
+     ],
+     "time": [
+      "½ time"
+     ],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://images.arla.com/recordid/73c699115876430e8e98a6e4012f07b2/rissalat.jpg?width=720&height=1000&mode=crop&format=webp",
+   "color": "#f8f8f8"
+  },
+  {
+   "id": "arla-bulgursalat",
+   "site": "arla",
+   "siteName": "Arla",
+   "url": "https://www.arla.dk/opskrifter/bulgursalat/",
+   "title": "Bulgursalat",
+   "course": "side",
+   "category": "Salater, Aftensmad, Tilbehør",
+   "minutes": 30,
+   "serves": 4,
+   "ingredients": [
+    "175 g bulgur (ca. 2¼)",
+    "2 spsk jomfruolivenolie",
+    "1 spsk æblecidereddike",
+    "1 lille finthakket fed hvidløg",
+    "½ tsk groft salt",
+    "friskkværnet peber",
+    "2 dl finthakkede krydderurter, fx persille, mynte og basilikum",
+    "200 g halverede cherrytomater",
+    "150 g optøede edamamebønner",
+    "150 g grillede peberfrugter i olie i strimler",
+    "1 agurk i tern",
+    "1 rødløg i tynde ringe",
+    "1 citron",
+    "¾ dl saltede mandler",
+    "2 dl fraiche",
+    "½ tsk salt",
+    "friskkværnet peber"
+   ],
+   "stepCount": 6,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "kog",
+      "dryp"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [
+      "efter"
+     ],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "pisk"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "vend",
+      "lun",
+      "kom"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "skål"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "smag",
+      "tilsæt"
+     ],
+     "ings": [
+      6,
+      12,
+      13
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Dressing",
+     "verbs": [
+      "rør",
+      "smag"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Dressing",
+     "verbs": [
+      "server"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://images.arla.com/recordid/FEB46A19-11C7-4BA5-8670EBA5E9CD5428/bulgursalat.jpg?width=720&height=1000&mode=crop&format=webp",
+   "color": "#f8f8f8"
+  },
+  {
+   "id": "madensverden-couscous-salat",
+   "site": "madensverden",
+   "siteName": "Madens Verden",
+   "url": "https://madensverden.dk/couscous-salat/",
+   "title": "Couscous salat",
+   "course": "side",
+   "category": "Salat",
+   "minutes": 15,
+   "serves": 4,
+   "ingredients": [
+    "5 dl vand",
+    "salt",
+    "3 dl couscous",
+    "olivenolie",
+    "250 g tomater",
+    "1 rød peberfrugt",
+    "1 lille agurk",
+    "1 bundt forårsløg",
+    "1 håndfuld persille",
+    "citronsaft (friskpresset)"
+   ],
+   "stepCount": 6,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "kog",
+      "tilsæt"
+     ],
+     "ings": [
+      0,
+      1
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "gryde"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "rør",
+      "læg",
+      "kom",
+      "trække"
+     ],
+     "ings": [
+      2
+     ],
+     "time": [
+      "5 minutter"
+     ],
+     "temp": [],
+     "heat": [
+      "trække"
+     ],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "rør",
+      "tilsæt"
+     ],
+     "ings": [
+      2,
+      3
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "skær"
+     ],
+     "ings": [
+      4,
+      5,
+      6
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "hak"
+     ],
+     "ings": [
+      7,
+      8
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [
+      "til sidst"
+     ],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "vend",
+      "kom"
+     ],
+     "ings": [
+      2,
+      3,
+      9
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "skål"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://madensverden.dk/wp-content/uploads/2018/06/billede-resultat-for-couscous-salat.jpg",
+   "color": "#f8f8d8"
+  },
+  {
+   "id": "arla-quinoasalat1",
+   "site": "arla",
+   "siteName": "Arla",
+   "url": "https://www.arla.dk/opskrifter/quinoasalat1/",
+   "title": "Quinoasalat",
+   "course": "side",
+   "category": "Salater, Tilbehør",
+   "minutes": 55,
+   "serves": 4,
+   "ingredients": [
+    "2 søde kartofler",
+    "2 spsk olie (fra salatosten)",
+    "1 tsk groft salt",
+    "friskkværnet peber",
+    "100 g quinoa, hvid, rød eller sort",
+    "50 g hakket grønkål",
+    "1 dl hakket persille",
+    "1 finthakket rødløg",
+    "1 lille granatæble, kernerne heraf",
+    "100 g salatost i tern",
+    "1 spsk rapsolie",
+    "½ citron (usprøjtet), saft og skal heraf"
+   ],
+   "stepCount": 3,
+   "stepFacts": [
+    {
+     "section": "Bagte søde kartofler",
+     "verbs": [
+      "bag",
+      "skær",
+      "bland",
+      "varm"
+     ],
+     "ings": [
+      0,
+      1,
+      2,
+      3,
+      10
+     ],
+     "time": [
+      "25 min"
+     ],
+     "temp": [
+      225
+     ],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": [
+      "midt i ovnen"
+     ]
+    },
+    {
+     "section": "Quinoasalat",
+     "verbs": [
+      "kog"
+     ],
+     "ings": [
+      4
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Quinoasalat",
+     "verbs": [
+      "bag",
+      "bland",
+      "vend",
+      "smag"
+     ],
+     "ings": [
+      0,
+      9
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://images.arla.com/recordid/86DC65B1-4A8B-41D0-96FC412F37BBCFBC/quinoasalat1.jpg?width=720&height=1000&mode=crop&format=webp",
+   "color": "#080808"
+  },
+  {
+   "id": "madensverden-bagte-rodfrugter",
+   "site": "madensverden",
+   "siteName": "Madens Verden",
+   "url": "https://madensverden.dk/bagte-rodfrugter/",
+   "title": "Bagte rodfrugter",
+   "course": "side",
+   "category": "Tilbehør",
+   "minutes": 60,
+   "serves": 4,
+   "ingredients": [
+    "1 kg rodfrugter (blandede, evt. knoldselleri, kartofler, persillerod, pastinak, rødbede, gulerod eller majroe)",
+    "3 tsk sennep",
+    "2 spsk. akaciehonning",
+    "2 spsk. balsamico",
+    "4 spsk. olivenolie",
+    "2 spsk. timian (friske blade, evt. også rosmarin og persille)",
+    "3 spsk. citronsaft",
+    "salt og friskkværnet peber"
+   ],
+   "stepCount": 10,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [],
+     "ings": [],
+     "time": [],
+     "temp": [
+      180
+     ],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "skær",
+      "kom"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "fad"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "rør"
+     ],
+     "ings": [
+      1,
+      2,
+      3,
+      4,
+      6
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "bland",
+      "vend",
+      "hæld",
+      "tilsæt"
+     ],
+     "ings": [
+      0,
+      5,
+      7
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "fordel",
+      "jævn"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "bag",
+      "vend",
+      "jævn"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [
+      "45 minutter",
+      "20-25 minutter"
+     ],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [
+      "efter"
+     ],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [],
+     "ings": [
+      0,
+      7
+     ],
+     "time": [
+      "40 minutter"
+     ],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [
+      "efter"
+     ],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "smag",
+      "server"
+     ],
+     "ings": [
+      6,
+      7
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [
+      "inden servering"
+     ],
+     "oven": []
+    }
+   ],
+   "image": "https://madensverden.dk/wp-content/uploads/2016/03/bagte-rodfrugter-1.jpg",
+   "color": "#f8f8f8"
+  },
+  {
+   "id": "madensverden-grillede-groentsager",
+   "site": "madensverden",
+   "siteName": "Madens Verden",
+   "url": "https://madensverden.dk/grillede-groentsager/",
+   "title": "Grillede grøntsager",
+   "course": "side",
+   "category": "Tilbehør",
+   "minutes": 25,
+   "serves": 4,
+   "ingredients": [
+    "250 g champignon (i skiver eller kvarte)",
+    "2 spsk. olivenolie (til stegning)",
+    "2 løg (hakket)",
+    "4 fed hvidløg (i tynde skiver)",
+    "1 rød peberfrugt (i grove tern)",
+    "1 lille squash (i mindre tern)",
+    "1 lille aubergine (i mindre tern)",
+    "150 g tomater (gerne små, i kvarte)",
+    "2 spsk. balsamico",
+    "1 spsk. honning",
+    "1 citron",
+    "salt og friskkværnet peber",
+    "1 håndfuld persille (hakket)"
+   ],
+   "stepCount": 6,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "grill",
+      "varm"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [
+      "høj varme"
+     ],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "steg",
+      "kom"
+     ],
+     "ings": [
+      0,
+      1
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [
+      "først"
+     ],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "svits",
+      "kom",
+      "tilsæt"
+     ],
+     "ings": [
+      1,
+      2,
+      3
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "steg",
+      "vend",
+      "kom"
+     ],
+     "ings": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "hak",
+      "vend",
+      "smag",
+      "server"
+     ],
+     "ings": [
+      4,
+      8,
+      9,
+      11,
+      12
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [
+      "inden servering"
+     ],
+     "oven": []
+    }
+   ],
+   "image": "https://madensverden.dk/wp-content/uploads/2025/06/grillede-groentsager.jpg",
+   "color": "#f8f8f8"
+  },
+  {
+   "id": "arla-butternut-squash-i-ovn",
+   "site": "arla",
+   "siteName": "Arla",
+   "url": "https://www.arla.dk/opskrifter/butternut-squash-i-ovn/",
+   "title": "Butternutsquash i ovn",
+   "course": "side",
+   "category": "Madpakke, Mellemmåltid, Tilbehør, Snacks",
+   "minutes": 45,
+   "serves": 4,
+   "ingredients": [
+    "12 tynde både butternut squash (ca. 350 g)",
+    "½ spsk olivenolie",
+    "½ tsk stødt spidskommen",
+    "2 skiver hårdtristet mørkt rugbrød",
+    "½ tsk groft salt",
+    "200 g kvark eller fraiche",
+    "bredbladet persille"
+   ],
+   "stepCount": 4,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "drys",
+      "pensl"
+     ],
+     "ings": [
+      1,
+      2
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "bag",
+      "grill",
+      "fordel"
+     ],
+     "ings": [],
+     "time": [
+      "15 min",
+      "7-10 min"
+     ],
+     "temp": [
+      200
+     ],
+     "heat": [],
+     "lid": [
+      "alufolie"
+     ],
+     "in": [
+      "ovn",
+      "bageplade",
+      "grill"
+     ],
+     "done": [
+      "gyldne"
+     ],
+     "order": [],
+     "oven": [
+      "midt i ovnen",
+      "øverst"
+     ]
+    },
+    {
+     "section": null,
+     "verbs": [
+      "skær",
+      "læg",
+      "rist"
+     ],
+     "ings": [
+      3
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "server",
+      "drys",
+      "pynt"
+     ],
+     "ings": [
+      4,
+      5,
+      6
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://images.arla.com/recordid/D5C98284-211E-438E-AF4C8E3A953DE44A/butternut-squash-i-ovn.jpg?width=720&height=1000&mode=crop&format=webp",
+   "color": "#685848"
+  },
+  {
+   "id": "arla-grillede-gronne-asparges",
+   "site": "arla",
+   "siteName": "Arla",
+   "url": "https://www.arla.dk/opskrifter/grillede-gronne-asparges/",
+   "title": "Grillede grønne asparges",
+   "course": "side",
+   "category": "Tilbehør, Snacks",
+   "minutes": 30,
+   "serves": 8,
+   "ingredients": [
+    "100 g salatost i tern",
+    "150 g græsk yoghurt",
+    "groftkværnet peber",
+    "24 grønne asparges (ca. 400 g)",
+    "2 spsk rapsolie",
+    "1 tsk sukker",
+    "8 skiver bacon i skiver"
+   ],
+   "stepCount": 8,
+   "stepFacts": [
+    {
+     "section": "Ostecreme",
+     "verbs": [
+      "rør",
+      "mos"
+     ],
+     "ings": [
+      0,
+      1,
+      2
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "skål"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Ostecreme",
+     "verbs": [
+      "server"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Ostecreme",
+     "verbs": [
+      "smag"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Grillede grønne asparges",
+     "verbs": [],
+     "ings": [
+      3
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Grillede grønne asparges",
+     "verbs": [
+      "pisk",
+      "pensl"
+     ],
+     "ings": [
+      4,
+      5
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Grillede grønne asparges",
+     "verbs": [],
+     "ings": [
+      3
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [
+      "resten"
+     ],
+     "oven": []
+    },
+    {
+     "section": "Grillede grønne asparges",
+     "verbs": [
+      "grill",
+      "varm"
+     ],
+     "ings": [],
+     "time": [
+      "1 min",
+      "3 min"
+     ],
+     "temp": [],
+     "heat": [
+      "kraftig varme"
+     ],
+     "lid": [],
+     "in": [
+      "grill"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Grillede grønne asparges",
+     "verbs": [
+      "server"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://images.arla.com/recordid/BF1CACB8-6F3B-4352-8E112C8D5E8993A4/grillede-gronne-asparges.jpg?width=720&height=1000&mode=crop&format=webp",
+   "color": "#d8d8e8"
+  },
+  {
+   "id": "madensverden-opskrift-paa-honningglaserede-groentsager",
+   "site": "madensverden",
+   "siteName": "Madens Verden",
+   "url": "https://madensverden.dk/opskrift-paa-honningglaserede-groentsager/",
+   "title": "Opskrift på honningglaserede grøntsager",
+   "course": "side",
+   "category": "Tilbehør",
+   "minutes": 15,
+   "serves": 4,
+   "ingredients": [
+    "3-4 gulerødder (mellemstore)",
+    "1 bundt grønne asparges",
+    "2 rødløg",
+    "2 spsk. smør",
+    "3 spsk. honning",
+    "salt og friskkværnet peber"
+   ],
+   "stepCount": 6,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "skær"
+     ],
+     "ings": [
+      1
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [],
+     "ings": [
+      2
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [
+      "tykke"
+     ],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "vend",
+      "varm",
+      "smør"
+     ],
+     "ings": [
+      1,
+      3
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "pande"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "kom",
+      "smør"
+     ],
+     "ings": [
+      3,
+      4
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "server",
+      "krydr"
+     ],
+     "ings": [
+      5
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://madensverden.dk/wp-content/uploads/2018/11/honningglaserede-groentsager.jpg",
+   "color": "#080808"
+  },
+  {
+   "id": "madensverden-lynstegt-spidskaal",
+   "site": "madensverden",
+   "siteName": "Madens Verden",
+   "url": "https://madensverden.dk/lynstegt-spidskaal/",
+   "title": "Lynstegt spidskål",
+   "course": "side",
+   "category": "Tilbehør",
+   "minutes": 5,
+   "serves": 4,
+   "ingredients": [
+    "1 spidskål (selvfølgelig gerne dansk og økologisk)",
+    "3 spsk. rapsolie",
+    "salt"
+   ],
+   "stepCount": 7,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "skyl"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "skær"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "skær"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "varm",
+      "kom"
+     ],
+     "ings": [
+      1
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [
+      "god varme"
+     ],
+     "lid": [],
+     "in": [
+      "pande"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "læg"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [
+      "falder sammen"
+     ],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "vend"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "server",
+      "krydr"
+     ],
+     "ings": [
+      0,
+      2
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [
+      "til sidst"
+     ],
+     "oven": []
+    }
+   ],
+   "image": "https://madensverden.dk/wp-content/uploads/2017/05/billede-resultat-for-lynstegt-spidskacc8al.jpg",
+   "color": "#f8f8f8"
+  },
+  {
+   "id": "madensverden-blomkaalsmos",
+   "site": "madensverden",
+   "siteName": "Madens Verden",
+   "url": "https://madensverden.dk/blomkaalsmos/",
+   "title": "Blomkålsmos",
+   "course": "side",
+   "category": "Tilbehør",
+   "minutes": 20,
+   "serves": 4,
+   "ingredients": [
+    "1 blomkål (snittes groft)",
+    "1 spsk. æbleeddike (eller anden lys eddike)",
+    "50 g smør (eller lidt mere)",
+    "salt og friskkværnet peber"
+   ],
+   "stepCount": 5,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "skær"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "kog",
+      "kom"
+     ],
+     "ings": [
+      0,
+      2
+     ],
+     "time": [
+      "5-7 minutter"
+     ],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "gryde"
+     ],
+     "done": [
+      "mør"
+     ],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "kog",
+      "damp",
+      "hæld"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "tilsæt",
+      "smør"
+     ],
+     "ings": [
+      1,
+      2,
+      3
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "vend",
+      "pisk",
+      "smag",
+      "mos",
+      "tilsæt",
+      "smør"
+     ],
+     "ings": [
+      2
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [
+      "til sidst"
+     ],
+     "oven": []
+    }
+   ],
+   "image": "https://madensverden.dk/wp-content/uploads/2022/02/blomkalsmos.jpg",
+   "color": "#080808"
+  },
+  {
+   "id": "arla-grillede-majs-med-chilismor",
+   "site": "arla",
+   "siteName": "Arla",
+   "url": "https://www.arla.dk/opskrifter/grillede-majs-med-chilismor/",
+   "title": "Grillede majs",
+   "course": "side",
+   "category": "Tilbehør",
+   "minutes": 30,
+   "serves": 4,
+   "ingredients": [
+    "100 g blødt smør",
+    "½ dl hakket frisk koriander eller persille",
+    "½ spsk fintrevet limeskal (usprøjtet)",
+    "½ spsk friskpresset limesaft",
+    "½ tsk finthakket rød chilipeber",
+    "½ tsk groft salt",
+    "4 majskolber",
+    "50 g smuldret salatost i tern"
+   ],
+   "stepCount": 2,
+   "stepFacts": [
+    {
+     "section": "Chilismør",
+     "verbs": [
+      "rør",
+      "smør"
+     ],
+     "ings": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Grillede majs",
+     "verbs": [
+      "grill",
+      "server",
+      "varm"
+     ],
+     "ings": [
+      6,
+      7
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [
+      "høj varme"
+     ],
+     "lid": [],
+     "in": [
+      "grill"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://images.arla.com/recordid/7128c53162fa4056b9fba6e900f94332/grillede-majs-med-chilismor.jpg?width=720&height=1000&mode=crop&format=webp",
+   "color": "#080808"
+  },
+  {
+   "id": "valdemarsro-tzatziki",
+   "site": "valdemarsro",
+   "siteName": "Valdemarsro",
+   "url": "https://www.valdemarsro.dk/tzatziki/",
+   "title": "Tzatziki",
+   "course": "side",
+   "category": "",
+   "minutes": 10,
+   "serves": 4,
+   "ingredients": [
+    "5 dl græsk yoghurt 10 %",
+    "2 agurk",
+    "3 fed hvidløg",
+    "2 spsk olivenolie",
+    "salt og friskkværnet peber"
+   ],
+   "stepCount": 3,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "halver"
+     ],
+     "ings": [
+      1
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "riv",
+      "vend",
+      "dryp",
+      "trække"
+     ],
+     "ings": [
+      1,
+      4
+     ],
+     "time": [
+      "5-10 minutter"
+     ],
+     "temp": [],
+     "heat": [
+      "trække"
+     ],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "rør",
+      "smag"
+     ],
+     "ings": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://www.valdemarsro.dk/wp-content/2018/02/tzatziki-opskrift.jpeg",
+   "color": "#d8d8e8"
+  },
+  {
+   "id": "mummum-raita",
+   "site": "mummum",
+   "siteName": "Mummum",
+   "url": "https://mummum.dk/raita/",
+   "title": "Raita",
+   "course": "side",
+   "category": "Dyppelse",
+   "minutes": 15,
+   "serves": 4,
+   "ingredients": [
+    "300 g. græsk yoghurt",
+    "0,25 stk. agurk",
+    "1 stk. tomat",
+    "0,25 bundt frisk koriander",
+    "0,25 bundt frisk persille",
+    "0,5 tsk. stødt spidskommen",
+    "salt"
+   ],
+   "stepCount": 3,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "hak"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "bland"
+     ],
+     "ings": [
+      0,
+      5,
+      6
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "smag"
+     ],
+     "ings": [
+      5,
+      6
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [
+      "efter"
+     ],
+     "oven": []
+    }
+   ],
+   "image": "https://mummum.dk/wp-content/uploads/2022/01/IMG_9407-min-860x758.jpg.webp",
+   "color": "#e8e8e8"
+  },
+  {
+   "id": "madensverden-aioli-verdens-bedstehvidloegs-mayonnaise",
+   "site": "madensverden",
+   "siteName": "Madens Verden",
+   "url": "https://madensverden.dk/aioli-verdens-bedstehvidloegs-mayonnaise/",
+   "title": "Aioli",
+   "course": "side",
+   "category": "Dressing",
+   "minutes": 10,
+   "serves": 4,
+   "ingredients": [
+    "2 pasteuriserede æggeblommer",
+    "1 tsk. sennep",
+    "1 tsk. hvidvinseddike",
+    "3 fed hvidløg",
+    "2,5 dl olivenolie",
+    "salt og friskkværnet peber"
+   ],
+   "stepCount": 7,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "pisk"
+     ],
+     "ings": [
+      0,
+      1
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [
+      "først"
+     ],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "pisk"
+     ],
+     "ings": [
+      2
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "pres",
+      "rør"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "pisk"
+     ],
+     "ings": [
+      4
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "pisk"
+     ],
+     "ings": [
+      4
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [],
+     "ings": [
+      4
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "smag"
+     ],
+     "ings": [
+      5
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "skål"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://madensverden.dk/wp-content/uploads/2017/05/aioli-hjemmelavet-opskrift.jpg",
+   "color": "#a87858"
+  },
+  {
+   "id": "valdemarsro-hvidloegsflutes",
+   "site": "valdemarsro",
+   "siteName": "Valdemarsro",
+   "url": "https://www.valdemarsro.dk/hvidloegsflutes/",
+   "title": "Hvidløgsflutes",
+   "course": "side",
+   "category": "",
+   "minutes": 30,
+   "serves": 4,
+   "ingredients": [
+    "4 dl vand",
+    "15 g gær",
+    "1 tsk salt",
+    "1 spsk honning",
+    "50 g fuldkorn ølandshvedemel",
+    "450 g hvedemel",
+    "1 æg, sammenpisket til pensling",
+    "150 g smør, stuetempereret",
+    "2 fed hvidløg, presset",
+    "5 spsk persille, finthakket"
+   ],
+   "stepCount": 6,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "bag",
+      "rør",
+      "rul",
+      "form",
+      "kom",
+      "smør"
+     ],
+     "ings": [
+      7,
+      8,
+      9
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "rør",
+      "tilsæt"
+     ],
+     "ings": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "time": [
+      "10 minutter"
+     ],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "skål"
+     ],
+     "done": [
+      "blød"
+     ],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "hæv"
+     ],
+     "ings": [],
+     "time": [
+      "3 timer"
+     ],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "skål"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "bag",
+      "skær",
+      "drys",
+      "hæld"
+     ],
+     "ings": [
+      4,
+      5
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "bag",
+      "rist",
+      "varm",
+      "pensl"
+     ],
+     "ings": [
+      4,
+      5
+     ],
+     "time": [
+      "7-8 minutter",
+      "5-10 minutter"
+     ],
+     "temp": [
+      200,
+      225
+     ],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "ovn"
+     ],
+     "done": [
+      "gyldne",
+      "sprøde"
+     ],
+     "order": [],
+     "oven": [
+      "varmluft"
+     ]
+    },
+    {
+     "section": null,
+     "verbs": [
+      "skær",
+      "server",
+      "varm",
+      "kom",
+      "smør"
+     ],
+     "ings": [],
+     "time": [
+      "7-10 minutter"
+     ],
+     "temp": [
+      180
+     ],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [
+      "smeltet"
+     ],
+     "order": [],
+     "oven": [
+      "varmluft"
+     ]
+    }
+   ],
+   "image": "https://www.valdemarsro.dk/wp-content/2017/01/hvidloegsflutes-4.jpg",
+   "color": "#e8e8e8"
+  },
+  {
+   "id": "valdemarsro-naanbrod",
+   "site": "valdemarsro",
+   "siteName": "Valdemarsro",
+   "url": "https://www.valdemarsro.dk/naanbrod/",
+   "title": "Naanbrød",
+   "course": "side",
+   "category": "",
+   "minutes": 20,
+   "serves": 4,
+   "ingredients": [
+    "1 dl stuetempereret vand",
+    "25 g gær",
+    "1 dl mælk",
+    "1 æg, sammenpisket",
+    "1 dl græsk yoghurt 10 %",
+    "3 spsk olivenolie",
+    "1 tsk salt",
+    "1 tsk sukker",
+    "450 g hvedemel",
+    "50 g smør, smeltet",
+    "1 håndfuld frisk koriander, finthakket",
+    "2 fed hvidløg, pressede",
+    "1 spsk nigella frø"
+   ],
+   "stepCount": 4,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "rør",
+      "kom",
+      "tilsæt",
+      "ælt"
+     ],
+     "ings": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "skål"
+     ],
+     "done": [
+      "blød"
+     ],
+     "order": [
+      "halvdelen",
+      "efter"
+     ],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "hæv"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "bag",
+      "læg",
+      "rul",
+      "hæv"
+     ],
+     "ings": [
+      8
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "bageplade"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "bag",
+      "drys",
+      "varm",
+      "pensl",
+      "smør"
+     ],
+     "ings": [
+      9
+     ],
+     "time": [
+      "20 minutter"
+     ],
+     "temp": [
+      175
+     ],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "ovn"
+     ],
+     "done": [
+      "smeltet"
+     ],
+     "order": [],
+     "oven": [
+      "varmluft"
+     ]
+    }
+   ],
+   "image": "https://www.valdemarsro.dk/wp-content/2013/05/naan_broed.jpg",
+   "color": "#d8d8d8"
+  },
+  {
+   "id": "arla-brunede-kartofler-i-ovn",
+   "site": "arla",
+   "siteName": "Arla",
+   "url": "https://www.arla.dk/opskrifter/brunede-kartofler-i-ovn/",
+   "title": "Brunede kartofler i ovn",
+   "course": "side",
+   "category": "Frokost, Tilbehør",
+   "minutes": 90,
+   "serves": 4,
+   "ingredients": [
+    "1 kg små pillekartofler",
+    "1 liter vand",
+    "1 tsk groft salt",
+    "1 dl mørk sirup",
+    "40 g smør",
+    "1 tsk groft salt"
+   ],
+   "stepCount": 4,
+   "stepFacts": [
+    {
+     "section": "Brunede kartofler i ovn",
+     "verbs": [
+      "kog",
+      "hæld",
+      "varm"
+     ],
+     "ings": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "time": [
+      "20 min"
+     ],
+     "temp": [],
+     "heat": [
+      "svag varme",
+      "i kog"
+     ],
+     "lid": [
+      "under låg"
+     ],
+     "in": [
+      "gryde"
+     ],
+     "done": [
+      "møre"
+     ],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Brunede kartofler i ovn",
+     "verbs": [
+      "bag",
+      "drys",
+      "fordel",
+      "hæld",
+      "kom",
+      "smør"
+     ],
+     "ings": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "fad"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": "Brunede kartofler i ovn",
+     "verbs": [
+      "bag",
+      "vend",
+      "fordel",
+      "varm"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [
+      "45 min"
+     ],
+     "temp": [
+      175
+     ],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": [
+      "varmluft",
+      "nederst"
+     ]
+    },
+    {
+     "section": "Brunede kartofler i ovn",
+     "verbs": [
+      "brun",
+      "trække"
+     ],
+     "ings": [
+      0
+     ],
+     "time": [
+      "5 min"
+     ],
+     "temp": [],
+     "heat": [
+      "trække"
+     ],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://images.arla.com/recordid/29F86EB4-EED3-4988-8E319A4851717E2A/brunede-kartofler-i-ovn.jpg?width=720&height=1000&mode=crop&format=webp",
+   "color": "#181818"
+  },
+  {
+   "id": "madensverden-groentsagsmos",
+   "site": "madensverden",
+   "siteName": "Madens Verden",
+   "url": "https://madensverden.dk/groentsagsmos/",
+   "title": "Grøntsagsmos med kartofler, kål og gulerødder",
+   "course": "side",
+   "category": "Tilbehør",
+   "minutes": 25,
+   "serves": 4,
+   "ingredients": [
+    "250 g kartofler (skrællede)",
+    "200 g gulerødder (skrællede)",
+    "1 porre",
+    "0,5 broccoli",
+    "0,5 blomkål",
+    "50 g smør",
+    "1 håndfuld persille",
+    "salt og friskkværnet peber"
+   ],
+   "stepCount": 9,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [
+      "skær",
+      "kom"
+     ],
+     "ings": [
+      0,
+      1
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [
+      "gryde"
+     ],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "skær",
+      "kom"
+     ],
+     "ings": [
+      3,
+      4
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "skær",
+      "kom"
+     ],
+     "ings": [
+      2
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "tilsæt"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "kog",
+      "varm"
+     ],
+     "ings": [
+      5
+     ],
+     "time": [
+      "15 minutter"
+     ],
+     "temp": [],
+     "heat": [
+      "svag varme"
+     ],
+     "lid": [
+      "under låg"
+     ],
+     "in": [],
+     "done": [
+      "møre"
+     ],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "damp",
+      "hæld"
+     ],
+     "ings": [],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "pisk",
+      "mos",
+      "tilsæt",
+      "smør"
+     ],
+     "ings": [
+      5,
+      7
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "smag"
+     ],
+     "ings": [
+      7
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "vend",
+      "server"
+     ],
+     "ings": [
+      6
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [
+      "inden servering"
+     ],
+     "oven": []
+    }
+   ],
+   "image": "https://madensverden.dk/wp-content/uploads/2020/05/groentsagsmos.jpg",
+   "color": "#a8a8a8"
+  },
+  {
+   "id": "arla-asiatisk-gulerodssalat",
+   "site": "arla",
+   "siteName": "Arla",
+   "url": "https://www.arla.dk/opskrifter/asiatisk-gulerodssalat/",
+   "title": "Asiatisk gulerodssalat",
+   "course": "side",
+   "category": "Tilbehør",
+   "minutes": 10,
+   "serves": 2,
+   "ingredients": [
+    "4 store gulerødder (ca. 600 g)",
+    "2 spsk riseddike",
+    "2 spsk soja",
+    "2 spsk ristet sesamolie",
+    "2 tsk revet frisk ingefær",
+    "1 tsk honning",
+    "2 spsk ristede sesamfrø"
+   ],
+   "stepCount": 3,
+   "stepFacts": [
+    {
+     "section": null,
+     "verbs": [],
+     "ings": [
+      0
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "rør"
+     ],
+     "ings": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    },
+    {
+     "section": null,
+     "verbs": [
+      "vend",
+      "drys"
+     ],
+     "ings": [
+      6
+     ],
+     "time": [],
+     "temp": [],
+     "heat": [],
+     "lid": [],
+     "in": [],
+     "done": [],
+     "order": [],
+     "oven": []
+    }
+   ],
+   "image": "https://images.arla.com/recordid/333E05B5-9A72-425D-B836889E4DF57621/picture.jpg?width=720&height=1000&mode=crop&format=webp",
+   "color": "#587868"
+  }
+ ]
+}

@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { DishArt } from './ui.jsx';
 import { X, Heart, Minus, Plus, Clock, Tag, Check } from './icons.jsx';
 import { DIET_LABEL } from './SwipeView.jsx';
-import { priceDish, isExact, coverage } from '../lib/pricing.js';
+import { priceDish, isExact, coverage, expandRecipe, recipeById } from '../lib/pricing.js';
+import { sideOptions, KIND_LABEL } from '../lib/sides.js';
 import { kr, krSmall, qty, capitalize, sourceParts, freeQty } from '../lib/format.js';
 import { layoutWeek, DAY_SHORT, DAY_NAMES } from '../lib/week.js';
 
@@ -17,11 +18,27 @@ const groupByCategory = (lines) =>
     .filter((g) => g.lines.length > 0);
 
 // Full-screen dish view: the photo fills the screen and a frosted glass panel
-// holds everything about the dish. mode: 'add' (from the deck) or 'edit' (from the week).
-export function DishDetail({ data, recipe, item, mode, prefs, plan, week = {}, saved, onToggleSave, onConfirm, onReplace, onRemove, onClose }) {
-  const [days, setDays] = useState(item?.days ?? 1);
-  const [people, setPeople] = useState(item?.people ?? prefs.people);
-  const [staples, setStaples] = useState(item?.staples ?? []);
+// holds everything about the dish. mode: 'add' (from the deck), 'edit' (from the week)
+// or 'side' (a tilbehør on its own; it follows `parent`, its main course, in days and people).
+export function DishDetail({
+  data, recipe, item, mode, prefs, plan, week = {}, saved, onToggleSave, onConfirm, onReplace, onRemove, onClose,
+  parent = null, chosen = false, onSides = () => {}, onToggleSide, sharedStaples, onToggleSharedStaple
+}) {
+  const asSide = mode === 'side';
+  const [days, setDays] = useState(item?.days ?? parent?.days ?? 1);
+  const [people, setPeople] = useState(item?.people ?? parent?.people ?? prefs.people);
+  const [ownStaples, setStaples] = useState(item?.staples ?? []);
+  // A side shares the basisvarer of the dish it belongs to.
+  const staples = sharedStaples ?? ownStaples;
+  // Tilbehør chosen for this dish: the week's, else the last chosen for it (kept even
+  // when the dish was closed without adding it).
+  const [sides, setSidesState] = useState(() => (asSide ? [] : item?.sides ?? prefs.sides?.[recipe.id] ?? []));
+  const setSides = (next) => { setSidesState(next); onSides(recipe.id, next); };
+  const toggleSide = (id) => setSides(sides.includes(id) ? sides.filter((x) => x !== id) : [...sides, id]);
+  const [sidePicker, setSidePicker] = useState(false);
+  const [sideOpen, setSideOpen] = useState(null);
+  const sideRecipes = sides.map((id) => recipeById(data)[id]).filter(Boolean);
+  const full = expandRecipe(data, recipe, sides);
   // null until picked: a new dish then takes the first free evening.
   const [day, setDay] = useState(() => (item ? layoutWeek(plan).starts[item.id] ?? null : null));
   const [tab, setTab] = useState('ingredienser');
@@ -29,6 +46,9 @@ export function DishDetail({ data, recipe, item, mode, prefs, plan, week = {}, s
   const closeRef = useRef(null);
   const pickingRef = useRef(false);
   pickingRef.current = picking;
+  // A layer over the dish (the side picker or a side) takes Escape first.
+  const layerRef = useRef(false);
+  layerRef.current = sidePicker || sideOpen != null;
   // The button that opened the picker. The rest of the view is inert while the
   // picker is open, so focus goes back here once it closes.
   const pickerOpener = useRef(null);
@@ -47,7 +67,7 @@ export function DishDetail({ data, recipe, item, mode, prefs, plan, week = {}, s
     closeRef.current?.focus();
     // Escape closes the replace picker first, then the dish.
     const onKey = (e) => {
-      if (e.key !== 'Escape') return;
+      if (e.key !== 'Escape' || layerRef.current) return;
       if (pickingRef.current) setPicking(false);
       else onClose();
     };
@@ -61,30 +81,35 @@ export function DishDetail({ data, recipe, item, mode, prefs, plan, week = {}, s
 
   // A new dish can only use what the week's dishes leave of Hjemme.
   const adding = mode === 'add';
-  const price = priceDish(data, recipe, { people, days, staples, atHome: adding ? week.homeLeft ?? prefs.atHome : prefs.atHome, stores: prefs.stores });
+  const priceOpts = { people, days, staples, atHome: adding ? week.homeLeft ?? prefs.atHome : prefs.atHome, stores: prefs.stores };
+  // The total is for the dish with its tilbehør; the boxes show the dish's own ingredients.
+  const price = priceDish(data, full, priceOpts);
+  const own = sides.length ? priceDish(data, recipe, priceOpts) : price;
   // Next to the dishes already in the week, packs are shared: what is left in the
   // bags is used first, and only the rest is bought (500 g of the 600 g potatoes).
   const cov = useMemo(
     () => (adding && plan.length > 0
-      ? coverage(data, plan, { recipeId: recipe.id, people, days, staples }, { stores: prefs.stores, atHome: prefs.atHome, adjust: week.adjust })
+      ? coverage(data, plan, { recipeId: recipe.id, people, days, staples, sides }, { stores: prefs.stores, atHome: prefs.atHome, adjust: week.adjust })
       : null),
-    [adding, data, plan, recipe.id, people, days, staples, prefs.stores, prefs.atHome, week.adjust]
+    [adding, data, plan, recipe.id, people, days, staples, sides, prefs.stores, prefs.atHome, week.adjust]
   );
   const extraCost = cov ? cov.total : null;
   const fromWeek = Object.fromEntries((cov?.lines ?? []).filter((l) => l.fromWeek > 0).map((l) => [l.id, l]));
   const sharesPacks = extraCost != null && extraCost < price.total - 0.5;
-  const bought = price.lines.filter((l) => !l.staple);
-  const stapleLines = price.lines.filter((l) => l.staple);
-  const toggleStaple = (id) => setStaples((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
-  const add = () => onConfirm({ days, people, staples, day });
+  const bought = own.lines.filter((l) => !l.staple);
+  const stapleLines = own.lines.filter((l) => l.staple);
+  const toggleStaple = (id) => (onToggleSharedStaple
+    ? onToggleSharedStaple(id)
+    : setStaples((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id])));
+  const add = () => onConfirm({ days, people, staples, day, sides });
   // Where the dish lands as things stand, shown before anything is picked.
   const shownDay = day ?? layoutWeek([...plan.filter((p) => p.id !== item?.id), { id: '_', days }]).starts._ ?? null;
 
   // A new dish can take the place of one already in the week. When adding it
   // would go past 7 evenings, replacing becomes the main action.
   const plannedDays = plan.reduce((n, p) => n + p.days, 0);
-  const canReplace = mode === 'add' && plan.length > 0;
-  const full = canReplace && plannedDays + days > 7;
+  const canReplace = mode === 'add' && plan.length > 0 && !asSide;
+  const weekFull = canReplace && plannedDays + days > 7;
 
   return (
     <div className="detail" role="dialog" aria-modal="true" aria-label={recipe.title}>
@@ -93,28 +118,36 @@ export function DishDetail({ data, recipe, item, mode, prefs, plan, week = {}, s
         <button ref={closeRef} type="button" className="glass-btn" aria-label="Luk" onClick={onClose}>
           <X size={20} />
         </button>
-        <button
-          type="button" className={`glass-btn ${saved ? 'is-saved' : ''}`} aria-pressed={saved}
-          aria-label={saved ? 'Fjern fra gemte' : 'Gem retten'} onClick={onToggleSave}
-        >
-          <Heart size={20} fill={saved ? 'currentColor' : 'none'} />
-        </button>
+        {!asSide && (
+          <button
+            type="button" className={`glass-btn ${saved ? 'is-saved' : ''}`} aria-pressed={saved}
+            aria-label={saved ? 'Fjern fra gemte' : 'Gem retten'} onClick={onToggleSave}
+          >
+            <Heart size={20} fill={saved ? 'currentColor' : 'none'} />
+          </button>
+        )}
       </div>
 
-      <div className="glass-panel" inert={picking ? '' : undefined}>
+      <div className="glass-panel" inert={picking || sidePicker || sideOpen ? '' : undefined}>
+        {asSide && <p className="detail-kicker">Tilbehør{parent ? ` til ${parent.title}` : ''}</p>}
         <h2 className="detail-title">{recipe.title}</h2>
         <p className="detail-blurb">{recipe.blurb}</p>
         <div className="detail-chips">
           <span className="glass-chip">{DIET_LABEL[recipe.diet]}</span>
           <span className="glass-chip"><Clock size={14} /> {recipe.minutes} min</span>
-          <span className="glass-chip"><Tag size={14} /> {price.onOffer} af {price.bought} på tilbud</span>
+          <span className="glass-chip"><Tag size={14} /> {own.onOffer} af {own.bought} på tilbud</span>
+          {asSide && <span className="glass-chip">{people} pers. · {days} {days === 1 ? 'dag' : 'dage'}</span>}
         </div>
 
-        <div className="detail-pills">
-          <Counter label="Dage" value={days} max={7} onChange={setDays} />
-          <Counter label="Personer" value={people} max={12} onChange={setPeople} />
-        </div>
-        <DayPicker day={shownDay} days={days} onChange={setDay} />
+        {!asSide && (
+          <>
+            <div className="detail-pills">
+              <Counter label="Dage" value={days} max={7} onChange={setDays} />
+              <Counter label="Personer" value={people} max={12} onChange={setPeople} />
+            </div>
+            <DayPicker day={shownDay} days={days} onChange={setDay} />
+          </>
+        )}
 
         <div className="detail-price" aria-live="polite">
           <span className="detail-total">{kr(price.total)}</span>
@@ -125,7 +158,37 @@ export function DishDetail({ data, recipe, item, mode, prefs, plan, week = {}, s
             <span className="detail-shared">Med det, du allerede har i ugen: kun +{kr(extraCost)}</span>
           )}
           {price.approx > 0 && <span className="detail-approx">heraf ca. {kr(price.approx)} for varer uden pris i dine butikker</span>}
+          {sides.length > 0 && <span className="detail-with">med {sideRecipes.map((r) => r.title.toLocaleLowerCase('da-DK')).join(' og ')}</span>}
         </div>
+
+        {!asSide && (
+          <section className="sides" aria-label="Tilbehør">
+            <h3 className="ing-group-title">Tilbehør</h3>
+            <ul className="sides-grid">
+              {sideRecipes.map((r) => (
+                <li key={r.id} className="side-chosen">
+                  <button type="button" className="side-tile" onClick={() => setSideOpen(r)}>
+                    <DishArt recipe={r} className="card-photo" />
+                    <span className="card-shade" aria-hidden="true" />
+                    <span className="side-tile-text">
+                      <span className="side-tile-kind">{KIND_LABEL[r.kind]}</span>
+                      <span className="side-tile-title">{r.title}</span>
+                    </span>
+                  </button>
+                  <button type="button" className="side-remove" aria-label={`Fjern ${r.title}`} onClick={() => toggleSide(r.id)}>
+                    <X size={14} />
+                  </button>
+                </li>
+              ))}
+              <li>
+                <button type="button" className="side-add" onClick={() => setSidePicker(true)}>
+                  <Plus size={18} />
+                  <span>Tilføj tilbehør</span>
+                </button>
+              </li>
+            </ul>
+          </section>
+        )}
 
         <div className="segmented" role="tablist" aria-label="Indhold">
           {['ingredienser', 'opskrift'].map((t) => (
@@ -202,6 +265,14 @@ export function DishDetail({ data, recipe, item, mode, prefs, plan, week = {}, s
             <ol className="detail-steps">
               {recipe.steps.map((s, i) => <li key={i}>{s}</li>)}
             </ol>
+            {sideRecipes.map((r) => (
+              <section key={r.id} className="detail-side-steps">
+                <h3 className="ing-group-title">Tilbehør · {r.title}</h3>
+                <ol className="detail-steps">
+                  {r.steps.map((s, i) => <li key={i}>{s}</li>)}
+                </ol>
+              </section>
+            ))}
             {recipe.source && (
               <p className="detail-source">
                 Inspireret af <a href={recipe.source.url} target="_blank" rel="noopener noreferrer">{recipe.source.name}</a>
@@ -212,34 +283,97 @@ export function DishDetail({ data, recipe, item, mode, prefs, plan, week = {}, s
         )}
       </div>
 
-      <div className="detail-actions" inert={picking ? '' : undefined}>
-        {full && <p className="detail-hint">Ugen er fyldt · {plannedDays} af 7 aftener</p>}
+      <div className="detail-actions" inert={picking || sidePicker || sideOpen ? '' : undefined}>
+        {asSide ? (
+          <button type="button" className="primary wide" onClick={onToggleSide}>
+            {chosen ? 'Fjern fra retten' : `Tilføj til retten${parent?.added == null ? '' : parent.added < 0.5 ? ' · ingen merpris' : ` · +${kr(parent.added)}`}`}
+          </button>
+        ) : (
+        <>
+        {weekFull && <p className="detail-hint">Ugen er fyldt · {plannedDays} af 7 aftener</p>}
         {mode === 'edit' && (
           <button type="button" className="glass-btn wide-text" onClick={onRemove}>Fjern</button>
         )}
         {canReplace && (
-          <button type="button" className="glass-btn wide-text" onClick={full ? add : openPicker}>
-            {full ? 'Tilføj' : 'Erstat'}
+          <button type="button" className="glass-btn wide-text" onClick={weekFull ? add : openPicker}>
+            {weekFull ? 'Tilføj' : 'Erstat'}
           </button>
         )}
-        <button type="button" className="primary wide" onClick={full ? openPicker : add}>
-          {full ? 'Erstat en ret' : `${mode === 'edit' ? 'Gem ændringer' : 'Tilføj til ugen'} · ${sharesPacks ? `+${kr(extraCost)}` : kr(price.total)}`}
+        <button type="button" className="primary wide" onClick={weekFull ? openPicker : add}>
+          {weekFull ? 'Erstat en ret' : `${mode === 'edit' ? 'Gem ændringer' : 'Tilføj til ugen'} · ${sharesPacks ? `+${kr(extraCost)}` : kr(price.total)}`}
         </button>
+        </>
+        )}
       </div>
+
+      {sidePicker && (
+        <SidePicker
+          data={data} recipe={recipe} chosen={sides} people={people} days={days} prefs={prefs} atHome={priceOpts.atHome}
+          onOpen={(r, added) => setSideOpen({ ...r, added })} onClose={() => setSidePicker(false)}
+        />
+      )}
+      {sideOpen && (
+        <DishDetail
+          data={data} recipe={recipeById(data)[sideOpen.id]} mode="side" prefs={prefs} plan={plan} week={week}
+          parent={{ title: recipe.title, days, people, added: sideOpen.added }} chosen={sides.includes(sideOpen.id)}
+          sharedStaples={staples} onToggleSharedStaple={toggleStaple}
+          onToggleSide={() => { toggleSide(sideOpen.id); setSideOpen(null); setSidePicker(false); }}
+          onClose={() => setSideOpen(null)}
+        />
+      )}
 
       {picking && (
         <ReplacePicker
-          data={data} recipe={recipe} plan={plan} prefs={prefs} staples={staples}
-          onPick={(old) => onReplace(old, { staples })} onCancel={() => setPicking(false)}
+          data={data} recipe={recipe} plan={plan} prefs={prefs} staples={staples} sides={sides}
+          onPick={(old) => onReplace(old, { staples, sides })} onCancel={() => setPicking(false)}
         />
       )}
     </div>
   );
 }
 
+// Tilbehør to add to the dish: every side that fits, best first, two to a row.
+function SidePicker({ data, recipe, chosen, people, days, prefs, atHome, onOpen, onClose }) {
+  const options = useMemo(
+    () => sideOptions(data, recipe, chosen, { people, days, stores: prefs.stores, atHome }),
+    [data, recipe, chosen, people, days, prefs.stores, atHome]
+  );
+  const ref = useRef(null);
+  useEffect(() => {
+    ref.current?.querySelector('button')?.focus();
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+  return (
+    <div className="replace-backdrop" onClick={onClose}>
+      <div className="replace-sheet" role="dialog" aria-modal="true" aria-label="Tilføj tilbehør" onClick={(e) => e.stopPropagation()}>
+        <h3 className="replace-title">Tilføj tilbehør</h3>
+        <p className="replace-sub">Til {recipe.title}, {people} pers. Prisen er det, tilbehøret lægger oveni.</p>
+        <ul className="sides-grid sides-grid--pick" ref={ref}>
+          {options.map(({ recipe: r, added }) => (
+            <li key={r.id}>
+              <button type="button" className="side-tile side-tile--pick" onClick={() => onOpen(r, added)}>
+                <DishArt recipe={r} className="card-photo" />
+                <span className="card-shade" aria-hidden="true" />
+                <span className="side-tile-text">
+                  <span className="side-tile-kind">{KIND_LABEL[r.kind]}</span>
+                  <span className="side-tile-title">{r.title}</span>
+                </span>
+                <span className="glass-chip side-tile-price">{chosen.includes(r.id) ? 'Valgt' : added < 0.5 ? 'Ingen merpris' : `+${kr(added)}`}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <button type="button" className="glass-btn wide-text replace-cancel" onClick={onClose}>Luk</button>
+      </div>
+    </div>
+  );
+}
+
 // Choose which dish in the week the new one replaces. The new dish takes over
 // that dish's days and people, so the week keeps its length.
-function ReplacePicker({ data, recipe, plan, prefs, staples, onPick, onCancel }) {
+function ReplacePicker({ data, recipe, plan, prefs, staples, sides, onPick, onCancel }) {
   const recipes = useMemo(() => Object.fromEntries(data.recipes.map((r) => [r.id, r])), [data]);
   const listRef = useRef(null);
   const opts = { atHome: prefs.atHome, stores: prefs.stores };
@@ -260,8 +394,8 @@ function ReplacePicker({ data, recipe, plan, prefs, staples, onPick, onCancel })
           {plan.map((item) => {
             const old = recipes[item.recipeId];
             if (!old) return null;
-            const before = priceDish(data, old, { ...item, ...opts }).total;
-            const after = priceDish(data, recipe, { days: item.days, people: item.people, staples, ...opts }).total;
+            const before = priceDish(data, expandRecipe(data, old, item.sides), { ...item, ...opts }).total;
+            const after = priceDish(data, expandRecipe(data, recipe, sides), { days: item.days, people: item.people, staples, ...opts }).total;
             const diff = Math.round(after - before);
             return (
               <li key={item.id}>

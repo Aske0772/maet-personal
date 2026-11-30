@@ -72,6 +72,8 @@ function seedRecipes(db) {
   for (const r of RECIPES) {
     const data = JSON.stringify({
       hero: r.hero, ingredients: r.ingredients, extra: r.extra ?? [], steps: r.steps,
+      // Tilbehør: course 'side' and its kind (kartofler, salat, korn, groent, dip, brod).
+      course: r.course ?? 'main', kind: r.kind ?? null,
       // Imported recipes: where they come from, and their photo on the source's server.
       source: r.source ?? null, image: r.image ?? null, color: r.color ?? null, tags: r.tags ?? []
     });

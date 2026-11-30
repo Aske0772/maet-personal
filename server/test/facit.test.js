@@ -7,8 +7,9 @@ import { parseIngredient } from '../src/parse-ingredient.js';
 import { INGREDIENTS } from '../src/ingredients.js';
 import { NAMES } from '../src/ingredient-aliases.js';
 import { RECIPES } from '../src/recipes.js';
+import { rawRecipes } from '../src/raw-recipes.js';
 
-const raw = JSON.parse(readFileSync(new URL('../data/recipes-raw.json', import.meta.url), 'utf8')).recipes;
+const raw = rawRecipes();
 
 test('facitlisten passer med koden (kør "node server/scripts/facit.mjs" og gennemgå diffen)', () => {
   assert.equal(readFileSync(FACIT_FILE, 'utf8'), buildFacit());
@@ -84,4 +85,17 @@ test('«X eller Y» er den først nævnte', () => {
   assert.equal(parseIngredient('2 spsk raps- eller solsikkeolie').id, 'rapsolie');
   assert.equal(parseIngredient('2 dl piskefløde eller madlavningsfløde').id, 'piskeflode');
   assert.equal(parseIngredient('1 dl tør rødvin eller hvidvin').id, 'roedvin');
+});
+
+test('tilbehør: hvert importeret tilbehør er i appen som tilbehør, med type og uden helteingrediens', () => {
+  const sides = rawRecipes().filter((r) => r.course === 'side');
+  assert.ok(sides.length >= 30);
+  const byId = Object.fromEntries(RECIPES.map((r) => [r.id, r]));
+  for (const s of sides) {
+    const r = byId[s.id];
+    assert.ok(r, `${s.id} mangler i recipes.json (egne trin i recipe-text.json?)`);
+    assert.equal(r.course, 'side');
+    assert.ok(['kartofler', 'salat', 'korn', 'groent', 'dip', 'brod'].includes(r.kind), `${s.id}: type ${r.kind}`);
+    assert.deepEqual(r.hero, []);
+  }
 });

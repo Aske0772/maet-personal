@@ -10,6 +10,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseIngredient, splitLine } from '../src/parse-ingredient.js';
 import { INGREDIENTS } from '../src/ingredients.js';
+import { rawRecipes } from '../src/raw-recipes.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const DATA = join(here, '..', 'data');
@@ -25,7 +26,7 @@ export function outcome(line) {
 }
 
 export function buildFacit() {
-  const raw = JSON.parse(readFileSync(join(DATA, 'recipes-raw.json'), 'utf8')).recipes;
+  const raw = rawRecipes();
   const rows = new Map();
   for (const r of raw) {
     for (const line of r.ingredients) {

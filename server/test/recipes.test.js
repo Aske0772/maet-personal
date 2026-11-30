@@ -20,7 +20,8 @@ for (const r of RECIPES) {
       assert.ok(!INGREDIENTS[h].staple, `hero ${h} cannot be a staple`);
       assert.ok(INGREDIENTS[h].match, `hero ${h} can never be matched to an offer`);
     }
-    assert.ok(r.steps.length >= 3);
+    // A tilbehør like a green salad can be two steps.
+    assert.ok(r.steps.length >= (r.course === 'side' ? 2 : 3));
     assert.ok(['kod', 'fisk', 'vegetar'].includes(r.diet));
   });
 }

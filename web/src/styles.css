@@ -352,6 +352,40 @@ ul, ol { margin: 0; padding: 0; }
 .detail-actions .primary { flex: 1 1 0; }
 .detail-hint { flex-basis: 100%; text-align: center; font-size: 13px; font-weight: 600; opacity: 0.85; }
 
+/* Tilbehør in the dish view: chosen sides as small photo tiles and a dashed tile to add one. */
+.detail-with { font-size: 13px; opacity: 0.75; }
+.detail-kicker { margin-bottom: -10px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-on-photo); }
+.sides { display: flex; flex-direction: column; gap: 8px; }
+.sides-grid { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sides-grid > li { position: relative; display: flex; }
+.side-tile {
+  position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden;
+  background: var(--photo-bg); color: #fff; text-align: left; border: 1px solid var(--glass-border);
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.side-tile:active, .side-add:active { transform: scale(0.97); }
+.side-tile--pick { aspect-ratio: 3 / 4; }
+.side-tile-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 11px; display: flex; flex-direction: column; gap: 2px; }
+.side-tile-kind { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; }
+.side-tile-title {
+  font-family: var(--display); font-size: 15px; font-weight: 750; line-height: 1.1;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.side-tile-price { position: absolute; top: 9px; left: 9px; padding: 4px 9px; font-size: 12px; }
+.side-remove {
+  position: absolute; top: 7px; right: 7px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  color: #fff; background: var(--glass-bg); border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.side-add {
+  width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; color: #fff; font-size: 14px; font-weight: 650; border: 1.5px dashed rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.06);
+}
+.detail-side-steps { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.detail .detail .detail-photo { z-index: 0; }
+.detail .detail { z-index: 35; }
+@media (prefers-reduced-motion: reduce) { .side-tile, .side-add { transition: none; } }
+
 /* Replace picker: glass sheet over the dish with the week's dishes as photo rows */
 .replace-backdrop {
   position: fixed; inset: 0; z-index: 30; max-width: 480px; margin: 0 auto;
@@ -422,6 +456,24 @@ ul, ol { margin: 0; padding: 0; }
   -webkit-touch-callout: none; user-select: none; -webkit-user-select: none;
 }
 .week-slot > .week-item { flex: 1; }
+.week-slot > .week-combo { flex: 1; min-width: 0; }
+/* A dish with tilbehør: one frame, the dish on top and the sides as smaller boxes under it. */
+.week-combo {
+  display: flex; flex-direction: column; gap: 4px; padding: 4px; border-radius: 24px;
+  background: var(--surface); border: 1px solid var(--line);
+}
+.week-combo > .week-item { border-radius: 20px 20px 10px 10px; }
+.week-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.week-side {
+  position: relative; overflow: hidden; min-height: 52px; display: flex; align-items: center; padding: 8px 12px;
+  border-radius: 10px; color: #fff; text-align: left; background: var(--photo-bg);
+}
+.week-sides > .week-side:nth-last-child(1):nth-child(odd) { grid-column: span 2; }
+.week-sides > .week-side:last-child { border-bottom-right-radius: 20px; }
+.week-sides > .week-side:nth-last-child(1):nth-child(odd), .week-sides > .week-side:nth-last-child(2):nth-child(odd) { border-bottom-left-radius: 20px; }
+.week-side-text { position: relative; display: flex; align-items: center; gap: 6px; min-width: 0; }
+.week-side-plus { flex: none; font-weight: 800; opacity: 0.8; }
+.week-side-title { font-size: 13px; font-weight: 700; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .week-slot.is-lifted { z-index: 5; box-shadow: var(--shadow), 0 26px 50px -20px rgba(20, 20, 15, 0.5); cursor: grabbing; }
 .week-grid.is-dragging .week-slot:not(.is-lifted) { opacity: 0.92; }
 .week-over { display: flex; flex-direction: column; gap: 8px; }

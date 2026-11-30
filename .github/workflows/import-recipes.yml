@@ -11,6 +11,9 @@ on:
       reread:
         description: Genlæs kun retterne i data/recipe-urls.json (ja/nej)
         default: 'nej'
+      mode:
+        description: 'opskrifter, tilbehor-liste (kun en liste i loggen) eller tilbehor (data/side-urls.json → data/sides-raw.json)'
+        default: 'opskrifter'
 permissions:
   contents: write
 jobs:
@@ -26,7 +29,12 @@ jobs:
       - name: Import
         working-directory: server
         run: |
-          if [ "${{ inputs.reread }}" = "ja" ]; then
+          if [ "${{ inputs.mode }}" = "tilbehor-liste" ]; then
+            node scripts/import-recipes.mjs 0 --sides-list
+            exit 0
+          elif [ "${{ inputs.mode }}" = "tilbehor" ]; then
+            node scripts/import-recipes.mjs 0 --urls data/side-urls.json --course side > data/sides-raw.json
+          elif [ "${{ inputs.reread }}" = "ja" ]; then
             node scripts/import-recipes.mjs 0 --urls data/recipe-urls.json > data/recipes-raw.json
           else
             node scripts/import-recipes.mjs ${{ inputs.per_site }} > data/recipes-raw.json
@@ -35,6 +43,6 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add server/data/recipes-raw.json
+          git add server/data/recipes-raw.json server/data/sides-raw.json 2>/dev/null || git add server/data/recipes-raw.json
           git commit -m "Opskrifter importeret (kun fakta) [skip ci]" || exit 0
           git pull --rebase -q && git push

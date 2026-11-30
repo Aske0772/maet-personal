@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { DishArt, preloadImages } from './ui.jsx';
 import { X, Plus, Undo, Store } from './icons.jsx';
-import { heroOffers, portionPrice, suggestions } from '../lib/pricing.js';
+import { heroOffers, portionPrice, suggestions, expandRecipe, isSide, recipeById } from '../lib/pricing.js';
 import { rankDeck } from '../lib/rank.js';
 import { krSmall, andList, partLabel } from '../lib/format.js';
 import { usesPantry } from '../lib/pantry.js';
@@ -50,16 +50,18 @@ export function SwipeView({ data, prefs, setPrefs, plan = [], seen, past, week =
     // leave of Hjemme counts, and only when there is enough of it for the dish.
     const left = week.homeLeft ?? prefs.atHome;
     const items = data.recipes
+      .filter((r) => !isSide(r))
       .map((r) => ({ r, home: usesPantry(r, left, data.ingredients, prefs.people) }))
       .filter(({ r, home }) => filter !== 'gemte' && !seen.includes(r.id) && passes(filter, r, saved, home))
       .map(({ r, home }) => {
-        const price = portionPrice(data, r, prefs.stores, prefs.people, left);
+        // With the tilbehør chosen for it, when there is any.
+        const price = portionPrice(data, expandRecipe(data, r, prefs.sides?.[r.id]), prefs.stores, prefs.people, left);
         const r2 = reuse.get(r.id);
         const reuses = r2 && r2.perMeal <= REUSE_SHARE * price ? r2 : null;
         return { recipe: r, heroes: heroOffers(data, r, prefs.stores), price: reuses ? reuses.perMeal : price, reuses, home };
       });
     return rankDeck(data, items.filter((x) => x.heroes.length > 0 || x.reuses || x.home.length > 0), { week: data.week, past });
-  }, [data, plan, prefs.stores, prefs.people, prefs.atHome, week.adjust, week.homeLeft, filter, saved, seen, past]);
+  }, [data, plan, prefs.stores, prefs.people, prefs.atHome, prefs.sides, week.adjust, week.homeLeft, filter, saved, seen, past]);
 
   // Gemte is a grid to look over, not a deck: every saved dish, cheapest first,
   // also the ones skipped in the deck.
@@ -68,10 +70,14 @@ export function SwipeView({ data, prefs, setPrefs, plan = [], seen, past, week =
     const left = week.homeLeft ?? prefs.atHome;
     const inWeek = new Set(plan.map((p) => p.recipeId));
     return data.recipes
-      .filter((r) => saved.includes(r.id))
-      .map((r) => ({ recipe: r, price: portionPrice(data, r, prefs.stores, prefs.people, left), inWeek: inWeek.has(r.id) }))
+      .filter((r) => saved.includes(r.id) && !isSide(r))
+      .map((r) => {
+        // A dish in the week is priced with its tilbehør there, else with the last chosen.
+        const sides = plan.find((p) => p.recipeId === r.id)?.sides ?? prefs.sides?.[r.id];
+        return { recipe: r, price: portionPrice(data, expandRecipe(data, r, sides), prefs.stores, prefs.people, left), inWeek: inWeek.has(r.id) };
+      })
       .sort((a, b) => a.price - b.price);
-  }, [data, plan, prefs.stores, prefs.people, prefs.atHome, week.homeLeft, filter, saved]);
+  }, [data, plan, prefs.stores, prefs.people, prefs.atHome, prefs.sides, week.homeLeft, filter, saved]);
 
   const [fling, setFling] = useState(null);
   const top = deck[0];
@@ -186,6 +192,11 @@ export function SwipeView({ data, prefs, setPrefs, plan = [], seen, past, week =
                   <small>{item.reuses ? 'ekstra pr. portion' : 'pr. portion'}</small>
                 </div>
                 <div className="card-offers">
+                  {(prefs.sides?.[item.recipe.id] ?? []).length > 0 && (
+                    <span className="glass-chip">
+                      Med {prefs.sides[item.recipe.id].map((id) => recipeById(data)[id]?.title.toLocaleLowerCase('da-DK')).filter(Boolean).join(' og ')}
+                    </span>
+                  )}
                   {budgetLeft != null && item.price * prefs.people > budgetLeft && (
                     <span className="glass-chip glass-chip--over">
                       {budgetLeft > 0 ? `Over budget · ${krSmall(budgetLeft)} tilbage` : 'Ugebudgettet er brugt'}

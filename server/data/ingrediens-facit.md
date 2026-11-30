@@ -4,21 +4,26 @@ Lavet af `node server/scripts/facit.mjs`. Ret ikke i hånden.
 Venstre side er varen, som opskriften skriver den (uden mængde). Højre side er
 navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 
-- Linjer i alt: 3539
-- Forskellige linjer: 706
+- Linjer i alt: 3869
+- Forskellige linjer: 766
 - Uden pris: 7
 
 -  → springes over (vand eller overskrift)
+- /2 tsk. spidskommen → spidskommen (basisvare)
+- afdryppede ananas fra dåse → ananas
 - afpudset svinemørbrad → svinemørbrad
-- agurk → agurk · 20 ×
+- agurk → agurk · 24 ×
+- agurk i meget tynde skiver → agurk
 - agurk i skiver → agurk
+- agurk i tern → agurk
 - agurker i stave → agurk
-- akaciehonning → akaciehonning (basisvare) · 3 ×
+- akaciehonning → akaciehonning (basisvare) · 4 ×
 - ananas → ananas · 2 ×
 - ananasjuice → ananasjuice · 2 ×
 - andebryst med skind → andebryst
 - ansjosfileter i olie → ansjoser
 - appelsin → appelsin
+- appelsinsaft → appelsin
 - asparges på dåse → UDEN PRIS – vises som opskriften skriver det
 - aspargesbroccoli → broccolini
 - aubergine → aubergine · 5 ×
@@ -28,39 +33,43 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - avocado uden sten og skal → avocado
 - baby spinat → babyspinat · 6 ×
 - babykartofler → kartofler
+- babysalatblade → salat
 - babyspinat → babyspinat · 3 ×
 - bacon → bacon · 20 ×
-- bacon i skiver → bacon · 5 ×
+- bacon i skiver → bacon · 6 ×
 - bacon i strimler eller tern → bacon
 - bacon i tern → bacon · 8 ×
 - bacon i tynde skiver → bacon
+- bacontern → bacon
 - bagekartoffel → kartofler · 3 ×
+- bagekartofler → kartofler
 - bagepulver → bagepulver (basisvare)
-- balsamico → balsamico (basisvare) · 8 ×
+- balsamico → balsamico (basisvare) · 11 ×
 - balsamicoglace → balsamicoglace (basisvare)
 - barbecuesauce → barbecuesauce · 2 ×
 - barbecuesovs → barbecuesauce
 - basilikum → basilikum · 12 ×
-- basmati ris → basmatiris · 11 ×
+- basmati ris → basmatiris · 12 ×
 - belugalinser → belugalinser · 2 ×
 - bladene af 1 hjertesalat → hjertesalat
 - bladselleri → bladselleri · 10 ×
 - bladselleri i meget små tern → bladselleri
-- bladselleri i tynde skiver → bladselleri
+- bladselleri i tynde skiver → bladselleri · 2 ×
 - blandede bønner i chilisauce → bønner i chilisauce
-- blandet grøn salat → salat
+- blandede tørrede frugter og nødder → frugt- og nøddemix
+- blandet grøn salat → salat · 2 ×
 - blandet salat → salat · 5 ×
 - blandet salat af fx icebergsalat og rød og grøn peberfrugt → icebergsalat
-- blomkål → blomkål · 13 ×
-- blommetomater → blommetomater · 2 ×
-- blødt smør → smør (basisvare)
-- bouillon → bouillon (basisvare) · 3 ×
+- blomkål → blomkål · 15 ×
+- blommetomater → blommetomater · 3 ×
+- blødt smør → smør (basisvare) · 2 ×
+- bouillon → bouillon (basisvare) · 4 ×
 - bouillonterning → bouillon (basisvare) · 9 ×
 - bouillonterning → hønsebouillon (basisvare)
 - bouillonterninger → bouillon (basisvare)
 - bouillonterninger → grøntsagsbouillon (basisvare)
-- bredbladet persille → bredbladet persille · 14 ×
-- broccoli → broccoli · 12 ×
+- bredbladet persille → bredbladet persille · 16 ×
+- broccoli → broccoli · 14 ×
 - broccoli i buketter og stokken i skiver → broccoli
 - broccoli i buketter og stokken i tynde skiver → broccoli
 - broccoli i små buketter → broccoli
@@ -69,7 +78,7 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - brunchpølser → brunchpølser
 - brune ris → brune ris
 - brød → brød · 2 ×
-- bulgur → bulgur · 2 ×
+- bulgur → bulgur · 3 ×
 - burgerboller → burgerboller · 7 ×
 - burrata → burrata · 2 ×
 - butterdej → butterdej · 3 ×
@@ -80,30 +89,30 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - cashewnødder → cashewnødder · 2 ×
 - cashewnøddesmør → cashewnøddesmør
 - cayenne peber → cayennepeber (basisvare)
-- cayennepeber → cayennepeber (basisvare) · 2 ×
-- champignon → champignon · 14 ×
+- cayennepeber → cayennepeber (basisvare) · 3 ×
+- champignon → champignon · 15 ×
 - champignoner i skiver → champignon
 - cheddar → cheddar · 10 ×
 - cheddarost i 8 tynde skiver → cheddar
 - cherrytomater → cherrytomater · 17 ×
 - chili → frisk chili · 2 ×
-- chiliflager → chiliflager (basisvare) · 16 ×
+- chiliflager → chiliflager (basisvare) · 17 ×
 - chilimayo → chilimayo
 - chilisauce → chilisauce
 - chorizo → chorizo · 5 ×
 - chorizo pølse → chorizo
 - chorizopølse i tynde skiver → chorizo
 - ciabatta → ciabatta
-- citron → citron · 31 ×
+- citron → citron · 34 ×
 - citron i både → citron · 2 ×
 - citrongræs → citrongræs
 - citronpeber → citronpeber (basisvare) · 2 ×
-- citronsaft → citron · 22 ×
+- citronsaft → citron · 28 ×
 - cm. frisk ingefær → frisk ingefær · 5 ×
 - cocktailpølser → cocktailpølser · 2 ×
 - cocktailtomater i skiver → cocktailtomater
-- couscous → couscous
-- creme fraiche → creme fraiche · 15 ×
+- couscous → couscous · 2 ×
+- creme fraiche → creme fraiche · 18 ×
 - cremefraiche 18 % → creme fraiche 18 % · 12 ×
 - cremefraiche 38% → creme fraiche 38 % · 2 ×
 - crispy chiliolie → chiliolie · 2 ×
@@ -128,7 +137,7 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - finthakkede bananskalotteløg → skalotteløg
 - finthakkede fed hvidløg → hvidløg · 7 ×
 - finthakkede friske timianblade → frisk timian
-- finthakkede krydderurter → persille
+- finthakkede krydderurter → persille · 2 ×
 - finthakkede løg → løg · 5 ×
 - finthakkede soltørrede tomater → soltørrede tomater
 - finthakket citrongræs → citrongræs
@@ -138,12 +147,12 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - finthakket frisk rosmarin → frisk rosmarin · 2 ×
 - finthakket løg → løg · 2 ×
 - finthakket persille → persille · 2 ×
-- finthakket rød chilipeber → rød chili · 3 ×
-- finthakket rødløg → rødløg · 2 ×
+- finthakket rød chilipeber → rød chili · 4 ×
+- finthakket rødløg → rødløg · 3 ×
 - fintklippet purløg → purløg · 2 ×
 - fintrevet citronskal → citron · 4 ×
 - fintrevet frisk ingefær → frisk ingefær · 2 ×
-- fintrevet limeskal → lime · 2 ×
+- fintrevet limeskal → lime · 3 ×
 - fintrevet parmigiano reggiano → parmesan
 - fintrevet skal og saft fra 1 citron → citron
 - fintsnittede slikærter → sukkerærter
@@ -156,7 +165,7 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - fiskesauce → fiskesauce (basisvare)
 - fiskesauce eller sojasauce → fiskesauce (basisvare)
 - fladbrød → fladbrød
-- flagesalt → flagesalt (basisvare) · 5 ×
+- flagesalt → flagesalt (basisvare) · 7 ×
 - flanksteak → flanksteak
 - flydende honning → honning (basisvare)
 - flækket fed hvidløg → hvidløg
@@ -164,24 +173,24 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - flødeost → flødeost naturel
 - flødeost naturel → flødeost naturel · 5 ×
 - flåede tomater → flåede tomater · 2 ×
-- forårsløg → forårsløg · 26 ×
+- forårsløg → forårsløg · 28 ×
 - forårsløg i 3 cm stykker → forårsløg
 - forårsløg i korte stykker → forårsløg
 - forårsløg i ringe → forårsløg
 - forårsløg i tynde ringe → forårsløg
 - foråsløg → forårsløg
-- fraiche → creme fraiche
+- fraiche → creme fraiche · 3 ×
 - fraiche med paprika & chili → UDEN PRIS – vises som opskriften skriver det
-- frisk basilikum → basilikum · 18 ×
+- frisk basilikum → basilikum · 20 ×
 - frisk chili → frisk chili · 5 ×
 - frisk dild → dild · 13 ×
 - frisk ingefær → frisk ingefær
-- frisk koriander → frisk koriander · 19 ×
-- frisk mozzarella → mozzarella · 15 ×
+- frisk koriander → frisk koriander · 22 ×
+- frisk mozzarella → mozzarella · 16 ×
 - frisk mynte → mynte · 6 ×
 - frisk oregano → frisk oregano · 2 ×
 - frisk pasta → frisk pasta
-- frisk persille → persille · 23 ×
+- frisk persille → persille · 24 ×
 - frisk rosmarin → frisk rosmarin · 3 ×
 - frisk salvie → frisk salvie · 5 ×
 - frisk spinat → spinat · 13 ×
@@ -190,28 +199,33 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - frisk tortellini → frisk tortellini
 - friske asparges → grønne asparges
 - friske lasagneplader → friske lasagneplader · 2 ×
-- friskkværnet peber → peber (basisvare) · 38 ×
-- friskpresset citronsaft → citron · 6 ×
-- friskpresset limesaft → lime · 5 ×
+- friskkværnet hvid peber → peber (basisvare)
+- friskkværnet peber → peber (basisvare) · 45 ×
+- friskkværnet peber og 10 hele peberkorn → peber (basisvare)
+- friskpresset appelsinsaft → appelsin
+- friskpresset citronsaft → citron · 8 ×
+- friskpresset limesaft → lime · 6 ×
 - friskrevet parmigiano reggiano → parmesan
 - frosne edamamebønner uden bælg → edamamebønner · 5 ×
 - frosne grønne bønner → grønne bønner · 2 ×
 - frosne ærter → ærter · 8 ×
 - frossen helbladet spinat → frossen spinat
 - frossen spinat → frossen spinat · 4 ×
+- fuldkorn ølandshvedemel → ølandshvedemel (basisvare)
 - fuldkornshvedemel → fuldkornshvedemel (basisvare) · 5 ×
 - fuldkornsmel → fuldkornshvedemel (basisvare)
 - fuldkornspastaskruer → fuldkornspasta
 - fuldkornspitabrød → pitabrød
-- garam masala → garam masala (basisvare) · 5 ×
+- garam masala → garam masala (basisvare) · 6 ×
 - glaskartofler → kartofler
 - grahamsmel → grahamsmel (basisvare) · 2 ×
-- granatæble → granatæble · 3 ×
+- granatæble → granatæble · 4 ×
 - grillede grønne asparges → grønne asparges
+- grillede peberfrugter i olie i strimler → grillede peberfrugter
 - groft brød → groft brød · 5 ×
 - groft flute → flute
 - groft rugbrød → rugbrød
-- groft salt → groft salt (basisvare) · 61 ×
+- groft salt → groft salt (basisvare) · 75 ×
 - groft salt og friskkværnet peber → groft salt + peber (basisvare) · 2 ×
 - grofthakkede cashewnødder → cashewnødder
 - grofthakkede kapers → kapers
@@ -221,22 +235,24 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - grofthakkede soltørrede tomater → soltørrede tomater
 - grofthakket frisk koriander → frisk koriander
 - grofthakket løg → løg · 3 ×
-- groftkværnet peber → peber (basisvare) · 2 ×
+- grofthakket rødløg → rødløg
+- groftkværnet peber → peber (basisvare) · 3 ×
 - groftrevet knoldselleri → knoldselleri
-- groftrevne gulerødder → gulerødder · 2 ×
+- groftrevne gulerødder → gulerødder · 3 ×
 - grov bulgur eller ris → bulgur
 - grov tærtedej → tærtedej · 3 ×
 - grove burgerboller → burgerboller
-- græsk yoghurt → græsk yoghurt · 6 ×
-- græsk yoghurt 10 % → græsk yoghurt · 5 ×
+- græsk yoghurt → græsk yoghurt · 9 ×
+- græsk yoghurt 10 % → græsk yoghurt · 7 ×
 - græskarkerner → græskarkerner · 4 ×
 - græskarsuppe → UDEN PRIS – vises som opskriften skriver det
 - grøn chilipeber i skiver → grøn chili
 - grøn peberfrugt → grøn peberfrugt · 2 ×
+- grøn peberfrugt i tern → grøn peberfrugt
 - grøn pesto → grøn pesto · 5 ×
 - grøn salat → salat
 - grønkål → grønkål · 3 ×
-- grønne asparges → grønne asparges
+- grønne asparges → grønne asparges · 3 ×
 - grønne asparges i grove stykker → grønne asparges
 - grønne asparges i korte stykker → grønne asparges
 - grønne bønner → grønne bønner
@@ -247,15 +263,15 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - grøntsagsbouillonterning → grøntsagsbouillon (basisvare) · 9 ×
 - guanciale → guanciale · 2 ×
 - gul peberfrugt → gul peberfrugt
-- gul peberfrugt i tern → gul peberfrugt
+- gul peberfrugt i tern → gul peberfrugt · 2 ×
 - gulerod → gulerødder · 8 ×
 - gulerod i meget små tern → gulerødder
-- gulerødder → gulerødder · 28 ×
+- gulerødder → gulerødder · 32 ×
 - gulerødder i grove stykker → gulerødder · 2 ×
 - gulerødder i mindre stykker → gulerødder
 - gulerødder i stave → gulerødder
 - gulerødder i tern → gulerødder
-- gær → gær (basisvare)
+- gær → gær (basisvare) · 3 ×
 - hakkede hasselnødder → hasselnødder
 - hakkede krydderurter → frisk timian
 - hakkede løg → løg
@@ -265,15 +281,16 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - hakkede tomater på dåse → hakkede tomater · 23 ×
 - hakket bredbladet persille → bredbladet persille · 2 ×
 - hakket dild → dild
-- hakket grønkål → grønkål
+- hakket frisk koriander eller persille → frisk koriander
+- hakket grønkål → grønkål · 2 ×
 - hakket kalv og svin → hakket grise- og kalvekød · 2 ×
 - hakket kylling → hakket kyllingekød · 5 ×
 - hakket kyllingefars → hakket kyllingekød
 - hakket oksekød → hakket oksekød · 19 ×
-- hakket persille → persille
+- hakket persille → persille · 3 ×
 - hakket svinekød → hakket svinekød · 3 ×
 - halloumi → halloumi · 2 ×
-- halverede cherrytomater → cherrytomater
+- halverede cherrytomater → cherrytomater · 2 ×
 - hamburgerryg → hamburgerryg
 - hasselnødder → hasselnødder · 3 ×
 - havarti → havarti
@@ -286,23 +303,25 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - hoisin sauce → hoisinsauce
 - hokkaido græskar → hokkaidogræskar
 - hokkaidogræskar → hokkaidogræskar · 3 ×
-- honning → honning (basisvare) · 3 ×
+- honning → honning (basisvare) · 9 ×
 - hot tacosauce → tacosauce
-- hvedemel → hvedemel (basisvare) · 46 ×
-- hvidkål → hvidkål · 3 ×
-- hvidløg → hvidløg · 147 ×
+- hvedemel → hvedemel (basisvare) · 48 ×
+- hvidkål → hvidkål · 4 ×
+- hvidløg → hvidløg · 156 ×
 - hvidløgsflødeost → hvidløgsflødeost · 5 ×
-- hvidløgspulver → hvidløgspulver (basisvare) · 4 ×
+- hvidløgspulver → hvidløgspulver (basisvare) · 7 ×
 - hvidvin → hvidvin · 9 ×
-- hvidvinseddike → hvidvinseddike (basisvare)
+- hvidvinseddike → hvidvinseddike (basisvare) · 3 ×
 - hytteost → hytteost · 4 ×
 - hønse- eller grøntsagsbouillon → hønsebouillon (basisvare)
 - hønsebouillon → hønsebouillon (basisvare) · 6 ×
 - hønsebouillonterning → hønsebouillon (basisvare) · 14 ×
 - hørfrø → hørfrø
-- ingefær → frisk ingefær · 17 ×
+- hårdtristet mørkt rugbrød → rugbrød
+- ingefær → frisk ingefær · 18 ×
 - italian spice mix → italiensk krydderiblanding (basisvare)
 - jalapenos → jalapeños · 5 ×
+- jomfruolivenolie → olivenolie (basisvare)
 - kalkunbryst → kalkunbryst
 - kalvebouillon → kalvebouillon (basisvare) · 2 ×
 - kalvefond ) → kalvefond (basisvare)
@@ -310,11 +329,11 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - kapers → kapers · 2 ×
 - kapers uden lage → kapers
 - kardemommekapsler → kardemomme (basisvare)
-- karry → karry (basisvare) · 14 ×
+- karry → karry (basisvare) · 15 ×
 - karrysauce → UDEN PRIS – vises som opskriften skriver det
 - kartoffel → kartofler · 7 ×
 - kartoffel-porresuppe → UDEN PRIS – vises som opskriften skriver det
-- kartofler → kartofler · 20 ×
+- kartofler → kartofler · 24 ×
 - kartofler i både → kartofler
 - kartofler i tern → kartofler
 - ketchup → ketchup (basisvare) · 2 ×
@@ -322,6 +341,7 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - kidneybønner på dåse → kidneybønner
 - kikærter → kikærter · 7 ×
 - kikærter i lage → kikærter
+- klippet purløg → purløg
 - knold ingefær → frisk ingefær
 - knoldselleri → knoldselleri · 2 ×
 - kogende vand → springes over (vand eller overskrift)
@@ -335,12 +355,13 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - koldt smør → smør (basisvare) · 2 ×
 - koncentreret tomatpuré → tomatpuré · 15 ×
 - koteletter → svinekoteletter · 4 ×
+- krydderurter → brøndkarse
 - krydderurter → dild · 2 ×
 - krydderurter → friske krydderurter
 - krølsalat → krølsalat
 - kuller → kuller
 - kvark → kvark · 2 ×
-- kvark eller fraiche → kvark · 2 ×
+- kvark eller fraiche → kvark · 3 ×
 - kylling → hel kylling
 - kylling → kylling
 - kylling → kyllingeinderfilet
@@ -355,6 +376,7 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - kyllingelår → kyllingelår
 - kyllingeoverlår → kyllingeoverlår
 - kålpølser → kålpølser
+- lagereddike → eddike (basisvare)
 - laks → laks · 7 ×
 - laksefilet → laks · 11 ×
 - laksefilet i mindre stykker → laks
@@ -369,50 +391,56 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - lidt olivenolie → olivenolie (basisvare)
 - lidt ost → revet ost
 - light kokosmælk → kokosmælk · 2 ×
-- lille aubergine → aubergine
+- lille agurk → agurk
+- lille aubergine → aubergine · 2 ×
 - lille blomkål → blomkål · 2 ×
-- lille broccoli → broccoli · 2 ×
-- lille finthakket fed hvidløg → hvidløg
+- lille broccoli → broccoli · 3 ×
+- lille finthakket fed hvidløg → hvidløg · 2 ×
+- lille granatæble → granatæble
 - lille hvidkål → hvidkål
-- lille squash → squash · 2 ×
+- lille spidskål → spidskål
+- lille squash → squash · 3 ×
 - lime → lime · 15 ×
 - lime i både → lime · 2 ×
 - limeskal → lime
 - lune store ciabattaboller → ciabattaboller
 - lys quinoa → quinoa
-- løg → løg · 87 ×
+- løg → løg · 88 ×
 - løg i grove stykker → løg
 - løg i tynde både → løg
-- løgpulver → løgpulver (basisvare)
+- løgpulver → løgpulver (basisvare) · 2 ×
 - løse ris → ris · 2 ×
 - madlavningsfløde → madlavningsfløde · 34 ×
 - majs → majs · 6 ×
-- majsstivelse → majsstivelse (basisvare) · 14 ×
+- majskolber → majskolber
+- majsstivelse → majsstivelse (basisvare) · 15 ×
 - mandelmel → mandelmel
 - mandler → mandler · 4 ×
 - mango → mango · 5 ×
 - mango chutney → mangochutney
 - mango i små tern → mango
 - mascarpone → mascarpone · 3 ×
-- mayonnaise → mayonnaise · 11 ×
+- mayonnaise → mayonnaise · 12 ×
 - mediumstærk karry → karry (basisvare) · 5 ×
 - mellem gulerødder → gulerødder
 - mellem løg → løg
 - mellemstore gulerødder → gulerødder
-- mild mangochutney → mangochutney
+- mild mangochutney → mangochutney · 2 ×
 - mild paprika → paprika (basisvare)
 - modne avocadoer → avocado
 - modne avocadoer i mindre stykker → avocado
 - modne tomater i små tern → tomater
 - mozzarella → mozzarella
-- muskatnød → muskatnød (basisvare) · 14 ×
-- mælk → mælk · 34 ×
+- muskatnød → muskatnød (basisvare) · 15 ×
+- mælk → mælk · 36 ×
 - mælk eller sødmælk → mælk
+- mørk sirup → sirup (basisvare)
 - mørksejfilet → mørksej
 - nachos → nachos · 2 ×
 - nakkefilet → nakkefilet · 2 ×
 - nakkekoteletter → nakkekoteletter
 - naturel flødeost → flødeost naturel · 5 ×
+- nigella frø → nigellafrø (basisvare)
 - nudler → nudler · 8 ×
 - naanbrød → naanbrød
 - oksebouillon → oksebouillon (basisvare)
@@ -422,17 +450,17 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - oksemørbrad → oksemørbrad · 2 ×
 - oksemørbradbøffer → oksemørbrad
 - oksetykkam → oksetykkam
-- olie → olie (basisvare) · 4 ×
+- olie → olie (basisvare) · 5 ×
 - olie el. smør → olie (basisvare)
 - oliven → oliven
-- olivenolie → olivenolie (basisvare) · 110 ×
-- optøede edamamebønner → edamamebønner
+- olivenolie → olivenolie (basisvare) · 122 ×
+- optøede edamamebønner → edamamebønner · 2 ×
 - optøede frosne grønne bønner i mindre stykker → grønne bønner
 - optøede frosne ærter → ærter
-- oregano → oregano (basisvare) · 17 ×
+- oregano → oregano (basisvare) · 18 ×
 - ost → revet ost
 - pankorasp → pankorasp (basisvare) · 7 ×
-- paprika → paprika (basisvare) · 28 ×
+- paprika → paprika (basisvare) · 30 ×
 - parmaskinke → parmaskinke · 2 ×
 - parmesan → parmesan · 37 ×
 - pasta → fettuccine
@@ -447,24 +475,25 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - pastaskruer → pastaskruer
 - pastavand → springes over (vand eller overskrift) · 4 ×
 - pastavand. tages fra når pastaen er kogt til saucen → springes over (vand eller overskrift)
+- pasteuriserede æggeblommer → æg
 - peber → peber (basisvare) · 3 ×
 - peberfrugter → peberfrugt
 - peberfrugtspesto → peberfrugtpesto · 3 ×
 - peberkorn → peberkorn (basisvare)
 - pecorino → pecorino
 - perlespelt → perlespelt · 3 ×
-- persille → persille · 20 ×
+- persille → persille · 26 ×
 - persillerødder i stave → persillerod
 - pesto → pesto · 2 ×
 - pikant flødeost → pikant flødeost · 2 ×
 - pillede edamamebønner → edamamebønner · 3 ×
-- pinjekerner → pinjekerner · 4 ×
+- pinjekerner → pinjekerner · 5 ×
 - piskefløde → piskefløde · 26 ×
 - piskefløde eller madlavningsfløde → piskefløde · 5 ×
 - pitabrød → pitabrød · 4 ×
 - pizzasauce → pizzasauce · 3 ×
 - polenta majsmel → polenta
-- porre → porre · 12 ×
+- porre → porre · 13 ×
 - porre i tykke ringe → porre
 - porre i tynde ringe → porre
 - porrer ) → porre
@@ -474,10 +503,10 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - presset fed hvidløg → hvidløg
 - purløg → purløg · 7 ×
 - pølser → pølser · 2 ×
-- quinoa → quinoa
+- quinoa → quinoa · 2 ×
 - ramsløg → ramsløg
-- raps- eller solsikkeolie → rapsolie (basisvare) · 23 ×
-- rapsolie → rapsolie (basisvare) · 8 ×
+- raps- eller solsikkeolie → rapsolie (basisvare) · 24 ×
+- rapsolie → rapsolie (basisvare) · 12 ×
 - rasp → rasp (basisvare) · 12 ×
 - ravioli med fyld af spinat og ricotta → ravioli
 - rejer → rejer · 2 ×
@@ -489,35 +518,44 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - renset torskefilet uden skind → torsk
 - revet cheddar → cheddar · 2 ×
 - revet citronskal → citron
-- revet frisk ingefær → frisk ingefær
+- revet frisk ingefær → frisk ingefær · 2 ×
 - revet mozzarella → revet mozzarella · 2 ×
 - revet mozzarellaost → revet mozzarella
 - revet muskatnød → muskatnød (basisvare) · 3 ×
 - revet ost → havarti
+- revet skalotteløg → skalotteløg
 - ribeye → ribeye
 - ricotta → ricotta
-- ris → ris · 9 ×
-- riseddike → riseddike (basisvare) · 3 ×
+- ris → ris · 10 ×
+- risblanding med vilde ris → ris
+- riseddike → riseddike (basisvare) · 5 ×
 - risotto ris → risottoris · 2 ×
 - risottoris → risottoris · 5 ×
 - ristede og saltede cashewnødder → saltede cashewnødder
+- ristede pinjekerner → pinjekerner
+- ristede sesamfrø → sesamfrø (basisvare)
 - ristet groft brød → groft brød
 - ristet groft landbrød → landbrød
 - ristet landbrød → landbrød
+- ristet sesamolie → sesamolie
+- rodfrugter → rodfrugter
 - romainesalat → romainesalat
 - romainesalat revet i grove stykker og drysset med salt og peber → romainesalat
 - rosenkål → rosenkål
+- rosiner → rosiner
+- rosmarin → frisk rosmarin
 - rosmarin → rosmarin (basisvare) · 4 ×
 - rucola → rucola · 14 ×
+- rucolasalat → rucola
 - rugbrød → rugbrød · 4 ×
 - rugmel → rugmel (basisvare) · 2 ×
 - rød balsamico → balsamico (basisvare)
 - rød chili → rød chili · 7 ×
 - rød karrypasta → rød karrypasta · 5 ×
-- rød peberfrugt → rød peberfrugt · 26 ×
+- rød peberfrugt → rød peberfrugt · 30 ×
 - rød peberfrugt i små tern → rød peberfrugt
 - rød peberfrugt i strimler → rød peberfrugt
-- rød peberfrugt i tern → rød peberfrugt
+- rød peberfrugt i tern → rød peberfrugt · 2 ×
 - rød pesto → rød pesto
 - rød spidskål → rød spidskål · 2 ×
 - rødbeder → rødbeder
@@ -527,16 +565,17 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - røde peberfrugter i strimler → rød peberfrugt
 - røde peberfrugter i tern → rød peberfrugt
 - røde æbler i små tern → æbler · 2 ×
-- rødløg → rødløg · 34 ×
+- rødkål → rødkål
+- rødløg → rødløg · 38 ×
 - rødløg i både → rødløg
 - rødløg i grove stykker → rødløg
 - rødløg i meget tynde både → rødløg
-- rødløg i tynde både → rødløg
-- rødløg i tynde ringe → rødløg
+- rødløg i tynde både → rødløg · 2 ×
+- rødløg i tynde ringe → rødløg · 3 ×
 - rødløg i tynde skiver → rødløg
 - rødspættefilet → rødspættefilet
 - rødt æble → æbler
-- rødt æble i tern → æbler
+- rødt æble i tern → æbler · 2 ×
 - rødvin → rødvin · 3 ×
 - rødvinseddike → rødvinseddike (basisvare)
 - rødvinssauce → UDEN PRIS – vises som opskriften skriver det
@@ -544,27 +583,30 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - røget paprika → røget paprika (basisvare) · 9 ×
 - safran → safran (basisvare)
 - saft af ½ lime → lime
+- saften fra 1 citron → citron
 - salat → icebergsalat
 - salat → salat · 3 ×
 - salatost → feta
-- salatost i tern → feta
+- salatost i tern → feta · 3 ×
 - salsiccia → salsiccia
 - salsiccia farsen tages ud af skindet → salsiccia
 - salsiccia pølser → salsiccia · 3 ×
-- salt → salt (basisvare) · 32 ×
-- salt og friskkværnet peber → salt + peber (basisvare) · 159 ×
-- salt/peber → salt + peber (basisvare) · 76 ×
-- saltede mandler → saltede mandler
+- salt → salt (basisvare) · 41 ×
+- salt og friskkværnet peber → salt + peber (basisvare) · 172 ×
+- salt/peber → salt + peber (basisvare) · 78 ×
+- saltede mandler → saltede mandler · 2 ×
 - saltede peanuts → saltede peanuts · 2 ×
 - saltmandler → saltede mandler
 - salvie → salvie (basisvare)
 - sambal oelek → sambal oelek · 2 ×
 - savoykål → savoykål
-- sennep → sennep (basisvare) · 6 ×
+- sennep → sennep (basisvare) · 9 ×
 - sennepsfrø → sennepsfrø (basisvare)
 - serranoskinke → serranoskinke · 6 ×
-- sesamfrø → sesamfrø (basisvare) · 13 ×
-- sesamolie → sesamolie · 11 ×
+- sesamfrø → sesamfrø (basisvare) · 14 ×
+- sesamolie → sesamolie · 12 ×
+- sherryeddike → sherryeddike (basisvare)
+- sjat olivenolie → olivenolie (basisvare)
 - skalotteløg → skalotteløg · 3 ×
 - skalotteløg i halve → skalotteløg
 - skinke- eller wokstrimler → skinkestrimler
@@ -580,14 +622,20 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - skyllet citron → citron
 - skyr naturel → skyr naturel
 - skært oksekød → oksekød i strimler
-- smør → smør (basisvare) · 92 ×
+- smagsneutral olie → olie (basisvare) · 2 ×
+- smeltet smør → smør (basisvare)
+- smuldret salatost i tern → feta
+- smør → smør (basisvare) · 99 ×
 - små fed hvidløg i skiver → hvidløg
 - små finthakkede fed hvidløg → hvidløg
 - små hakkede fed hvidløg → hvidløg · 2 ×
+- små kartofler → kartofler
 - små kartofler med skræl → kartofler
-- små knuste fed hvidløg → hvidløg · 3 ×
+- små knuste fed hvidløg → hvidløg · 4 ×
+- små kogte faste kartofler → kartofler
 - små pillede fed hvidløg → hvidløg
-- soja → sojasauce (basisvare) · 16 ×
+- små pillekartofler → kartofler
+- soja → sojasauce (basisvare) · 18 ×
 - sojasauce → sojasauce (basisvare) · 6 ×
 - solo hvidløg → hvidløg
 - solsikkekerner → solsikkekerner
@@ -598,15 +646,16 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - spaghetti → spaghetti · 11 ×
 - spaghettisquash → UDEN PRIS – vises som opskriften skriver det
 - spidskommen → spidskommen (basisvare) · 2 ×
-- spidskål → spidskål · 13 ×
+- spidskål → spidskål · 14 ×
 - spinat → spinat · 8 ×
 - squash → squash · 22 ×
 - sriracha chilisauce → sriracha · 3 ×
 - stegeolie → olie (basisvare)
 - stor persillerod → persillerod
 - store bagekartofler → kartofler
-- store gulerødder → gulerødder
+- store gulerødder → gulerødder · 2 ×
 - store gulerødder i mundrette stykker → gulerødder
+- store kartofler → kartofler
 - store knuste fed hvidløg → hvidløg
 - store koteletter med ben → svinekoteletter
 - store tomater → tomater · 2 ×
@@ -616,7 +665,9 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - stort løg → løg · 5 ×
 - stort rødløg → rødløg · 2 ×
 - strimlede basilikumblade → basilikum
+- strimlede blade af bredbladet persille → bredbladet persille
 - strimlet hjertesalat → hjertesalat
+- stuetempereret vand → springes over (vand eller overskrift)
 - stykke knoldselleri → knoldselleri
 - stærk mangochutney → mangochutney
 - stødt chili → stødt chili (basisvare)
@@ -627,12 +678,13 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - stødt koriander → stødt koriander (basisvare) · 8 ×
 - stødt muskatnød → muskatnød (basisvare)
 - stødt nellike → nelliker (basisvare)
-- stødt spidskommen → spidskommen (basisvare) · 27 ×
-- sukker → sukker (basisvare) · 19 ×
+- stødt spidskommen → spidskommen (basisvare) · 29 ×
+- sukker → sukker (basisvare) · 26 ×
 - sukkerærter → sukkerærter · 3 ×
 - sumak → sumak (basisvare)
 - suppenudler → suppenudler
 - svampe i skiver → svampe
+- svesker i strimler → svesker
 - svinekam uden ben og svær → svinekam
 - svinekoteletter → svinekoteletter
 - svinemørbrad → svinemørbrad · 4 ×
@@ -642,9 +694,11 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - syltede rødløg → syltede rødløg · 6 ×
 - syrlige røde æbler i tynde både → æbler
 - sød chilisauce → sød chilisauce · 3 ×
-- sød kartoffel → søde kartofler
+- sød fransk sennep → sød sennep (basisvare) · 2 ×
+- sød kartoffel → søde kartofler · 2 ×
 - sød paprika → paprika (basisvare) · 13 ×
 - sød sennep → sød sennep (basisvare) · 3 ×
+- søde kartofler → søde kartofler · 2 ×
 - søde kartofler i grove stave → søde kartofler
 - teriyakisauce → teriyakisauce · 2 ×
 - terning bouillon → bouillon (basisvare) · 3 ×
@@ -653,13 +707,13 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - terninger bouillon → grøntsagsbouillon (basisvare)
 - terninger grøntsagsbouillon → grøntsagsbouillon (basisvare)
 - tigerrejer → tigerrejer · 4 ×
-- timian → frisk timian
-- timian → timian (basisvare) · 4 ×
+- timian → frisk timian · 3 ×
+- timian → timian (basisvare) · 3 ×
 - tipo 00 mel → tipo 00-mel (basisvare)
 - toastbrød → toastbrød
-- tomat → tomater · 4 ×
+- tomat → tomater · 6 ×
 - tomater → blommetomater
-- tomater → tomater · 12 ×
+- tomater → tomater · 14 ×
 - tomater i skiver → tomater
 - tomatketchup → ketchup (basisvare) · 2 ×
 - tomatketchup karryketchup el.lign. → ketchup (basisvare)
@@ -674,27 +728,32 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - tortillachips → tortillachips · 2 ×
 - tortillas → tortillas
 - tortillas pandekager → tortillas · 8 ×
+- tranebær → tørrede tranebær · 2 ×
 - tun i vand → tun på dåse
 - tun på dåse → tun på dåse
 - tunbøf → tunbøf
+- tynde både butternut squash → butternut squash
 - tynde grisekoteletter uden fedtkant → svinekoteletter
 - tør hvidvin → hvidvin · 3 ×
 - tør rødvin eller hvidvin → rødvin
+- tørrede abrikoser i strimler → tørrede abrikoser
 - tørrede anicia → grønne linser
 - tørrede belugalinser → belugalinser
+- tørrede chiliflager → chiliflager (basisvare)
 - tørrede fuldkornsnudler → fuldkornsnudler
 - tørrede karl johan svampe → tørrede karl johan-svampe
 - tørrede risnudler → risnudler
-- tørret basilikum → tørret basilikum (basisvare) · 6 ×
+- tørrede tranebær → tørrede tranebær
+- tørret basilikum → tørret basilikum (basisvare) · 7 ×
 - tørret fuldkornspasta → fuldkornspasta · 2 ×
 - tørret mynte → tørret mynte (basisvare)
-- tørret oregano → oregano (basisvare) · 15 ×
+- tørret oregano → oregano (basisvare) · 16 ×
 - tørret pasta → pasta · 2 ×
 - tørret pasta → penne
 - tørret rosmarin → rosmarin (basisvare) · 5 ×
 - tørret spaghetti → spaghetti · 2 ×
-- tørret timian → timian (basisvare) · 19 ×
-- vand → springes over (vand eller overskrift) · 63 ×
+- tørret timian → timian (basisvare) · 20 ×
+- vand → springes over (vand eller overskrift) · 66 ×
 - vand evt. pastavand → springes over (vand eller overskrift)
 - vaniljepulver → vaniljepulver (basisvare)
 - vannamei tigerrejer → tigerrejer
@@ -702,15 +761,16 @@ navnet, appen viser i retten og på indkøbslisten. De to skal være samme vare.
 - varmrøget laks → varmrøget laks · 2 ×
 - worcestershire sauce → engelsk sauce (basisvare)
 - yoghurt naturel → yoghurt naturel
-- æble → æbler · 7 ×
-- æblecidereddike → æblecidereddike (basisvare) · 7 ×
-- æbleeddike → æblecidereddike (basisvare)
-- æg → æg · 47 ×
+- æble → æbler · 8 ×
+- æble i tynde skiver → æbler
+- æblecidereddike → æblecidereddike (basisvare) · 8 ×
+- æbleeddike → æblecidereddike (basisvare) · 5 ×
+- æg → æg · 49 ×
 - æggeblomme → æg · 3 ×
 - æggeblommer → æg · 3 ×
 - æggehvider → æg
-- ærter → ærter · 7 ×
+- ærter → ærter · 8 ×
 - øko citron → citron · 20 ×
-- øko lime → lime · 7 ×
+- øko lime → lime · 8 ×
 - økologisk citron → citron · 2 ×
 - økologisk lime → lime · 2 ×
