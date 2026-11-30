@@ -51,16 +51,27 @@ export function SwipeView({ data, prefs, setPrefs, plan = [], seen, past, week =
     const left = week.homeLeft ?? prefs.atHome;
     const items = data.recipes
       .map((r) => ({ r, home: usesPantry(r, left, data.ingredients, prefs.people) }))
-      .filter(({ r, home }) => !seen.includes(r.id) && passes(filter, r, saved, home))
+      .filter(({ r, home }) => filter !== 'gemte' && !seen.includes(r.id) && passes(filter, r, saved, home))
       .map(({ r, home }) => {
         const price = portionPrice(data, r, prefs.stores, prefs.people, left);
         const r2 = reuse.get(r.id);
         const reuses = r2 && r2.perMeal <= REUSE_SHARE * price ? r2 : null;
         return { recipe: r, heroes: heroOffers(data, r, prefs.stores), price: reuses ? reuses.perMeal : price, reuses, home };
       });
-    if (filter === 'gemte') return items.sort((a, b) => a.price - b.price);
     return rankDeck(data, items.filter((x) => x.heroes.length > 0 || x.reuses || x.home.length > 0), { week: data.week, past });
   }, [data, plan, prefs.stores, prefs.people, prefs.atHome, week.adjust, week.homeLeft, filter, saved, seen, past]);
+
+  // Gemte is a grid to look over, not a deck: every saved dish, cheapest first,
+  // also the ones skipped in the deck.
+  const savedDishes = useMemo(() => {
+    if (filter !== 'gemte') return [];
+    const left = week.homeLeft ?? prefs.atHome;
+    const inWeek = new Set(plan.map((p) => p.recipeId));
+    return data.recipes
+      .filter((r) => saved.includes(r.id))
+      .map((r) => ({ recipe: r, price: portionPrice(data, r, prefs.stores, prefs.people, left), inWeek: inWeek.has(r.id) }))
+      .sort((a, b) => a.price - b.price);
+  }, [data, plan, prefs.stores, prefs.people, prefs.atHome, week.homeLeft, filter, saved]);
 
   const [fling, setFling] = useState(null);
   const top = deck[0];
@@ -108,14 +119,42 @@ export function SwipeView({ data, prefs, setPrefs, plan = [], seen, past, week =
         ))}
       </nav>
 
+      {filter === 'gemte' ? (
+        <div className="saved-view">
+          {savedDishes.length === 0 ? (
+            <div className="deck-empty saved-empty">
+              <p className="deck-empty-title">Ingen gemte retter endnu</p>
+              <p className="muted">Tryk på hjertet i en ret for at gemme den her.</p>
+            </div>
+          ) : (
+            <ul className="saved-grid">
+              {savedDishes.map(({ recipe, price, inWeek }) => (
+                <li key={recipe.id}>
+                  <button type="button" className="saved-tile" onClick={() => onOpen(recipe)}>
+                    <DishArt recipe={recipe} className="card-photo" />
+                    <span className="card-shade" aria-hidden="true" />
+                    <span className="saved-top">
+                      <span className="saved-title">{recipe.title}</span>
+                      <span className="saved-sub">{recipe.minutes} min · {DIET_LABEL[recipe.diet]}</span>
+                    </span>
+                    <span className="saved-bottom">
+                      {inWeek && <span className="glass-chip saved-chip">I ugen</span>}
+                      <span className="saved-price">{krSmall(price)}<small>pr. portion</small></span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ) : (
+      <>
       <div className="deck">
         {deck.length === 0 && (
           <div className="deck-empty">
-            <p className="deck-empty-title">{filter === 'gemte' && saved.length === 0 ? 'Ingen gemte retter endnu' : 'Det var ugens retter'}</p>
+            <p className="deck-empty-title">Det var ugens retter</p>
             <p className="muted">
-              {filter === 'gemte' && saved.length === 0
-                ? 'Tryk på hjertet i en ret for at gemme den her.'
-                : filter === 'hjemme'
+              {filter === 'hjemme'
                   ? 'Ingen retter bruger det, du har i Hjemme. Tilføj mere under Hjemme.'
                   : 'Skift butikker eller filtre for at se flere.'}
             </p>
@@ -193,6 +232,8 @@ export function SwipeView({ data, prefs, setPrefs, plan = [], seen, past, week =
           <Plus size={30} />
         </button>
       </div>
+      </>
+      )}
     </div>
   );
 }
