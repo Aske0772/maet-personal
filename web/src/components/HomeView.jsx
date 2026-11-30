@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { fetchCatalog } from '../lib/api.js';
 import { capitalize, krSmall, productSize, andList } from '../lib/format.js';
 import { nameScore, wordsOf } from '../lib/search.js';
 import { formatAmount, pantryAmounts, startAmount, stepFor, unitsFor, usesPantry } from '../lib/pantry.js';
 import { portionPrice } from '../lib/pricing.js';
+import { gesture, pull, commits } from '../lib/swipe.js';
 import { Minus, Plus, X } from './icons.jsx';
 
 const LIMIT = 12;
@@ -16,6 +17,21 @@ export function HomeView({ data, prefs, pantry, onChange, onOpen, week = {}, car
   const [catalog, setCatalog] = useState(null);
   const [loadError, setLoadError] = useState('');
   const ings = data.ingredients;
+
+  // The row that was swiped to the left and now asks "Slet". Only one at a time; a
+  // tap anywhere else, or Escape, takes the question back.
+  const [asking, setAsking] = useState(null);
+  useEffect(() => {
+    if (!asking) return undefined;
+    const away = (e) => { if (!e.target.closest?.('.home-delete')) setAsking(null); };
+    const esc = (e) => { if (e.key === 'Escape') setAsking(null); };
+    document.addEventListener('pointerdown', away, true);
+    document.addEventListener('keydown', esc);
+    return () => {
+      document.removeEventListener('pointerdown', away, true);
+      document.removeEventListener('keydown', esc);
+    };
+  }, [asking]);
 
   // Products are only a way to find the ingredient ("Barilla spaghetti" → pasta), so
   // the catalog loads the first time someone types.
@@ -159,7 +175,11 @@ export function HomeView({ data, prefs, pantry, onChange, onOpen, week = {}, car
           <h2 className="shop-group-title"><span>{data.categories[cat]}</span></h2>
           <ul className="shop-items">
             {ids.map((id) => (
-              <PantryRow key={id} ing={ings[id]} entry={pantry[id]} uses={usedIn[id] ?? 0} onSet={(e) => set(id, e)} />
+              <PantryRow
+                key={id} ing={ings[id]} entry={pantry[id]} uses={usedIn[id] ?? 0} onSet={(e) => set(id, e)}
+                asking={asking === id} onAsk={() => setAsking(id)}
+                onDelete={() => { setAsking(null); set(id, null); }}
+              />
             ))}
           </ul>
         </section>
@@ -187,8 +207,38 @@ export function HomeView({ data, prefs, pantry, onChange, onOpen, week = {}, car
   );
 }
 
-// One thing you have: − amount + and, where it makes sense, g ↔ stk.
-function PantryRow({ ing, entry, uses, onSet }) {
+// One thing you have: − amount + and, where it makes sense, g ↔ stk. Swiped to the
+// left, the row fades and asks "Slet" in the middle; that button removes it.
+function PantryRow({ ing, entry, uses, onSet, asking, onAsk, onDelete }) {
+  const [dx, setDx] = useState(0);
+  const touch = useRef(null); // { x, y, kind } while a finger is down
+  const swiped = useRef(false);
+  const down = (e) => {
+    if (asking) return;
+    touch.current = { x: e.clientX, y: e.clientY, kind: null };
+    swiped.current = false;
+  };
+  const move = (e) => {
+    const t = touch.current;
+    if (!t) return;
+    const mx = e.clientX - t.x;
+    t.kind ??= gesture(mx, e.clientY - t.y);
+    if (t.kind !== 'swipe') return;
+    swiped.current = true;
+    setDx(pull(mx));
+  };
+  const up = () => {
+    if (touch.current?.kind === 'swipe' && commits(dx)) onAsk();
+    touch.current = null;
+    setDx(0);
+  };
+  // The finger ended on − or +: that was the end of a swipe, not a press.
+  const swallow = (e) => {
+    if (!swiped.current) return;
+    swiped.current = false;
+    e.preventDefault();
+    e.stopPropagation();
+  };
   const units = unitsFor(ing);
   const enough = entry.amount == null;
   const step = (d) => {
@@ -207,7 +257,11 @@ function PantryRow({ ing, entry, uses, onSet }) {
     onSet({ amount, unit });
   };
   return (
-    <li className="shop-item">
+    <li
+      className={`shop-item home-row ${asking ? 'is-asking' : ''} ${dx ? 'is-dragging' : ''}`}
+      onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onClickCapture={swallow}
+    >
+      <span className="home-row-body" style={dx ? { transform: `translateX(${dx}px)` } : undefined} inert={asking ? '' : undefined}>
       <span className="shop-text">
         <span className="shop-name">{capitalize(ing.name)}</span>
         <span className="shop-product">{uses ? `${uses} retter bruger det` : 'Ingen retter bruger det'}</span>
@@ -226,6 +280,12 @@ function PantryRow({ ing, entry, uses, onSet }) {
           </button>
         )}
       </span>
+      </span>
+      {asking && (
+        <button type="button" className="home-delete" onClick={onDelete} aria-label={`Slet ${ing.name} fra Hjemme`}>
+          Slet
+        </button>
+      )}
     </li>
   );
 }
