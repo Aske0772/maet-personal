@@ -2,7 +2,9 @@
 // tomater (400 g)") → { id, qty } in the canonical ingredient's own unit (see
 // ingredients.js), so imported recipes are priced like our own.
 import { INGREDIENTS } from './ingredients.js';
-import { ALIASES } from './ingredient-aliases.js';
+import { matchName, BY_UNIT } from './ingredient-aliases.js';
+
+export { matchName };
 
 const FRACTIONS = { '½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3, '⅛': 0.125 };
 const NUM = String.raw`(?:\d+(?:[.,]\d+)?\s*[½¼¾⅓⅔⅛]?|[½¼¾⅓⅔⅛]|\d+\s*\/\s*\d+)`;
@@ -54,11 +56,13 @@ export function splitLine(raw) {
   const { amount, rest } = leadingAmount(line);
   let name = rest.trim();
   let unit = null;
+  let unitWord = null;
   const word = name.match(/^([a-zæøå]+)\.?\s+/);
   if (word) {
     const hit = UNITS.find(([re]) => re.test(word[1]));
     if (hit) {
       unit = hit[1];
+      unitWord = word[1];
       name = name.slice(word[0].length);
     }
   }
@@ -67,12 +71,7 @@ export function splitLine(raw) {
   // "200 g. kyllingebryst, i strimler" → name stops at the first comma; "af"/"à" fillers go.
   name = name.split(/,| - | – /)[0].replace(/^(af|à|a)\s+/, '').replace(/\s+/g, ' ').trim();
   const hint = weightHint ? { amount: parseNumber(weightHint[1]), unit: weightHint[2] } : null;
-  return { amount, unit, name, optional, hint, raw };
-}
-
-export function matchName(name) {
-  for (const [id, re] of ALIASES) if (re.test(name)) return id;
-  return null;
+  return { amount, unit, unitWord, name, optional, hint, raw };
 }
 
 const toGrams = { g: 1, gram: 1, kg: 1000, ml: 1, dl: 100, l: 1000 };
@@ -127,24 +126,31 @@ function fromBase(ing, value, kind) {
 // Water is free; a section heading ("Mornaysauce", "Til servering:") is not an ingredient.
 const FREE = /^(koldt |kogende |varmt |lunkent |is)?vand$|^isterninger$|^kolde?$|pastavand|kogevand/;
 
-// One line → { id, qty, optional } or { unmatched: name }, or { skip } for water
-// and headings. Basisvarer without an amount ("salt og friskkværnet peber", "smør
+// One line → { id, qty, optional }, or { free } for something we have no ingredient
+// for (it stays in the dish and on the shopping list, without a price), or { skip }
+// for water and headings. A line is never turned into the nearest thing we do have. Basisvarer without an amount ("salt og friskkværnet peber", "smør
 // til stegning") get a small amount: they are not priced unless you buy them.
 export function parseIngredient(raw) {
   const parsed = splitLine(raw);
   if (!parsed.name || FREE.test(parsed.name) || /:$/.test(raw.trim())) return { skip: true };
-  if (/^salt\s*(og|&|\/|,)\s*.*peber$|^salt\/peber$/.test(parsed.name)) {
-    return { id: 'salt', qty: 3, optional: true, also: 'peber' };
+  const saltPeber = parsed.name.match(/^(groft |fint )?salt\s*(og|&|\/|,)\s*.*peber$/);
+  if (saltPeber) {
+    return { id: saltPeber[1] === 'groft ' ? 'groft_salt' : 'salt', qty: 3, optional: true, also: 'peber' };
   }
   let id = matchName(parsed.name);
-  // "1 tsk chili" is dried, "1 rød chili" is fresh.
-  if (id === 'frisk_chili' && parsed.unit?.[0] === 'ml') id = 'chili';
-  if (!id) return parsed.amount == null ? { skip: true, heading: parsed.name } : { unmatched: parsed.name, raw };
+  // "1 tsk chili" is dried, "1 chili" is fresh; "2 kviste timian" is fresh, "1 tsk timian" dried.
+  const kind = parsed.unit?.[0];
+  if (BY_UNIT[id]?.spoon && kind === 'ml') id = BY_UNIT[id].spoon;
+  // "1 kylling" is a whole bird, "500 g kylling" is chicken meat.
+  if (BY_UNIT[id]?.whole && (kind == null || kind === 'stk')) id = BY_UNIT[id].whole;
+  if (BY_UNIT[id]?.fresh && ['kvist', 'bundt', 'haandfuld'].includes(kind)) id = BY_UNIT[id].fresh;
+  const free = { free: { name: parsed.name, amount: parsed.amount, unit: parsed.unitWord }, optional: parsed.optional };
+  if (!id) return parsed.amount == null ? { skip: true, heading: parsed.name } : free;
   const ing = INGREDIENTS[id];
   let qty = toIngredientUnit(parsed, id);
   if ((qty == null || qty <= 0) && ing.staple) qty = ing.unit === 'stk' ? 1 : 5;
   if (qty == null && parsed.amount == null) qty = ing.unit === 'stk' ? 1 : ing.normal[0] / 4;
-  if (qty == null) return { unmatched: parsed.name, raw, reason: `kan ikke omregne ${parsed.unit?.[0]} til ${ing.unit}` };
+  if (qty == null) return { ...free, reason: `kan ikke omregne ${parsed.unit?.[0]} til ${ing.unit}` };
   return { id, qty: round(qty), optional: parsed.optional };
 }
 

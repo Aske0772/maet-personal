@@ -1,12 +1,24 @@
-# Checks ingredient search patterns against the app's own published catalog.
-# Runs on recipe branches only; reads nothing but our own GitHub Pages site.
-name: Tjek søgemønstre
+# Tests, and a check of the ingredient search patterns against the app's own
+# published catalogs. Reads nothing but our own GitHub Pages site.
+name: Tjek opskrifter og søgemønstre
 on:
+  pull_request:
   push:
-    branches: ['flere-retter-*']
+    branches: ['flere-retter-*', 'tro-mod-opskriften']
 permissions:
   contents: read
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --prefix server && npm ci --prefix web
+      # Fails when a recipe line becomes something else than the facit says.
+      - run: npm test --prefix server
+      - run: npm test --prefix web
   check:
     runs-on: ubuntu-latest
     steps:
@@ -14,6 +26,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: curl -sSf -o catalog.json "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/catalog.json"
-      - run: node server/scripts/check-matches.mjs catalog.json oksekod_tern rejer remoulade rodbeder > report.md && cat report.md && cat report.md >> "$GITHUB_STEP_SUMMARY"
-      - run: node server/scripts/check-matches.mjs catalog.json | tail -3
+      - name: Hent vores egne kataloger
+        run: |
+          base="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
+          for s in 9ba51 11deC 71c90 bdf5A 93f13 c1edq 0b1e8 d311fg DWZE1w 267e1m 88ddE 603dfL f6f54 nemlig; do
+            curl -sSf -o "catalog-$s.json" "$base/catalog-$s.json" || echo "mangler $s"
+          done
+          ls -la catalog-*.json
+      - run: node server/scripts/check-matches.mjs catalog-*.json > report.md
+      - run: sed -n '1,/^## [a-z_0-9]* (/p' report.md >> "$GITHUB_STEP_SUMMARY"
+      - run: cat report.md

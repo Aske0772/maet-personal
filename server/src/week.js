@@ -301,6 +301,8 @@ export function weekPayload(db, week) {
       tags: data.tags ?? [],
       hero: data.hero,
       ingredients: data.ingredients.map(([id, qty]) => ({ id, qty })),
+      // Lines of the source recipe we have no ingredient for: shown as written, without a price.
+      extra: data.extra ?? [],
       steps: data.steps
     };
   });
@@ -348,7 +350,9 @@ function ingredientOf(r) {
     heading: r.heading, description: '', price: r.price,
     quantity: r.size_amount ? { amount: r.size_amount, unit: r.size_unit } : null
   };
-  return matchOffer(offer, { shelf: r.kind === 'hylde' })[0]?.ingredientId ?? null;
+  const ids = matchOffer(offer, { shelf: r.kind === 'hylde' }).map((m) => m.ingredientId);
+  // Spaghetti is both spaghetti and pasta: the specific one names the product.
+  return ids.find((id) => !INGREDIENTS[id].generic) ?? ids[0] ?? null;
 }
 
 // store: one store's catalog, or every store when left out.

@@ -1,0 +1,68 @@
+// Opskrifterne skal blive til de varer, opskriften nævner – ikke til noget, der ligner.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { buildFacit, FACIT_FILE } from '../scripts/facit.mjs';
+import { parseIngredient } from '../src/parse-ingredient.js';
+import { INGREDIENTS } from '../src/ingredients.js';
+import { NAMES } from '../src/ingredient-aliases.js';
+import { RECIPES } from '../src/recipes.js';
+
+const raw = JSON.parse(readFileSync(new URL('../data/recipes-raw.json', import.meta.url), 'utf8')).recipes;
+
+test('facitlisten passer med koden (kør "node server/scripts/facit.mjs" og gennemgå diffen)', () => {
+  assert.equal(readFileSync(FACIT_FILE, 'utf8'), buildFacit());
+});
+
+test('ingen linje i en opskrift forsvinder: den er en vare, en vare uden pris eller vand/overskrift', () => {
+  const byId = Object.fromEntries(RECIPES.map((r) => [r.id, r]));
+  for (const r of raw) {
+    const built = byId[r.id];
+    if (!built) continue;
+    const ids = new Set(built.ingredients.map(([id]) => id));
+    const extra = new Set((built.extra ?? []).map((x) => x.name));
+    for (const line of r.ingredients) {
+      const p = parseIngredient(line);
+      if (p.skip) continue;
+      if (p.free) assert.ok(extra.has(p.free.name), `${r.id}: "${line}" mangler i retten (kør build-recipes)`);
+      else {
+        assert.ok(ids.has(p.id), `${r.id}: "${line}" → ${p.id} mangler i retten (kør build-recipes)`);
+        if (p.also) assert.ok(ids.has(p.also), `${r.id}: "${line}" → ${p.also} mangler i retten`);
+      }
+    }
+  }
+});
+
+test('ingen samlekategorier: en ingrediens er én bestemt vare', () => {
+  for (const [id, ing] of Object.entries(INGREDIENTS)) {
+    assert.ok(!/ eller |øvrige|anden |andet /.test(ing.name), `${id} hedder "${ing.name}"`);
+  }
+});
+
+test('hvert navn peger på en ingrediens, der findes, og hver ingrediens har et navn', () => {
+  for (const id of Object.keys(NAMES)) if (id !== '-') assert.ok(INGREDIENTS[id], `ukendt ingrediens ${id}`);
+  for (const id of Object.keys(INGREDIENTS)) assert.ok(NAMES[id]?.length, `${id} kan ikke findes fra en opskrift`);
+});
+
+test('det specifikke vinder over det generelle', () => {
+  const id = (line) => parseIngredient(line).id;
+  assert.equal(id('1 dåse kikærter'), 'kikaerter');
+  assert.equal(id('1 bundt purløg'), 'purlog');
+  assert.equal(id('2 spsk frisk timian'), 'frisk_timian');
+  assert.equal(id('1 tsk tørret timian'), 'timian');
+  assert.equal(id('2 kviste timian'), 'frisk_timian');
+  assert.equal(id('50 g saltede peanuts'), 'peanuts');
+  assert.equal(id('100 g sukkerærter'), 'sukkeraerter');
+  assert.equal(id('8 soltørrede tomater i olie'), 'soltorrede_tomater');
+  assert.equal(id('1 spsk sesamolie'), 'sesamolie');
+  assert.equal(id('1 aubergine'), 'aubergine');
+  assert.equal(id('1 håndfuld frisk basilikum'), 'basilikum');
+  assert.equal(id('200 g tunbøf'), 'tunbof');
+  assert.equal(id('1 glas jalapenos'), 'jalapenos');
+});
+
+test('færdigvarer bliver ikke til det ord, de indeholder', () => {
+  assert.equal(parseIngredient('½ liter karrysauce').free.name, 'karrysauce');
+  assert.equal(parseIngredient('1 liter græskarsuppe').free.name, 'græskarsuppe');
+  assert.deepEqual(parseIngredient('2 dl mælkesauce').free, { name: 'mælkesauce', amount: 2, unit: 'dl' });
+});

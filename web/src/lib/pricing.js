@@ -120,12 +120,21 @@ export function shoppingList(data, plan, { stores, atHome = [], extras = [], adj
   const home = homeMap(atHome);
   const recipes = Object.fromEntries(data.recipes.map((r) => [r.id, r]));
   const needs = new Map();
+  // Recipe lines we have no ingredient for: on the list as the recipe writes them, without a price.
+  const unpriced = new Map();
   let meals = 0;
   for (const item of plan) {
     const recipe = recipes[item.recipeId];
     if (!recipe) continue;
     meals += item.people * item.days;
     const factor = (item.people * item.days) / recipe.serves;
+    for (const x of recipe.extra ?? []) {
+      const key = `u-${x.name}|${x.unit ?? ''}`;
+      const row = unpriced.get(key) ?? { id: key, name: x.name, unit: x.unit ?? null, amount: x.amount == null ? null : 0, dishes: [] };
+      if (row.amount != null && x.amount != null) row.amount += x.amount * factor;
+      if (!row.dishes.includes(recipe.title)) row.dishes.push(recipe.title);
+      unpriced.set(key, row);
+    }
     for (const { id, qty } of recipe.ingredients) {
       const ing = data.ingredients[id];
       if (ing.staple && !item.staples?.includes(id)) continue;
@@ -227,6 +236,7 @@ export function shoppingList(data, plan, { stores, atHome = [], extras = [], adj
   const total = dishTotal + extrasTotal;
   return {
     total, dishTotal, extrasTotal, approx, meals, perMeal: meals ? dishTotal / meals : 0, groups: sorted, home: fromHome, shares,
+    unpriced: [...unpriced.values()],
     // Needs per ingredient and what was bought for them (after + and −).
     needs: Object.fromEntries(items.map((i) => [i.id, { need: i.need, bought: i.source.packs * i.source.packSize }])),
     costs: Object.fromEntries(items.map((i) => [i.id, i.source.cost])),

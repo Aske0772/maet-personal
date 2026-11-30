@@ -4,8 +4,9 @@
 //   node scripts/build-recipes.mjs            → recipes.json + import-report.md
 //   node scripts/build-recipes.mjs --report   → only the report (what maps, what doesn't)
 //
-// A dish is taken only when every ingredient that is not a basisvare can be priced
-// (parse-ingredient.js), and only when we have written its steps.
+// Every line of the source recipe is kept: as one of our ingredients (priced), or –
+// when we have no such ingredient – as the recipe writes it, without a price (`extra`).
+// A dish is taken only when we have written its steps.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,14 +27,13 @@ const unitPrice = (id) => INGREDIENTS[id].normal[1] / INGREDIENTS[id].normal[0];
 
 export function mapRecipe(r) {
   const lines = [];
-  const unmatched = [];
+  const extra = [];
   for (const line of r.ingredients) {
     const p = parseIngredient(line);
     if (p.skip) continue;
-    if (p.unmatched) {
-      // An optional extra ("evt. frisk koriander") we can't price is simply left out.
-      if (/^(evt|eventuelt|gerne|til servering)/i.test(line.trim()) || /til servering|til pynt/i.test(line)) continue;
-      unmatched.push(p.unmatched);
+    if (p.free) {
+      // No ingredient of ours is this thing: it stays in the dish and on the list as written.
+      extra.push({ name: p.free.name, amount: p.free.amount ?? null, unit: p.free.unit ?? null });
       continue;
     }
     lines.push(p);
@@ -43,7 +43,7 @@ export function mapRecipe(r) {
   const merged = new Map();
   for (const l of lines) merged.set(l.id, (merged.get(l.id) ?? 0) + l.qty);
   const ingredients = [...merged.entries()].map(([id, qty]) => [id, Math.round(qty * 100) / 100]);
-  return { ingredients, unmatched };
+  return { ingredients, extra };
 }
 
 // Hero: what makes the dish worth suggesting when it is on offer – its most
@@ -51,11 +51,23 @@ export function mapRecipe(r) {
 // Herbs, cheese on top, cream and sauces are never what a dish is about.
 const NOT_HERO = new Set(['krydderurter', 'parmesan', 'flode', 'creme_fraiche', 'revet_ost', 'citron', 'lime',
   'hvidloeg', 'loeg', 'pesto', 'nodder', 'oliven', 'kapers', 'vin', 'mayonnaise', 'chilisauce', 'woksauce',
-  'ingefaer', 'frisk_chili', 'jalapenos', 'tomatpure', 'remoulade', 'maelk', 'yoghurt', 'burgerboller', 'brod', 'tortillas', 'pita']);
+  'ingefaer', 'frisk_chili', 'jalapenos', 'tomatpure', 'remoulade', 'maelk', 'yoghurt', 'burgerboller', 'brod', 'tortillas', 'pita',
+  // the same kinds of things, now one ingredient each
+  'pastaost', 'pecorino', 'piskeflode', 'madlavningsflode', 'flodeost', 'hvidlogsflodeost', 'pikant_flodeost', 'mascarpone',
+  'creme_fraiche_18', 'creme_fraiche_38', 'graesk_yoghurt', 'skyr', 'kvark', 'cheddar', 'havarti', 'revet_mozzarella',
+  'roedloeg', 'skalotteloeg', 'syltede_roedloeg', 'citrongraes', 'groen_pesto', 'roed_pesto', 'peberfrugtpesto',
+  'pinjekerner', 'mandler', 'saltmandler', 'graeskarkerner', 'hasselnodder', 'cashewnodder', 'saltede_cashewnodder', 'peanuts',
+  'hoerfro', 'solsikkekerner', 'cashewsmor', 'mandelmel', 'sorte_oliven', 'hvidvin', 'roedvin', 'portvin', 'chilimayo',
+  'sweet_chilisauce', 'sriracha', 'sambal_oelek', 'tacosauce', 'teriyakisauce', 'hoisinsauce', 'barbecuesauce',
+  'roed_chili', 'groen_chili', 'sesamolie', 'chiliolie', 'mangochutney', 'ananasjuice', 'syltede_agurker', 'soltorrede_tomater',
+  'ciabattaboller', 'fladbroed', 'naan', 'groft_brod', 'rugbroed', 'landbroed', 'flute', 'toastbroed', 'ciabatta',
+  'tortillachips', 'nachos', 'toerrede_svampe', 'ansjoser', 'rucola', 'pizzasauce', 'pastasauce', 'passata', 'flaaede_tomater']);
+// Fresh herbs are sold by the bunch and are never what a dish is about.
+const minor = (id) => NOT_HERO.has(id) || INGREDIENTS[id].label === 'bundt';
 const PROTEIN = (id) => ['kod', 'fisk'].includes(INGREDIENTS[id].cat) || ['tun', 'fiskepinde', 'halloumi'].includes(id);
 export function heroesOf(ingredients) {
   const costs = ingredients
-    .filter(([id]) => !INGREDIENTS[id].staple && !NOT_HERO.has(id))
+    .filter(([id]) => !INGREDIENTS[id].staple && !minor(id))
     .map(([id, qty]) => [id, qty * unitPrice(id)])
     .sort((a, b) => b[1] - a[1]);
   // The meat or fish when there is one; otherwise the main vegetable, pulse or cheese.
@@ -94,12 +106,9 @@ const EMOJI = { kod: '🍖', fisk: '🐟', vegetar: '🥗' };
 const out = [];
 const report = { ok: [], missing: new Map(), noText: 0, noServes: 0 };
 for (const r of raw) {
-  const { ingredients, unmatched } = mapRecipe(r);
+  const { ingredients, extra } = mapRecipe(r);
   if (!r.serves && !texts[r.id]?.serves) { report.noServes++; continue; }
-  if (unmatched.length) {
-    for (const u of unmatched) report.missing.set(u, (report.missing.get(u) ?? 0) + 1);
-    continue;
-  }
+  for (const x of extra) report.missing.set(x.name, [...(report.missing.get(x.name) ?? []), r.id]);
   if (ingredients.filter(([id]) => !INGREDIENTS[id].staple).length < 2) continue;
   report.ok.push(r.id);
   const text = texts[r.id];
@@ -113,6 +122,8 @@ for (const r of raw) {
     diet, serves: text.serves ?? r.serves, emoji: EMOJI[diet], hue: hueOf(colors[r.id]?.color ?? r.color),
     hero: text.hero ?? heroesOf(ingredients),
     ingredients,
+    // Lines we have no ingredient for: shown as written, never priced.
+    ...(extra.length ? { extra } : {}),
     steps: text.steps,
     source: { name: r.siteName, url: r.url },
     image: colors[r.id] && colors[r.id].status !== 200 ? null : sizedImage(r.image),
@@ -120,18 +131,26 @@ for (const r of raw) {
   });
 }
 
-const missing = [...report.missing.entries()].sort((a, b) => b[1] - a[1]);
+const missing = [...report.missing.entries()].sort((a, b) => b[1].length - a[1].length);
+const used = new Map();
+for (const r of out) for (const [id] of r.ingredients) used.set(id, (used.get(id) ?? 0) + 1);
 const md = [
   `# Opskriftsimport – rapport`,
   '',
   `- Importeret: ${raw.length} opskrifter`,
-  `- Alle ingredienser kan prissættes: **${report.ok.length}**`,
+  `- Retter med mindst to varer: **${report.ok.length}**`,
   `- Heraf med egne trin (i appen): **${out.length}**`,
   `- Uden portioner (sprunget over): ${report.noServes}`,
   '',
-  `## Ingredienser uden match (${missing.length})`,
+  `- Forskellige varer i brug: **${used.size}**`,
   '',
-  ...missing.slice(0, 150).map(([name, n]) => `- ${n} × ${name}`)
+  `## Linjer uden en vare i kataloget (${missing.length})`,
+  '',
+  'Vises i retten og på indkøbslisten, som opskriften skriver dem, uden pris.',
+  '',
+  ...missing.map(([name, ids]) => `- ${name} · ${ids.join(', ')}`),
+  '',
+  'Hvad hver eneste opskriftslinje bliver til, står i `ingrediens-facit.md`.'
 ].join('\n');
 writeFileSync(join(DATA, 'import-report.md'), md + '\n');
 if (!reportOnly) writeFileSync(join(DATA, 'recipes.json'), JSON.stringify(out, null, 1) + '\n');

@@ -301,3 +301,35 @@ describe('rester fra ugens indkøb', () => {
     expect(l2.spare.loeg).toBe(Infinity);
   });
 });
+
+describe('varer uden pris', () => {
+  const withExtra = {
+    ...data,
+    recipes: [
+      ...data.recipes,
+      { id: 'suppe', title: 'Suppe', serves: 2, hero: ['kylling'], ingredients: [{ id: 'kylling', qty: 200 }],
+        extra: [{ name: 'græskarsuppe', amount: 0.5, unit: 'liter' }, { name: 'spaghettisquash', amount: 1, unit: null }] },
+      { id: 'suppe2', title: 'Suppe 2', serves: 4, hero: ['kylling'], ingredients: [{ id: 'kylling', qty: 200 }],
+        extra: [{ name: 'græskarsuppe', amount: 1, unit: 'liter' }] }
+    ]
+  };
+
+  it('kommer med på indkøbslisten, lagt sammen på tværs af retter, uden at tælle i prisen', () => {
+    const plan = [
+      { id: 'a', recipeId: 'suppe', people: 4, days: 1, staples: [] },
+      { id: 'b', recipeId: 'suppe2', people: 4, days: 1, staples: [] }
+    ];
+    const list = shoppingList(withExtra, plan, { stores: ['netto'] });
+    expect(list.unpriced.map((u) => [u.name, u.amount, u.unit])).toEqual([
+      ['græskarsuppe', 2, 'liter'],
+      ['spaghettisquash', 2, null]
+    ]);
+    expect(list.unpriced[0].dishes).toEqual(['Suppe', 'Suppe 2']);
+    // 400 g + 200 g kylling = 2 × 400 g hos Netto; suppen og squashen koster ingenting på listen.
+    expect(list.total).toBe(50);
+  });
+
+  it('en uge uden den slags varer har en tom liste af dem', () => {
+    expect(shoppingList(data, [{ id: 'a', recipeId: 'wok', people: 4, days: 1 }], { stores: ['netto'] }).unpriced).toEqual([]);
+  });
+});
