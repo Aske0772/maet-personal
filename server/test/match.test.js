@@ -8,12 +8,15 @@ const cases = [
   ['Netto hakket oksekød 4-7% eller ØGO økologisk hakket oksekød 14-18%', ['hakket_okse']],
   ['Velsmag hakket dansk grise- og kalvekød 8-12%', ['hakket_grisekalv']],
   ['Røget bacon, hakket okse eller grise/kalvekød', ['hakket_okse', 'hakket_grisekalv', 'bacon']],
-  ['Dansk kyllingebrystfilet', ['kyllingebryst']],
+  ['Dansk kyllingebrystfilet', ['kyllingebryst', 'kylling']],
   ['Harvest Best bønner eller kikærter', ['kikaerter', 'bonner']],
   ['Lammefjordskartofler', ['kartofler']],
   ['Løg', ['loeg']],
-  ['Cremefine madlavning eller piske', ['flode']],
-  ['COMBINO Spaghetti', ['pasta']],
+  ['Piskefløde 38 %', ['flode', 'piskeflode']],
+  ['Basilikum i potte', ['basilikum']],
+  ['Rødløg', ['roedloeg']],
+  ['Torskefilet', ['torsk']],
+  ['COMBINO Spaghetti', ['pasta', 'spaghetti']],
   ['Xtra! Jasminris', ['ris']],
   ['Spisemodne økologiske avocadoer', ['avocado']]
 ];
@@ -80,8 +83,8 @@ test('shelf products are vetoed on their description too', () => {
 test('REMA shelf names are recognised', () => {
   assert.deepEqual(ingredientsFor('Hk. oksekød 8-12%'), ['hakket_okse']);
   assert.deepEqual(ingredientsFor('Hk. gris & kalv 8-12%'), ['hakket_grisekalv']);
-  assert.deepEqual(ingredientsFor('Rød peber'), ['peberfrugt']);
-  assert.deepEqual(ingredientsFor('Rapsolie'), ['olie']);
+  assert.deepEqual(ingredientsFor('Rød peber'), ['peberfrugt', 'roed_peberfrugt']);
+  assert.deepEqual(ingredientsFor('Rapsolie'), ['olie', 'rapsolie']);
 });
 
 test('assumes one piece when a piece-priced offer has no size', () => {
@@ -89,4 +92,24 @@ test('assumes one piece when a piece-priced offer has no size', () => {
   assert.equal(m.ingredientId, 'agurk');
   assert.equal(m.assumed, true);
   assert.equal(m.amount, 1);
+});
+
+test('a product is what it is, not what it comes with', () => {
+  assert.deepEqual(ingredientsFor('Naanbrød m. koriander/hvidløg'), ['naan']);
+  assert.deepEqual(ingredientsFor('Hakkede tomater m. basilikum'), ['hakkede_tomater']);
+  assert.deepEqual(ingredientsFor('Paté m. grøn peber'), []);
+  assert.deepEqual(ingredientsFor('Chili cheese tops'), []);
+  // ... unless the combination is the ingredient.
+  assert.deepEqual(ingredientsFor('Flødeost m. hvidløg og urter'), ['hvidlogsflodeost']);
+  assert.deepEqual(ingredientsFor('Mandler m. salt'), ['saltmandler']);
+  // An avis heading with several products: each is looked at on its own.
+  assert.ok(ingredientsFor('Flæskesteg med svær eller nakkefilet').includes('nakkefilet'));
+});
+
+test('fresh herbs and the dried jar of the same name are told apart by size', () => {
+  const pot = { heading: 'Øko. basilikum', price: 15, quantity: { unit: 'pcs', amount: 1 } };
+  assert.deepEqual(matchOffer(pot, { shelf: true }).map((m) => m.ingredientId), ['krydderurter', 'basilikum']);
+  const jar = { heading: 'Basilikum', price: 28.5, quantity: { unit: 'kg', amount: 0.01 } };
+  assert.deepEqual(matchOffer(jar, { shelf: true }).map((m) => m.ingredientId), ['toerret_basilikum']);
+  assert.equal(matchOffer({ heading: 'Øko. mynte', price: 15, quantity: { unit: 'pcs', amount: 1 } }, { shelf: true }).at(-1).ingredientId, 'mynte');
 });

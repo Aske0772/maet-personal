@@ -10,15 +10,15 @@
   "hue": 74,
   "hero": [
    "spinat",
-   "champignon"
+   "svampe"
   ],
   "ingredients": [
    [
-    "olie",
+    "olivenolie",
     10
    ],
    [
-    "champignon",
+    "svampe",
     250
    ],
    [
@@ -26,11 +26,11 @@
     2
    ],
    [
-    "pasta",
+    "orzo",
     300
    ],
    [
-    "salt",
+    "groft_salt",
     6
    ],
    [
@@ -42,7 +42,7 @@
     1
    ],
    [
-    "flode",
+    "madlavningsflode",
     200
    ],
    [
@@ -54,7 +54,7 @@
     250
    ],
    [
-    "krydderurter",
+    "persille",
     1
    ]
   ],
@@ -83,20 +83,20 @@
   "emoji": "🐟",
   "hue": 46,
   "hero": [
-   "hvid_fisk"
+   "torsk"
   ],
   "ingredients": [
    [
-    "hvid_fisk",
+    "torsk",
     600
    ],
    [
-    "salt",
+    "groft_salt",
     6
    ],
    [
-    "citron",
-    0.02
+    "citronpeber",
+    1.13
    ],
    [
     "smor",
@@ -115,11 +115,11 @@
     1.76
    ],
    [
-    "flode",
+    "madlavningsflode",
     250
    ],
    [
-    "krydderurter",
+    "dild",
     0.5
    ],
    [
@@ -156,11 +156,11 @@
   ],
   "ingredients": [
    [
-    "tomater",
-    225
+    "soltorrede_tomater",
+    25
    ],
    [
-    "creme_fraiche",
+    "kvark",
     150
    ],
    [
@@ -176,7 +176,7 @@
     60
    ],
    [
-    "salt",
+    "groft_salt",
     4.5
    ],
    [
@@ -197,15 +197,23 @@
    ],
    [
     "agurk",
-    0.79
+    0.5
    ],
    [
-    "loeg",
+    "tomater",
+    200
+   ],
+   [
+    "roedloeg",
     1
    ],
    [
     "salat",
     180
+   ],
+   [
+    "syltede_agurker",
+    100
    ]
   ],
   "steps": [
@@ -233,11 +241,11 @@
   "emoji": "🍖",
   "hue": 28,
   "hero": [
-   "koteletter"
+   "svinekam"
   ],
   "ingredients": [
    [
-    "koteletter",
+    "svinekam",
     1200
    ],
    [
@@ -245,7 +253,7 @@
     4
    ],
    [
-    "salt",
+    "groft_salt",
     6
    ],
    [
@@ -253,29 +261,40 @@
     5
    ],
    [
-    "timian",
-    4.5
+    "frisk_timian",
+    0.15
+   ],
+   [
+    "frisk_rosmarin",
+    0.08
    ],
    [
     "sukker",
-    675
+    175
    ],
    [
     "smor",
     25
    ],
    [
-    "loeg",
-    8
-   ],
-   [
-    "vin",
-    500
+    "skalotteloeg",
+    27
    ],
    [
     "kartofler",
     1500
+   ],
+   [
+    "sukkeraerter",
+    500
    ]
+  ],
+  "extra": [
+   {
+    "name": "rødvinssauce",
+    "amount": 0.5,
+    "unit": "liter"
+   }
   ],
   "steps": [
    "Tænd ovnen på 175°. Rør hvidløg, salt, peber, timian og rosmarin sammen og gnid det ind i kødet.",
@@ -310,7 +329,7 @@
     125
    ],
    [
-    "feta",
+    "hytteost",
     200
    ],
    [
@@ -322,24 +341,28 @@
     0.36
    ],
    [
-    "salt",
-    8
+    "groft_salt",
+    3
    ],
    [
-    "brod",
-    240
+    "rugbroed",
+    300
    ],
    [
     "kartofler",
     600
    ],
    [
-    "groenne_bonner",
+    "groenne_asparges",
     250
    ],
    [
     "forarsloeg",
     1
+   ],
+   [
+    "flagesalt",
+    5
    ],
    [
     "peber",
@@ -370,16 +393,15 @@
   "emoji": "🥗",
   "hue": 49,
   "hero": [
-   "linser",
-   "groenne_bonner"
+   "groenne_asparges"
   ],
   "ingredients": [
    [
-    "salt",
+    "groft_salt",
     12
    ],
    [
-    "linser",
+    "groenne_linser",
     300
    ],
    [
@@ -387,11 +409,11 @@
     1
    ],
    [
-    "olie",
+    "olivenolie",
     30
    ],
    [
-    "loeg",
+    "roedloeg",
     4
    ],
    [
@@ -399,7 +421,7 @@
     1
    ],
    [
-    "groenne_bonner",
+    "groenne_asparges",
     300
    ],
    [
@@ -407,7 +429,7 @@
     100
    ],
    [
-    "brod",
+    "landbroed",
     240
    ],
    [
@@ -448,28 +470,28 @@
     300
    ],
    [
-    "chili",
-    6
+    "roed_chili",
+    2
    ],
    [
-    "timian",
-    3
+    "frisk_rosmarin",
+    0.15
    ],
    [
-    "salt",
-    7.5
+    "groft_salt",
+    4.5
    ],
    [
     "smor",
     15
    ],
    [
-    "graeskar",
-    1
+    "persillerod",
+    2
    ],
    [
     "gulerod",
-    5
+    3
    ],
    [
     "groenne_bonner",
@@ -480,13 +502,20 @@
     4
    ],
    [
-    "olie",
+    "olivenolie",
     10
    ],
    [
-    "frisk_chili",
-    1
+    "flagesalt",
+    1.5
    ]
+  ],
+  "extra": [
+   {
+    "name": "græskarsuppe",
+    "amount": 1,
+    "unit": "liter"
+   }
   ],
   "steps": [
    "Bland kødet med chili, rosmarin og salt, og form det til små boller.",
@@ -521,11 +550,11 @@
     800
    ],
    [
-    "salt",
+    "groft_salt",
     10.5
    ],
    [
-    "loeg",
+    "roedloeg",
     1
    ],
    [
@@ -533,19 +562,19 @@
     250
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     1
    ],
    [
-    "chili",
-    6
+    "roed_chili",
+    1
    ],
    [
     "lime",
     0.35
    ],
    [
-    "krydderurter",
+    "koriander",
     2
    ],
    [
@@ -553,7 +582,7 @@
     400
    ],
    [
-    "revet_ost",
+    "cheddar",
     75
    ],
    [
@@ -565,12 +594,12 @@
     2
    ],
    [
-    "burgerboller",
+    "ciabattaboller",
     4
    ],
    [
-    "salat",
-    120
+    "hjertesalat",
+    0.8
    ]
   ],
   "steps": [
@@ -602,7 +631,7 @@
   ],
   "ingredients": [
    [
-    "bouillon",
+    "groentsagsbouillon",
     2.5
    ],
    [
@@ -614,7 +643,7 @@
     150
    ],
    [
-    "loeg",
+    "roedloeg",
     4
    ],
    [
@@ -622,7 +651,7 @@
     2
    ],
    [
-    "eddike",
+    "roedvinseddike",
     20
    ],
    [
@@ -630,7 +659,7 @@
     4.25
    ],
    [
-    "salt",
+    "groft_salt",
     12
    ],
    [
@@ -642,7 +671,7 @@
     250
    ],
    [
-    "brod",
+    "groft_brod",
     300
    ]
   ],
@@ -693,15 +722,15 @@
     1
    ],
    [
-    "olie",
+    "olivenolie",
     5
    ],
    [
-    "salt",
-    7.5
+    "flagesalt",
+    1.5
    ],
    [
-    "flode",
+    "madlavningsflode",
     250
    ],
    [
@@ -709,7 +738,11 @@
     0.36
    ],
    [
-    "krydderurter",
+    "groft_salt",
+    4.5
+   ],
+   [
+    "bredbladet_persille",
     1
    ],
    [
@@ -750,7 +783,7 @@
   "emoji": "🍖",
   "hue": 44,
   "hero": [
-   "kyllingebryst"
+   "kyllingeinderfilet"
   ],
   "ingredients": [
    [
@@ -774,11 +807,11 @@
     85
    ],
    [
-    "bouillon",
+    "hoensebouillon",
     2.5
    ],
    [
-    "salt",
+    "groft_salt",
     6
    ],
    [
@@ -794,11 +827,11 @@
     100
    ],
    [
-    "yoghurt",
+    "kvark",
     100
    ],
    [
-    "kyllingebryst",
+    "kyllingeinderfilet",
     275
    ],
    [
@@ -806,7 +839,7 @@
     4
    ],
    [
-    "krydderurter",
+    "persille",
     0.6
    ]
   ],
@@ -839,11 +872,11 @@
   ],
   "ingredients": [
    [
-    "salt",
+    "groft_salt",
     24
    ],
    [
-    "pasta",
+    "fuldkornspasta",
     300
    ],
    [
@@ -867,11 +900,15 @@
     0.35
    ],
    [
-    "flode",
+    "peber",
+    2
+   ],
+   [
+    "madlavningsflode",
     200
    ],
    [
-    "krydderurter",
+    "basilikum",
     1
    ]
   ],
@@ -901,11 +938,11 @@
   "hue": 60,
   "hero": [
    "laks",
-   "hvid_fisk"
+   "torsk"
   ],
   "ingredients": [
    [
-    "salt",
+    "groft_salt",
     7.5
    ],
    [
@@ -921,15 +958,15 @@
     1
    ],
    [
-    "krydderier",
+    "safran",
     2.25
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     0.6
    ],
    [
-    "vin",
+    "hvidvin",
     100
    ],
    [
@@ -937,7 +974,7 @@
     0.63
    ],
    [
-    "hvid_fisk",
+    "torsk",
     200
    ],
    [
@@ -953,7 +990,7 @@
     100
    ],
    [
-    "sukker",
+    "sukkeraerter",
     150
    ],
    [
@@ -990,8 +1027,8 @@
   "emoji": "🥗",
   "hue": 54,
   "hero": [
-   "feta",
-   "tomater"
+   "cherrytomater",
+   "feta"
   ],
   "ingredients": [
    [
@@ -1011,7 +1048,7 @@
     7
    ],
    [
-    "salt",
+    "groft_salt",
     3
    ],
    [
@@ -1023,7 +1060,7 @@
     150
    ],
    [
-    "tomater",
+    "cherrytomater",
     150
    ],
    [
@@ -1031,11 +1068,11 @@
     0.5
    ],
    [
-    "loeg",
+    "roedloeg",
     0.5
    ],
    [
-    "krydderurter",
+    "persille",
     1
    ],
    [
@@ -1084,18 +1121,18 @@
    ],
    [
     "loeg",
+    1
+   ],
+   [
+    "groentsagsbouillon",
     2
    ],
    [
-    "bouillon",
-    2
-   ],
-   [
-    "flode",
+    "flodeost",
     100
    ],
    [
-    "salt",
+    "groft_salt",
     6
    ],
    [
@@ -1103,8 +1140,12 @@
     5
    ],
    [
-    "brod",
-    300
+    "purlog",
+    1
+   ],
+   [
+    "groft_brod",
+    600
    ]
   ],
   "steps": [
@@ -1139,7 +1180,7 @@
     1000
    ],
    [
-    "krydderier",
+    "muskatnod",
     1.13
    ],
    [
@@ -1147,11 +1188,11 @@
     5
    ],
    [
-    "salt",
-    218
+    "groft_salt",
+    18
    ],
    [
-    "flode",
+    "piskeflode",
     300
    ],
    [
@@ -1171,7 +1212,7 @@
     2
    ],
    [
-    "nodder",
+    "hasselnodder",
     50
    ],
    [
@@ -1179,8 +1220,12 @@
     1
    ],
    [
-    "timian",
-    6
+    "frisk_timian",
+    0.3
+   ],
+   [
+    "romainesalat",
+    0.67
    ]
   ],
   "steps": [
@@ -1208,8 +1253,8 @@
   "emoji": "🥗",
   "hue": 18,
   "hero": [
-   "peberfrugt",
-   "hakkede_tomater"
+   "hakkede_tomater",
+   "roed_peberfrugt"
   ],
   "ingredients": [
    [
@@ -1217,7 +1262,7 @@
     25
    ],
    [
-    "loeg",
+    "roedloeg",
     3
    ],
    [
@@ -1225,7 +1270,7 @@
     2
    ],
    [
-    "bonner",
+    "bonner_chili",
     400
    ],
    [
@@ -1233,15 +1278,15 @@
     800
    ],
    [
-    "chili",
-    0.5
+    "chilipulver",
+    0.56
    ],
    [
     "sukker",
     2.13
    ],
    [
-    "salt",
+    "groft_salt",
     9
    ],
    [
@@ -1249,11 +1294,15 @@
     5
    ],
    [
-    "peberfrugt",
-    4
+    "roed_peberfrugt",
+    2
    ],
    [
-    "brod",
+    "groen_peberfrugt",
+    2
+   ],
+   [
+    "landbroed",
     300
    ],
    [
@@ -1285,11 +1334,11 @@
   "emoji": "🥗",
   "hue": 36,
   "hero": [
-   "squash"
+   "aubergine"
   ],
   "ingredients": [
    [
-    "squash",
+    "aubergine",
     2
    ],
    [
@@ -1302,7 +1351,7 @@
    ],
    [
     "salt",
-    18
+    6
    ],
    [
     "smor",
@@ -1321,23 +1370,27 @@
     18
    ],
    [
-    "karry",
+    "garam_masala",
     10
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     0.5
    ],
    [
-    "flode",
+    "madlavningsflode",
     250
    ],
    [
-    "bonner",
+    "sorte_bonner",
     240
    ],
    [
-    "aerter",
+    "groft_salt",
+    12
+   ],
+   [
+    "sukkeraerter",
     150
    ],
    [
@@ -1345,7 +1398,7 @@
     1
    ],
    [
-    "krydderurter",
+    "mynte",
     0.5
    ],
    [
@@ -1398,8 +1451,8 @@
     3
    ],
    [
-    "tomater",
-    330
+    "soltorrede_tomater",
+    18
    ],
    [
     "kapers",
@@ -1410,7 +1463,7 @@
     8.25
    ],
    [
-    "flode",
+    "madlavningsflode",
     250
    ],
    [
@@ -1418,19 +1471,27 @@
     400
    ],
    [
-    "spinat",
+    "cherrytomater",
+    300
+   ],
+   [
+    "babyspinat",
     100
    ],
    [
-    "salt",
+    "groft_salt",
     6
+   ],
+   [
+    "peber",
+    5
    ],
    [
     "citron",
     1
    ],
    [
-    "pasta",
+    "fuldkornspasta",
     300
    ]
   ],
@@ -1459,15 +1520,19 @@
   "emoji": "🐟",
   "hue": 41,
   "hero": [
-   "laks"
+   "varmroeget_laks"
   ],
   "ingredients": [
    [
     "hvedemel",
-    180
+    120
    ],
    [
-    "salt",
+    "fuldkornshvedemel",
+    60
+   ],
+   [
+    "groft_salt",
     4.5
    ],
    [
@@ -1475,7 +1540,7 @@
     100
    ],
    [
-    "laks",
+    "varmroeget_laks",
     150
    ],
    [
@@ -1483,11 +1548,11 @@
     1
    ],
    [
-    "krydderurter",
+    "dild",
     1
    ],
    [
-    "flode",
+    "flodeost",
     150
    ],
    [
@@ -1528,21 +1593,16 @@
   "emoji": "🥗",
   "hue": 22,
   "hero": [
-   "squash",
-   "mozzarella"
+   "hakkede_tomater"
   ],
   "ingredients": [
-   [
-    "squash",
-    2
-   ],
    [
     "smor",
     20
    ],
    [
     "loeg",
-    2.5
+    2
    ],
    [
     "hvidloeg",
@@ -1553,29 +1613,40 @@
     400
    ],
    [
-    "chilisauce",
+    "tacosauce",
     200
    ],
    [
-    "mozzarella",
+    "revet_mozzarella",
     175
    ],
    [
-    "krydderurter",
+    "koriander",
     1
    ],
    [
-    "frisk_chili",
+    "syltede_roedloeg",
+    30
+   ],
+   [
+    "groen_chili",
     1
    ],
    [
-    "olie",
+    "chiliolie",
     15
    ],
    [
     "lime",
     1
    ]
+  ],
+  "extra": [
+   {
+    "name": "spaghettisquash",
+    "amount": 2,
+    "unit": null
+   }
   ],
   "steps": [
    "Tænd ovnen på 200°. Halver squashene, fjern kernerne og bag dem med snitfladen nedad i ca. 40 min.",
@@ -1623,7 +1694,7 @@
     6.75
    ],
    [
-    "salt",
+    "groft_salt",
     6
    ],
    [
@@ -1631,7 +1702,7 @@
     250
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     2
    ],
    [
@@ -1651,11 +1722,11 @@
     100
    ],
    [
-    "ris",
+    "bulgur",
     320
    ],
    [
-    "krydderurter",
+    "bredbladet_persille",
     1
    ]
   ],
@@ -1684,19 +1755,19 @@
   "emoji": "🥗",
   "hue": 55,
   "hero": [
-   "linser"
+   "belugalinser"
   ],
   "ingredients": [
    [
-    "linser",
+    "belugalinser",
     180
    ],
    [
-    "salt",
+    "groft_salt",
     3
    ],
    [
-    "krydderier",
+    "kardemomme",
     8
    ],
    [
@@ -1704,7 +1775,7 @@
     14
    ],
    [
-    "olie",
+    "rapsolie",
     15
    ],
    [
@@ -1724,11 +1795,11 @@
     2
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     2
    ],
    [
-    "flode",
+    "madlavningsflode",
     250
    ],
    [
@@ -1736,15 +1807,15 @@
     3
    ],
    [
-    "mango",
-    0.09
+    "mangochutney",
+    36
    ],
    [
     "lime",
     0.21
    ],
    [
-    "brod",
+    "groft_brod",
     240
    ]
   ],
@@ -1773,6 +1844,7 @@
   "emoji": "🥗",
   "hue": 75,
   "hero": [
+   "groenne_asparges",
    "forarsloeg"
   ],
   "ingredients": [
@@ -1793,20 +1865,24 @@
     2
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     0.2
    ],
    [
-    "flode",
+    "flodeost",
     100
    ],
    [
-    "groenne_bonner",
+    "groenne_asparges",
     300
    ],
    [
+    "edamame",
+    150
+   ],
+   [
     "aerter",
-    300
+    150
    ],
    [
     "citron",
@@ -1814,7 +1890,7 @@
    ],
    [
     "salt",
-    109
+    9
    ],
    [
     "peber",
@@ -1825,8 +1901,12 @@
     3
    ],
    [
-    "krydderurter",
+    "dild",
     1
+   ],
+   [
+    "saltmandler",
+    100
    ]
   ],
   "steps": [
@@ -1854,16 +1934,16 @@
   "emoji": "🥗",
   "hue": 40,
   "hero": [
-   "aerter",
-   "gulerod"
+   "gulerod",
+   "kikaerter"
   ],
   "ingredients": [
    [
-    "aerter",
+    "kikaerter",
     400
    ],
    [
-    "olie",
+    "olivenolie",
     7.5
    ],
    [
@@ -1871,7 +1951,7 @@
     4.5
    ],
    [
-    "salt",
+    "groft_salt",
     12
    ],
    [
@@ -1891,11 +1971,11 @@
     2
    ],
    [
-    "karry",
+    "gurkemeje",
     2.25
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     1.6
    ],
    [
@@ -1907,15 +1987,15 @@
     9
    ],
    [
-    "yoghurt",
+    "graesk_yoghurt",
     250
    ],
    [
-    "krydderurter",
+    "koriander",
     1
    ],
    [
-    "brod",
+    "groft_brod",
     240
    ]
   ],
@@ -1964,15 +2044,19 @@
     3
    ],
    [
-    "peberfrugt",
-    2
+    "roed_peberfrugt",
+    1
+   ],
+   [
+    "gul_peberfrugt",
+    1
    ],
    [
     "tomatpure",
     70
    ],
    [
-    "bonner",
+    "bonner_chili",
     400
    ],
    [
@@ -1980,11 +2064,11 @@
     2.25
    ],
    [
-    "salt",
+    "groft_salt",
     6
    ],
    [
-    "bouillon",
+    "kalvebouillon",
     2
    ],
    [
@@ -1996,7 +2080,11 @@
     0.5
    ],
    [
-    "brod",
+    "peber",
+    5
+   ],
+   [
+    "groft_brod",
     240
    ]
   ],
@@ -2024,19 +2112,19 @@
   "emoji": "🍖",
   "hue": 38,
   "hero": [
-   "polser"
+   "chorizo"
   ],
   "ingredients": [
    [
-    "salt",
+    "groft_salt",
     9
    ],
    [
-    "ris",
+    "perlespelt",
     160
    ],
    [
-    "polser",
+    "chorizo",
     125
    ],
    [
@@ -2048,25 +2136,28 @@
     2
    ],
    [
-    "spinat",
+    "frossen_spinat",
     400
    ],
    [
-    "timian",
-    2
+    "frisk_timian",
+    0.1
    ],
    [
     "peber",
     5
    ],
    [
-    "kartofler",
-    1000
-   ],
-   [
-    "brod",
+    "flute",
     240
    ]
+  ],
+  "extra": [
+   {
+    "name": "kartoffel-porresuppe",
+    "amount": 1,
+    "unit": "liter"
+   }
   ],
   "steps": [
    "Kog perlespelten i letsaltet vand i ca. 16 min, og hæld vandet fra.",
@@ -2093,7 +2184,7 @@
   "emoji": "🥗",
   "hue": 47,
   "hero": [
-   "ris"
+   "risottoris"
   ],
   "ingredients": [
    [
@@ -2101,7 +2192,7 @@
     10
    ],
    [
-    "loeg",
+    "skalotteloeg",
     2
    ],
    [
@@ -2109,19 +2200,19 @@
     2
    ],
    [
-    "ris",
+    "risottoris",
     340
    ],
    [
-    "vin",
+    "hvidvin",
     200
    ],
    [
-    "bouillon",
+    "hoensebouillon",
     2
    ],
    [
-    "parmesan",
+    "pastaost",
     150
    ],
    [
@@ -2129,7 +2220,7 @@
     100
    ],
    [
-    "salt",
+    "groft_salt",
     6
    ],
    [
@@ -2178,7 +2269,7 @@
     60
    ],
    [
-    "salt",
+    "groft_salt",
     15
    ],
    [
@@ -2202,8 +2293,8 @@
     2.25
    ],
    [
-    "peberfrugt",
-    4.06
+    "salat",
+    650
    ]
   ],
   "steps": [
@@ -2235,7 +2326,7 @@
   ],
   "ingredients": [
    [
-    "ris",
+    "perlespelt",
     320
    ],
    [
@@ -2243,7 +2334,7 @@
     3
    ],
    [
-    "salt",
+    "groft_salt",
     12
    ],
    [
@@ -2251,7 +2342,7 @@
     500
    ],
    [
-    "olie",
+    "rapsolie",
     5
    ],
    [
@@ -2259,7 +2350,7 @@
     5
    ],
    [
-    "salat",
+    "rucola",
     50
    ],
    [
@@ -2267,11 +2358,11 @@
     2
    ],
    [
-    "flode",
+    "madlavningsflode",
     250
    ],
    [
-    "sennep",
+    "dijonsennep",
     30
    ]
   ],
@@ -2312,11 +2403,11 @@
     130.5
    ],
    [
-    "parmesan",
+    "pastaost",
     100
    ],
    [
-    "salt",
+    "groft_salt",
     12
    ],
    [
@@ -2336,8 +2427,8 @@
     150
    ],
    [
-    "krydderurter",
-    0.05
+    "toerret_basilikum",
+    1
    ],
    [
     "peber",
@@ -2381,7 +2472,7 @@
     480
    ],
    [
-    "salt",
+    "groft_salt",
     9
    ],
    [
@@ -2393,19 +2484,19 @@
     600
    ],
    [
-    "hvidkaal",
-    0.17
+    "groenkaal",
+    150
    ],
    [
     "flode",
     150
    ],
    [
-    "parmesan",
+    "pastaost",
     125
    ],
    [
-    "loeg",
+    "purlog",
     0.5
    ]
   ],
@@ -2438,11 +2529,11 @@
   ],
   "ingredients": [
    [
-    "salt",
+    "groft_salt",
     15
    ],
    [
-    "pasta",
+    "spaghetti",
     400
    ],
    [
@@ -2454,7 +2545,7 @@
     1
    ],
    [
-    "flode",
+    "flodeost",
     200
    ],
    [
@@ -2462,7 +2553,7 @@
     3
    ],
    [
-    "krydderurter",
+    "bredbladet_persille",
     0.5
    ],
    [
@@ -2499,31 +2590,27 @@
   "emoji": "🐟",
   "hue": 52,
   "hero": [
-   "hvid_fisk"
+   "torsk"
   ],
   "ingredients": [
    [
-    "nudler",
+    "fuldkornsnudler",
     250
    ],
    [
-    "salt",
+    "groft_salt",
     19.5
-   ],
-   [
-    "karry",
-    225
    ],
    [
     "aeble",
     2
    ],
    [
-    "olie",
+    "rapsolie",
     38
    ],
    [
-    "hvid_fisk",
+    "torsk",
     500
    ],
    [
@@ -2535,7 +2622,7 @@
     3
    ],
    [
-    "loeg",
+    "roedloeg",
     3
    ],
    [
@@ -2543,9 +2630,16 @@
     2
    ],
    [
-    "nodder",
+    "cashewnodder",
     50
    ]
+  ],
+  "extra": [
+   {
+    "name": "karrysauce",
+    "amount": 0.5,
+    "unit": "liter"
+   }
   ],
   "steps": [
    "Kog nudlerne i saltet vand 3–4 min, og hæld vandet fra.",
@@ -2572,11 +2666,11 @@
   "emoji": "🍖",
   "hue": 40,
   "hero": [
-   "kyllingebryst"
+   "kyllingeinderfilet"
   ],
   "ingredients": [
    [
-    "kyllingebryst",
+    "kyllingeinderfilet",
     250
    ],
    [
@@ -2584,15 +2678,11 @@
     10
    ],
    [
-    "paprika",
-    90
-   ],
-   [
-    "salt",
+    "groft_salt",
     3
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     1
    ],
    [
@@ -2600,9 +2690,16 @@
     1
    ],
    [
-    "ris",
+    "basmatiris",
     250
    ]
+  ],
+  "extra": [
+   {
+    "name": "fraiche med paprika & chili",
+    "amount": 2,
+    "unit": "dl"
+   }
   ],
   "steps": [
    "Skær kyllingen i stykker og steg den i smør 3–5 min, til den er gennemstegt.",
@@ -2632,11 +2729,11 @@
   ],
   "ingredients": [
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
-    "polser",
+    "salsiccia",
     100
    ],
    [
@@ -2672,15 +2769,15 @@
     100
    ],
    [
-    "bouillon",
+    "oksebouillon",
     0.6
    ],
    [
-    "timian",
-    4
+    "laurbaer",
+    0.4
    ],
    [
-    "salt",
+    "groft_salt",
     6
    ],
    [
@@ -2688,7 +2785,7 @@
     5
    ],
    [
-    "pasta",
+    "spaghetti",
     500
    ],
    [
@@ -2721,11 +2818,11 @@
   "emoji": "🥗",
   "hue": 37,
   "hero": [
-   "salat"
+   "cocktailtomater"
   ],
   "ingredients": [
    [
-    "bonner",
+    "sorte_bonner",
     240
    ],
    [
@@ -2733,7 +2830,7 @@
     1
    ],
    [
-    "feta",
+    "hytteost",
     150
    ],
    [
@@ -2741,24 +2838,24 @@
     40
    ],
    [
-    "loeg",
-    2
+    "purlog",
+    1
    ],
    [
-    "krydderurter",
-    2
+    "persille",
+    0.5
    ],
    [
-    "sennep",
+    "dijonsennep",
     10
    ],
    [
-    "krydderier",
+    "muskatnod",
     1.13
    ],
    [
-    "salt",
-    9
+    "groft_salt",
+    4.5
    ],
    [
     "sukker",
@@ -2773,20 +2870,32 @@
     250
    ],
    [
+    "krydderurter",
+    1.5
+   ],
+   [
     "hvidloeg",
     1
+   ],
+   [
+    "salt",
+    4.5
    ],
    [
     "pita",
     6
    ],
    [
-    "salat",
-    250
+    "hjertesalat",
+    1
    ],
    [
-    "tomater",
+    "cocktailtomater",
     150
+   ],
+   [
+    "roedloeg",
+    1
    ]
   ],
   "steps": [
@@ -2817,7 +2926,7 @@
   ],
   "ingredients": [
    [
-    "flode",
+    "madlavningsflode",
     250
    ],
    [
@@ -2825,15 +2934,15 @@
     400
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     1.6
    ],
    [
-    "soja",
+    "fiskesauce",
     15
    ],
    [
-    "chilisauce",
+    "sambal_oelek",
     7.5
    ],
    [
@@ -2841,15 +2950,15 @@
     6
    ],
    [
-    "citron",
-    0.1
+    "citrongraes",
+    1
    ],
    [
     "lime",
     0.86
    ],
    [
-    "salt",
+    "groft_salt",
     9
    ],
    [
@@ -2857,11 +2966,11 @@
     3
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     1
    ],
    [
-    "aerter",
+    "edamame",
     150
    ],
    [
@@ -2873,11 +2982,11 @@
     1
    ],
    [
-    "nudler",
+    "risnudler",
     150
    ],
    [
-    "brod",
+    "groft_brod",
     160
    ]
   ],
@@ -2914,15 +3023,15 @@
     350
    ],
    [
-    "yoghurt",
+    "graesk_yoghurt",
     300
    ],
    [
-    "mango",
-    0.17
+    "mangochutney",
+    72
    ],
    [
-    "salt",
+    "groft_salt",
     9
    ],
    [
@@ -2934,11 +3043,11 @@
     2
    ],
    [
-    "salat",
-    250
+    "hjertesalat",
+    1
    ],
    [
-    "brod",
+    "landbroed",
     160
    ],
    [
@@ -2975,7 +3084,8 @@
   "emoji": "🥗",
   "hue": 60,
   "hero": [
-   "broccoli"
+   "broccoli",
+   "quinoa"
   ],
   "ingredients": [
    [
@@ -2991,20 +3101,20 @@
     1
    ],
    [
-    "chili",
-    6
+    "roed_chili",
+    1
    ],
    [
     "sode_kartofler",
     400
    ],
    [
-    "soja",
+    "fiskesauce",
     15
    ],
    [
-    "salt",
-    57
+    "groft_salt",
+    3
    ],
    [
     "broccoli",
@@ -3015,19 +3125,23 @@
     165
    ],
    [
-    "yoghurt",
+    "skyr",
     150
+   ],
+   [
+    "saltede_cashewnodder",
+    27
    ],
    [
     "lime",
     1
    ],
    [
-    "krydderurter",
+    "koriander",
     1
    ],
    [
-    "ris",
+    "quinoa",
     240
    ]
   ],
@@ -3060,7 +3174,7 @@
   ],
   "ingredients": [
    [
-    "bouillon",
+    "groentsagsbouillon",
     1.4
    ],
    [
@@ -3072,12 +3186,12 @@
     300
    ],
    [
-    "citron",
-    0.24
+    "citronpeber",
+    2.25
    ],
    [
-    "salt",
-    28
+    "groft_salt",
+    3
    ],
    [
     "spinat",
@@ -3094,6 +3208,14 @@
    [
     "aeble",
     1
+   ],
+   [
+    "citron",
+    0.19
+   ],
+   [
+    "saltede_cashewnodder",
+    25
    ]
   ],
   "steps": [
@@ -3129,7 +3251,7 @@
     50
    ],
    [
-    "sukker",
+    "brun_farin",
     19
    ],
    [
@@ -3149,8 +3271,8 @@
     500
    ],
    [
-    "salt",
-    3
+    "flagesalt",
+    1.5
    ]
   ],
   "steps": [
@@ -3177,11 +3299,11 @@
   "emoji": "🍖",
   "hue": 43,
   "hero": [
-   "skinke"
+   "skinkestrimler"
   ],
   "ingredients": [
    [
-    "salt",
+    "groft_salt",
     18
    ],
    [
@@ -3193,7 +3315,7 @@
     4
    ],
    [
-    "yoghurt",
+    "kvark",
     250
    ],
    [
@@ -3205,15 +3327,15 @@
     17
    ],
    [
-    "citron",
-    0.2
+    "citrongraes",
+    1.5
    ],
    [
     "peber",
     5
    ],
    [
-    "skinke",
+    "skinkestrimler",
     500
    ],
    [
@@ -3225,7 +3347,7 @@
     200
    ],
    [
-    "brod",
+    "landbroed",
     240
    ]
   ],
@@ -3270,7 +3392,7 @@
     6.75
    ],
    [
-    "chilisauce",
+    "sambal_oelek",
     10
    ],
    [
@@ -3286,19 +3408,19 @@
     750
    ],
    [
-    "olie",
+    "rapsolie",
     15
    ],
    [
-    "salt",
+    "groft_salt",
     6
    ],
    [
-    "spinat",
+    "babyspinat",
     100
    ],
    [
-    "loeg",
+    "roedloeg",
     1
    ],
    [
@@ -3347,15 +3469,15 @@
     200
    ],
    [
-    "timian",
-    30
+    "frisk_timian",
+    1
    ],
    [
     "salat",
     80
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
@@ -3395,19 +3517,23 @@
   ],
   "ingredients": [
    [
-    "nodder",
-    36
+    "hoerfro",
+    39
+   ],
+   [
+    "rugmel",
+    28
    ],
    [
     "hvedemel",
-    83
+    55
    ],
    [
     "aeg",
     5
    ],
    [
-    "olie",
+    "olivenolie",
     45
    ],
    [
@@ -3427,7 +3553,7 @@
     200
    ],
    [
-    "krydderier",
+    "muskatnod",
     0.23
    ],
    [
@@ -3460,11 +3586,11 @@
   "emoji": "🐟",
   "hue": 40,
   "hero": [
-   "hvid_fisk"
+   "torskerogn"
   ],
   "ingredients": [
    [
-    "hvid_fisk",
+    "torskerogn",
     500
    ],
    [
@@ -3472,12 +3598,16 @@
     1
    ],
    [
-    "timian",
-    10
+    "laurbaer",
+    0.8
    ],
    [
-    "eddike",
+    "aeblecidereddike",
     30
+   ],
+   [
+    "frisk_timian",
+    0.2
    ],
    [
     "salt",
@@ -3496,12 +3626,12 @@
     29
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
-    "brod",
-    160
+    "rugbroed",
+    200
    ],
    [
     "remoulade",
@@ -3512,7 +3642,7 @@
     0.5
    ],
    [
-    "krydderurter",
+    "dild",
     1
    ]
   ],
@@ -3540,19 +3670,19 @@
   "emoji": "🐟",
   "hue": 45,
   "hero": [
-   "laks"
+   "roeget_laks"
   ],
   "ingredients": [
    [
-    "pasta",
+    "penne",
     400
    ],
    [
-    "laks",
+    "roeget_laks",
     100
    ],
    [
-    "aerter",
+    "edamame",
     180
    ],
    [
@@ -3560,12 +3690,16 @@
     1
    ],
    [
-    "flode",
+    "pikant_flodeost",
     75
    ],
    [
-    "krydderurter",
-    2
+    "dild",
+    1
+   ],
+   [
+    "bredbladet_persille",
+    1
    ],
    [
     "salt",
@@ -3599,8 +3733,7 @@
   "emoji": "🥗",
   "hue": 25,
   "hero": [
-   "tomater",
-   "mozzarella"
+   "cherrytomater"
   ],
   "ingredients": [
    [
@@ -3616,7 +3749,7 @@
     0.2
    ],
    [
-    "tomater",
+    "cherrytomater",
     300
    ],
    [
@@ -3624,7 +3757,7 @@
     125
    ],
    [
-    "krydderurter",
+    "basilikum",
     1
    ],
    [
@@ -3659,12 +3792,12 @@
   "emoji": "🥗",
   "hue": 46,
   "hero": [
-   "graeskar",
+   "hokkaido",
    "majs"
   ],
   "ingredients": [
    [
-    "graeskar",
+    "hokkaido",
     0.5
    ],
    [
@@ -3684,23 +3817,23 @@
     2.25
    ],
    [
-    "krydderurter",
-    1.05
+    "stoedt_koriander",
+    2.25
    ],
    [
     "ingefaer",
     3
    ],
    [
-    "frisk_chili",
+    "roed_chili",
     0.5
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     2
    ],
    [
-    "flode",
+    "piskeflode",
     100
    ],
    [
@@ -3708,16 +3841,16 @@
     0.5
    ],
    [
-    "bonner",
+    "sorte_bonner",
     400
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
     "salt",
-    8
+    3
    ],
    [
     "peber",
@@ -3728,7 +3861,7 @@
     4
    ],
    [
-    "creme_fraiche",
+    "creme_fraiche_18",
     100
    ],
    [
@@ -3740,7 +3873,15 @@
     4.75
    ],
    [
-    "revet_ost",
+    "flagesalt",
+    5
+   ],
+   [
+    "koriander",
+    1
+   ],
+   [
+    "cheddar",
     50
    ]
   ],
@@ -3769,11 +3910,11 @@
   "emoji": "🥗",
   "hue": 43,
   "hero": [
-   "aerter"
+   "kikaerter"
   ],
   "ingredients": [
    [
-    "aerter",
+    "kikaerter",
     400
    ],
    [
@@ -3781,7 +3922,7 @@
     1
    ],
    [
-    "loeg",
+    "roedloeg",
     1.5
    ],
    [
@@ -3793,15 +3934,15 @@
     2.25
    ],
    [
-    "krydderurter",
-    1.05
+    "stoedt_koriander",
+    2.25
    ],
    [
     "chili",
     1
    ],
    [
-    "hvedemel",
+    "rugmel",
     40
    ],
    [
@@ -3809,7 +3950,7 @@
     50
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
@@ -3839,6 +3980,10 @@
    [
     "mayonnaise",
     57
+   ],
+   [
+    "bredbladet_persille",
+    1
    ],
    [
     "salat",
@@ -3874,7 +4019,7 @@
   "ingredients": [
    [
     "karry",
-    16.25
+    14
    ],
    [
     "squash",
@@ -3897,11 +4042,15 @@
     1
    ],
    [
+    "gurkemeje",
+    2.25
+   ],
+   [
     "kokosmaelk",
     400
    ],
    [
-    "bouillon",
+    "hoensebouillon",
     0.2
    ],
    [
@@ -3909,8 +4058,8 @@
     5
    ],
    [
-    "sesam",
-    36
+    "sesamolie",
+    55
    ],
    [
     "peber",
@@ -3929,7 +4078,7 @@
     2
    ],
    [
-    "rasp",
+    "panko",
     75
    ],
    [
@@ -3937,7 +4086,7 @@
     3
    ],
    [
-    "ris",
+    "basmatiris",
     255
    ],
    [
@@ -3945,8 +4094,12 @@
     2
    ],
    [
-    "hvidkaal",
+    "spidskaal",
     0.5
+   ],
+   [
+    "sesam",
+    3
    ],
    [
     "chili",
@@ -3978,8 +4131,8 @@
   "emoji": "🥗",
   "hue": 57,
   "hero": [
-   "ris",
-   "groenne_bonner"
+   "groenne_asparges",
+   "risottoris"
   ],
   "ingredients": [
    [
@@ -3991,23 +4144,23 @@
     2
    ],
    [
-    "ris",
+    "risottoris",
     350
    ],
    [
-    "vin",
+    "hvidvin",
     100
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     2.4
    ],
    [
-    "groenne_bonner",
+    "groenne_asparges",
     150
    ],
    [
-    "krydderurter",
+    "persille",
     0.65
    ],
    [
@@ -4019,7 +4172,7 @@
     0.5
    ],
    [
-    "olie",
+    "olivenolie",
     30
    ],
    [
@@ -4060,8 +4213,8 @@
   "emoji": "🥗",
   "hue": 54,
   "hero": [
-   "pasta",
-   "aerter"
+   "burrata",
+   "pasta"
   ],
   "ingredients": [
    [
@@ -4073,7 +4226,7 @@
     500
    ],
    [
-    "mozzarella",
+    "burrata",
     100
    ],
    [
@@ -4081,11 +4234,11 @@
     6
    ],
    [
-    "loeg",
-    1.5
+    "ramslog",
+    5
    ],
    [
-    "krydderurter",
+    "basilikum",
     1
    ],
    [
@@ -4093,11 +4246,11 @@
     75
    ],
    [
-    "nodder",
+    "pinjekerner",
     30
    ],
    [
-    "olie",
+    "olivenolie",
     50
    ],
    [
@@ -4142,23 +4295,35 @@
    ],
    [
     "salat",
-    310
+    250
    ],
    [
-    "loeg",
+    "roedloeg",
     2
    ],
    [
-    "krydderurter",
-    3
+    "rucola",
+    60
    ],
    [
-    "frisk_chili",
+    "mynte",
     2
+   ],
+   [
+    "koriander",
+    1
+   ],
+   [
+    "roed_chili",
+    1
    ],
    [
     "sesam",
-    60
+    54
+   ],
+   [
+    "sesamolie",
+    10
    ],
    [
     "salt",
@@ -4169,7 +4334,7 @@
     1
    ],
    [
-    "soja",
+    "fiskesauce",
     60
    ],
    [
@@ -4187,6 +4352,10 @@
    [
     "hvidloeg",
     2
+   ],
+   [
+    "frisk_chili",
+    1
    ]
   ],
   "steps": [
@@ -4213,8 +4382,8 @@
   "emoji": "🥗",
   "hue": 26,
   "hero": [
-   "hakkede_tomater",
-   "linser"
+   "belugalinser",
+   "hakkede_tomater"
   ],
   "ingredients": [
    [
@@ -4239,30 +4408,34 @@
    ],
    [
     "timian",
-    1.5
+    1
+   ],
+   [
+    "toerret_rosmarin",
+    0.75
    ],
    [
     "hakkede_tomater",
     400
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     0.3
    ],
    [
-    "linser",
+    "belugalinser",
     150
    ],
    [
-    "vin",
+    "roedvin",
     100
    ],
    [
-    "hvedemel",
+    "majsstivelse",
     8.25
    ],
    [
-    "flode",
+    "piskeflode",
     50
    ],
    [
@@ -4270,7 +4443,7 @@
     20
    ],
    [
-    "olie",
+    "olivenolie",
     30
    ],
    [
@@ -4282,19 +4455,19 @@
     1
    ],
    [
-    "brod",
-    320
+    "toastbroed",
+    240
    ],
    [
-    "revet_ost",
+    "cheddar",
     100
    ],
    [
-    "chilisauce",
+    "sweet_chilisauce",
     60
    ],
    [
-    "krydderurter",
+    "bredbladet_persille",
     0.15
    ]
   ],
@@ -4323,8 +4496,8 @@
   "emoji": "🥗",
   "hue": 31,
   "hero": [
-   "hakkede_tomater",
-   "linser"
+   "belugalinser",
+   "hakkede_tomater"
   ],
   "ingredients": [
    [
@@ -4345,10 +4518,14 @@
    ],
    [
     "timian",
-    2
+    1
    ],
    [
-    "krydderier",
+    "toerret_rosmarin",
+    1.5
+   ],
+   [
+    "roeget_paprika",
     1.13
    ],
    [
@@ -4356,27 +4533,27 @@
     400
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     0.2
    ],
    [
-    "linser",
+    "belugalinser",
     150
    ],
    [
-    "flode",
+    "piskeflode",
     50
    ],
    [
-    "hvedemel",
+    "majsstivelse",
     2.75
    ],
    [
-    "woksauce",
+    "barbecuesauce",
     50
    ],
    [
-    "sennep",
+    "soed_sennep",
     30
    ],
    [
@@ -4384,7 +4561,7 @@
     20
    ],
    [
-    "olie",
+    "olivenolie",
     30
    ],
    [
@@ -4400,15 +4577,15 @@
     4
    ],
    [
-    "revet_ost",
+    "cheddar",
     150
    ],
    [
-    "agurk",
-    0.14
+    "syltede_agurker",
+    50
    ],
    [
-    "krydderurter",
+    "persille",
     1
    ]
   ],
@@ -4440,11 +4617,11 @@
   ],
   "ingredients": [
    [
-    "loeg",
+    "roedloeg",
     2
    ],
    [
-    "eddike",
+    "aeblecidereddike",
     100
    ],
    [
@@ -4456,7 +4633,7 @@
     6
    ],
    [
-    "yoghurt",
+    "graesk_yoghurt",
     250
    ],
    [
@@ -4468,7 +4645,7 @@
     3
    ],
    [
-    "olie",
+    "olivenolie",
     45
    ],
    [
@@ -4484,15 +4661,15 @@
     300
    ],
    [
-    "salat",
+    "rucola",
     80
    ],
    [
-    "oliven",
+    "sorte_oliven",
     25
    ],
    [
-    "pita",
+    "fladbroed",
     4
    ]
   ],
@@ -4525,8 +4702,12 @@
   ],
   "ingredients": [
    [
+    "toerrede_svampe",
+    20
+   ],
+   [
     "champignon",
-    420
+    400
    ],
    [
     "loeg",
@@ -4537,19 +4718,19 @@
     3
    ],
    [
-    "timian",
-    15.5
+    "toerret_rosmarin",
+    0.75
    ],
    [
     "spinat",
     300
    ],
    [
-    "vin",
+    "hvidvin",
     200
    ],
    [
-    "flode",
+    "piskeflode",
     200
    ],
    [
@@ -4557,11 +4738,11 @@
     1.14
    ],
    [
-    "lasagneplader",
+    "friske_lasagneplader",
     200
    ],
    [
-    "rasp",
+    "panko",
     50
    ],
    [
@@ -4569,7 +4750,7 @@
     50
    ],
    [
-    "olie",
+    "olivenolie",
     60
    ],
    [
@@ -4593,7 +4774,7 @@
     300
    ],
    [
-    "krydderier",
+    "muskatnod",
     0.23
    ],
    [
@@ -4601,11 +4782,15 @@
     125
    ],
    [
+    "frisk_timian",
+    0.5
+   ],
+   [
     "honning",
     7
    ],
    [
-    "sennep",
+    "dijonsennep",
     5
    ],
    [
@@ -4650,8 +4835,8 @@
     25
    ],
    [
-    "salat",
-    500
+    "romainesalat",
+    2
    ],
    [
     "parmesan",
@@ -4666,8 +4851,8 @@
     20
    ],
    [
-    "olie",
-    10
+    "olivenolie",
+    5
    ],
    [
     "salt",
@@ -4682,7 +4867,11 @@
     600
    ],
    [
-    "soja",
+    "ansjoser",
+    8
+   ],
+   [
+    "engelsk_sauce",
     5
    ],
    [
@@ -4698,7 +4887,7 @@
     95
    ],
    [
-    "creme_fraiche",
+    "creme_fraiche_18",
     100
    ]
   ],
@@ -4734,7 +4923,7 @@
     6.75
    ],
    [
-    "krydderier",
+    "roeget_paprika",
     2.25
    ],
    [
@@ -4742,7 +4931,7 @@
     2.25
    ],
    [
-    "sukker",
+    "brun_farin",
     26
    ],
    [
@@ -4750,7 +4939,7 @@
     2
    ],
    [
-    "chilisauce",
+    "sriracha",
     5
    ],
    [
@@ -4762,7 +4951,7 @@
     3
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     0.2
    ],
    [
@@ -4782,15 +4971,19 @@
     2
    ],
    [
-    "krydderurter",
-    2
+    "koriander",
+    1
+   ],
+   [
+    "basilikum",
+    1
    ],
    [
     "lime",
     2
    ],
    [
-    "frisk_chili",
+    "roed_chili",
     0.5
    ],
    [
@@ -4798,7 +4991,7 @@
     140
    ],
    [
-    "salat",
+    "rucola",
     75
    ],
    [
@@ -4851,11 +5044,11 @@
     2
    ],
    [
-    "rasp",
+    "panko",
     100
    ],
    [
-    "olie",
+    "olivenolie",
     5
    ],
    [
@@ -4919,11 +5112,11 @@
   "emoji": "🐟",
   "hue": 38,
   "hero": [
-   "hvid_fisk"
+   "torsk"
   ],
   "ingredients": [
    [
-    "hvid_fisk",
+    "torsk",
     600
    ],
    [
@@ -4931,15 +5124,15 @@
     200
    ],
    [
-    "timian",
-    5
+    "frisk_salvie",
+    2
    ],
    [
-    "loeg",
+    "roedloeg",
     1
    ],
    [
-    "olie",
+    "olivenolie",
     5
    ],
    [
@@ -4959,7 +5152,7 @@
     200
    ],
    [
-    "majs",
+    "polenta",
     200
    ],
    [
@@ -4971,7 +5164,7 @@
     0.5
    ],
    [
-    "salat",
+    "rucola",
     100
    ]
   ],
@@ -5003,11 +5196,11 @@
   ],
   "ingredients": [
    [
-    "ananas",
+    "ananasjuice",
     200
    ],
    [
-    "eddike",
+    "aeblecidereddike",
     15
    ],
    [
@@ -5015,7 +5208,7 @@
     30
    ],
    [
-    "sukker",
+    "brun_farin",
     13
    ],
    [
@@ -5027,7 +5220,7 @@
     15
    ],
    [
-    "hvedemel",
+    "majsstivelse",
     8.25
    ],
    [
@@ -5043,7 +5236,7 @@
     2
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     2
    ],
    [
@@ -5051,11 +5244,11 @@
     0.57
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
-    "ris",
+    "basmatiris",
     255
    ],
    [
@@ -5099,11 +5292,11 @@
     2
    ],
    [
-    "spinat",
+    "frossen_spinat",
     500
    ],
    [
-    "flode",
+    "flodeost",
     150
    ],
    [
@@ -5115,7 +5308,7 @@
     1
    ],
    [
-    "olie",
+    "olivenolie",
     10
    ],
    [
@@ -5136,11 +5329,15 @@
    ],
    [
     "oregano",
-    33
+    3
+   ],
+   [
+    "toerret_rosmarin",
+    1.5
    ],
    [
     "timian",
-    2
+    1
    ],
    [
     "tomatpure",
@@ -5151,7 +5348,7 @@
     400
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     0.2
    ],
    [
@@ -5167,7 +5364,7 @@
     300
    ],
    [
-    "krydderier",
+    "muskatnod",
     0.23
    ],
    [
@@ -5175,8 +5372,12 @@
     125
    ],
    [
-    "lasagneplader",
+    "friske_lasagneplader",
     200
+   ],
+   [
+    "frisk_oregano",
+    1
    ]
   ],
   "steps": [
@@ -5205,7 +5406,7 @@
   "hue": 38,
   "hero": [
    "blomkaal",
-   "aerter"
+   "kokosmaelk"
   ],
   "ingredients": [
    [
@@ -5213,12 +5414,16 @@
     2
    ],
    [
-    "karry",
-    9
+    "garam_masala",
+    6.75
    ],
    [
     "chili",
     1
+   ],
+   [
+    "gurkemeje",
+    2.25
    ],
    [
     "hvidloeg",
@@ -5241,7 +5446,7 @@
     1
    ],
    [
-    "aerter",
+    "kikaerter",
     400
    ],
    [
@@ -5249,15 +5454,15 @@
     75
    ],
    [
-    "yoghurt",
+    "graesk_yoghurt",
     100
    ],
    [
-    "nodder",
+    "mandler",
     75
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
@@ -5269,11 +5474,11 @@
     1
    ],
    [
-    "krydderurter",
+    "koriander",
     1
    ],
    [
-    "ris",
+    "basmatiris",
     255
    ]
   ],
@@ -5306,7 +5511,7 @@
   ],
   "ingredients": [
    [
-    "polser",
+    "chorizo",
     100
    ],
    [
@@ -5314,16 +5519,24 @@
     1400
    ],
    [
-    "olie",
-    130
+    "olivenolie",
+    30
+   ],
+   [
+    "rapsolie",
+    100
    ],
    [
     "hvedemel",
     55
    ],
    [
-    "peberfrugt",
-    2
+    "roed_peberfrugt",
+    1
+   ],
+   [
+    "groen_peberfrugt",
+    1
    ],
    [
     "bladselleri",
@@ -5351,18 +5564,22 @@
    ],
    [
     "timian",
-    6
+    2
    ],
    [
-    "krydderurter",
-    1.1
+    "toerret_basilikum",
+    2
    ],
    [
-    "chili",
-    0.2
+    "cayennepeber",
+    0.23
    ],
    [
-    "bouillon",
+    "laurbaer",
+    0.4
+   ],
+   [
+    "hoensebouillon",
     1.4
    ],
    [
@@ -5374,8 +5591,12 @@
     1
    ],
    [
-    "ris",
+    "basmatiris",
     255
+   ],
+   [
+    "bredbladet_persille",
+    1
    ]
   ],
   "steps": [
@@ -5407,11 +5628,11 @@
   ],
   "ingredients": [
    [
-    "ananas",
+    "ananasjuice",
     200
    ],
    [
-    "eddike",
+    "riseddike",
     15
    ],
    [
@@ -5419,7 +5640,7 @@
     30
    ],
    [
-    "sukker",
+    "brun_farin",
     13
    ],
    [
@@ -5431,7 +5652,7 @@
     15
    ],
    [
-    "hvedemel",
+    "majsstivelse",
     8.25
    ],
    [
@@ -5447,7 +5668,7 @@
     400
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     2
    ],
    [
@@ -5455,16 +5676,20 @@
     1
    ],
    [
-    "ris",
+    "basmatiris",
     255
    ],
    [
-    "sesam",
-    18
+    "sesamolie",
+    15
    ],
    [
     "forarsloeg",
     3
+   ],
+   [
+    "sesam",
+    9
    ]
   ],
   "steps": [
@@ -5492,7 +5717,7 @@
   "emoji": "🐟",
   "hue": 50,
   "hero": [
-   "hvid_fisk"
+   "torsk"
   ],
   "ingredients": [
    [
@@ -5500,7 +5725,7 @@
     3
    ],
    [
-    "hvidkaal",
+    "spidskaal",
     0.5
    ],
    [
@@ -5508,11 +5733,11 @@
     0.67
    ],
    [
-    "flode",
+    "piskeflode",
     100
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     0.2
    ],
    [
@@ -5532,7 +5757,7 @@
     2
    ],
    [
-    "krydderurter",
+    "bredbladet_persille",
     2
    ],
    [
@@ -5540,7 +5765,7 @@
     75
    ],
    [
-    "hvid_fisk",
+    "torsk",
     600
    ],
    [
@@ -5573,8 +5798,7 @@
   "emoji": "🥗",
   "hue": 35,
   "hero": [
-   "pasta",
-   "mozzarella"
+   "tortellini"
   ],
   "ingredients": [
    [
@@ -5586,11 +5810,11 @@
     3
    ],
    [
-    "olie",
-    65
+    "soltorrede_tomater",
+    50
    ],
    [
-    "krydderurter",
+    "basilikum",
     2
    ],
    [
@@ -5602,7 +5826,7 @@
     1
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     0.8
    ],
    [
@@ -5610,11 +5834,11 @@
     400
    ],
    [
-    "flode",
+    "piskeflode",
     100
    ],
    [
-    "pasta",
+    "tortellini",
     500
    ],
    [
@@ -5628,6 +5852,10 @@
    [
     "rasp",
     30
+   ],
+   [
+    "olivenolie",
+    15
    ],
    [
     "salt",
@@ -5671,11 +5899,11 @@
     0.43
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
-    "krydderier",
+    "roeget_paprika",
     2.25
    ],
    [
@@ -5695,7 +5923,7 @@
     1
    ],
    [
-    "tomater",
+    "cherrytomater",
     100
    ],
    [
@@ -5707,11 +5935,11 @@
     0.5
    ],
    [
-    "krydderurter",
+    "koriander",
     2
    ],
    [
-    "frisk_chili",
+    "roed_chili",
     0.5
    ],
    [
@@ -5723,7 +5951,7 @@
     8
    ],
    [
-    "spinat",
+    "babyspinat",
     60
    ],
    [
@@ -5771,16 +5999,20 @@
     3
    ],
    [
-    "krydderurter",
-    2
+    "mynte",
+    1
+   ],
+   [
+    "basilikum",
+    1
    ],
    [
     "lime",
     1
    ],
    [
-    "chili",
-    3
+    "roed_chili",
+    0.17
    ],
    [
     "salt",
@@ -5807,7 +6039,7 @@
     2.25
    ],
    [
-    "krydderier",
+    "roeget_paprika",
     2.25
    ],
    [
@@ -5815,11 +6047,11 @@
     2.25
    ],
    [
-    "frisk_chili",
-    0.67
+    "jalapenos",
+    10
    ],
    [
-    "hvedemel",
+    "majsstivelse",
     8.25
    ],
    [
@@ -5831,20 +6063,24 @@
     12
    ],
    [
-    "revet_ost",
+    "cheddar",
     200
    ],
    [
-    "olie",
+    "olivenolie",
     60
    ],
    [
-    "creme_fraiche",
+    "creme_fraiche_18",
     100
    ],
    [
     "citron",
     0.5
+   ],
+   [
+    "chili",
+    2
    ]
   ],
   "steps": [
@@ -5880,7 +6116,7 @@
     400
    ],
    [
-    "aerter",
+    "edamame",
     300
    ],
    [
@@ -5900,8 +6136,8 @@
     400
    ],
    [
-    "nodder",
-    58
+    "cashewsmor",
+    30
    ],
    [
     "broccoli",
@@ -5912,11 +6148,11 @@
     3
    ],
    [
-    "spinat",
+    "frossen_spinat",
     200
    ],
    [
-    "soja",
+    "fiskesauce",
     15
    ],
    [
@@ -5924,11 +6160,15 @@
     1
    ],
    [
-    "sesam",
-    9
+    "sesamolie",
+    15
    ],
    [
-    "krydderurter",
+    "cashewnodder",
+    40
+   ],
+   [
+    "koriander",
     1
    ]
   ],
@@ -5957,11 +6197,11 @@
   "emoji": "🐟",
   "hue": 33,
   "hero": [
-   "hvid_fisk"
+   "torsk"
   ],
   "ingredients": [
    [
-    "hvid_fisk",
+    "torsk",
     600
    ],
    [
@@ -5969,8 +6209,8 @@
     40
    ],
    [
-    "butterdej",
-    275
+    "filodej",
+    250
    ],
    [
     "pesto",
@@ -5981,7 +6221,7 @@
     2
    ],
    [
-    "nodder",
+    "pinjekerner",
     40
    ]
   ],
@@ -6014,7 +6254,7 @@
   "ingredients": [
    [
     "loeg",
-    3
+    2
    ],
    [
     "hvidloeg",
@@ -6025,20 +6265,20 @@
     800
    ],
    [
-    "timian",
-    34
+    "frisk_timian",
+    1.15
    ],
    [
     "tomatpure",
     83
    ],
    [
-    "eddike",
+    "aeblecidereddike",
     60
    ],
    [
-    "olie",
-    15
+    "soltorrede_tomater",
+    9
    ],
    [
     "smor",
@@ -6053,15 +6293,15 @@
     2
    ],
    [
-    "ris",
+    "quinoa",
     100
    ],
    [
-    "linser",
+    "groenne_linser",
     50
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     0.8
    ],
    [
@@ -6073,12 +6313,20 @@
     2
    ],
    [
-    "krydderurter",
+    "roedloeg",
+    1
+   ],
+   [
+    "persille",
     1
    ],
    [
     "spidskommen",
     4.5
+   ],
+   [
+    "timian",
+    1
    ],
    [
     "oregano",
@@ -6089,7 +6337,7 @@
     75
    ],
    [
-    "pasta",
+    "spaghetti",
     350
    ],
    [
@@ -6134,11 +6382,11 @@
     2
    ],
    [
-    "chilisauce",
+    "sriracha",
     15
    ],
    [
-    "krydderier",
+    "roeget_paprika",
     2.25
    ],
    [
@@ -6150,7 +6398,7 @@
     1
    ],
    [
-    "flode",
+    "flodeost",
     75
    ],
    [
@@ -6158,7 +6406,7 @@
     25
    ],
    [
-    "bonner",
+    "sorte_bonner",
     400
    ],
    [
@@ -6170,19 +6418,19 @@
     4
    ],
    [
-    "frisk_chili",
-    3.33
+    "jalapenos",
+    50
    ],
    [
     "tortillas",
     8
    ],
    [
-    "revet_ost",
+    "cheddar",
     300
    ],
    [
-    "olie",
+    "olivenolie",
     30
    ],
    [
@@ -6198,15 +6446,19 @@
     1
    ],
    [
-    "krydderurter",
-    2
+    "koriander",
+    1
+   ],
+   [
+    "basilikum",
+    1
    ],
    [
     "lime",
     2
    ],
    [
-    "creme_fraiche",
+    "creme_fraiche_18",
     100
    ]
   ],
@@ -6279,15 +6531,15 @@
     50
    ],
    [
-    "eddike",
+    "balsamico",
     60
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     1.2
    ],
    [
-    "pasta",
+    "penne",
     400
    ],
    [
@@ -6299,7 +6551,7 @@
     75
    ],
    [
-    "olie",
+    "olivenolie",
     30
    ],
    [
@@ -6336,7 +6588,7 @@
   "emoji": "🐟",
   "hue": 41,
   "hero": [
-   "rejer"
+   "tigerrejer"
   ],
   "ingredients": [
    [
@@ -6360,7 +6612,7 @@
     2
    ],
    [
-    "rejer",
+    "tigerrejer",
     250
    ],
    [
@@ -6372,7 +6624,7 @@
     400
    ],
    [
-    "soja",
+    "fiskesauce",
     15
    ],
    [
@@ -6384,12 +6636,12 @@
     250
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     0.2
    ],
    [
-    "sesam",
-    27
+    "sesamolie",
+    45
    ],
    [
     "salt",
@@ -6408,7 +6660,7 @@
     2
    ],
    [
-    "nodder",
+    "cashewnodder",
     30
    ]
   ],
@@ -6445,11 +6697,11 @@
     7
    ],
    [
-    "ris",
+    "basmatiris",
     255
    ],
    [
-    "krydderurter",
+    "persille",
     1
    ],
    [
@@ -6461,7 +6713,7 @@
     4
    ],
    [
-    "eddike",
+    "aeblecidereddike",
     100
    ],
    [
@@ -6489,7 +6741,7 @@
     1
    ],
    [
-    "rasp",
+    "panko",
     50
    ],
    [
@@ -6497,7 +6749,7 @@
     6
    ],
    [
-    "sesam",
+    "sesamolie",
     50
    ],
    [
@@ -6505,11 +6757,11 @@
     50
    ],
    [
-    "creme_fraiche",
+    "creme_fraiche_18",
     100
    ],
    [
-    "soja",
+    "fiskesauce",
     15
    ],
    [
@@ -6517,7 +6769,11 @@
     2
    ],
    [
-    "spinat",
+    "sesam",
+    20
+   ],
+   [
+    "babyspinat",
     75
    ],
    [
@@ -6590,7 +6846,7 @@
     100
    ],
    [
-    "krydderier",
+    "muskatnod",
     0.23
    ],
    [
@@ -6635,7 +6891,7 @@
     6.75
    ],
    [
-    "krydderier",
+    "roeget_paprika",
     2.25
    ],
    [
@@ -6643,15 +6899,15 @@
     3.38
    ],
    [
-    "sukker",
-    34.5
+    "brun_farin",
+    26
    ],
    [
     "hvidloeg",
     2
    ],
    [
-    "chilisauce",
+    "sriracha",
     5
    ],
    [
@@ -6667,7 +6923,7 @@
     25
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     0.2
    ],
    [
@@ -6683,7 +6939,7 @@
     3.53
    ],
    [
-    "creme_fraiche",
+    "creme_fraiche_18",
     150
    ],
    [
@@ -6691,23 +6947,27 @@
     43
    ],
    [
-    "sennep",
+    "dijonsennep",
     15
    ],
    [
-    "eddike",
+    "aeblecidereddike",
     30
+   ],
+   [
+    "sukker",
+    8.5
    ],
    [
     "burgerboller",
     4
    ],
    [
-    "woksauce",
+    "barbecuesauce",
     60
    ],
    [
-    "salat",
+    "rucola",
     50
    ]
   ],
@@ -6736,8 +6996,8 @@
   "emoji": "🥗",
   "hue": 32,
   "hero": [
-   "mozzarella",
-   "ris"
+   "burrata",
+   "risottoris"
   ],
   "ingredients": [
    [
@@ -6749,15 +7009,15 @@
     3
    ],
    [
-    "ris",
+    "risottoris",
     400
    ],
    [
-    "vin",
+    "hvidvin",
     200
    ],
    [
-    "hakkede_tomater",
+    "flaaede_tomater",
     400
    ],
    [
@@ -6765,7 +7025,7 @@
     25
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     1.8
    ],
    [
@@ -6773,8 +7033,8 @@
     0.5
    ],
    [
-    "olie",
-    40
+    "soltorrede_tomater",
+    25
    ],
    [
     "parmesan",
@@ -6785,6 +7045,10 @@
     0.5
    ],
    [
+    "olivenolie",
+    15
+   ],
+   [
     "salt",
     3
    ],
@@ -6793,7 +7057,7 @@
     1
    ],
    [
-    "mozzarella",
+    "burrata",
     125
    ],
    [
@@ -6801,7 +7065,7 @@
     25
    ],
    [
-    "krydderurter",
+    "basilikum",
     0.5
    ]
   ],
@@ -6830,8 +7094,7 @@
   "emoji": "🥗",
   "hue": 43,
   "hero": [
-   "ananas",
-   "aerter"
+   "ananas"
   ],
   "ingredients": [
    [
@@ -6843,7 +7106,7 @@
     2
    ],
    [
-    "krydderier",
+    "roeget_paprika",
     2.25
    ],
    [
@@ -6851,15 +7114,15 @@
     0.71
    ],
    [
-    "rasp",
+    "panko",
     100
    ],
    [
-    "aerter",
+    "kikaerter",
     400
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
@@ -6887,20 +7150,20 @@
     2.25
    ],
    [
-    "karry",
+    "garam_masala",
     2.25
    ],
    [
-    "ris",
+    "basmatiris",
     255
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     1
    ],
    [
-    "krydderurter",
-    4
+    "bredbladet_persille",
+    2
    ],
    [
     "smor",
@@ -6911,11 +7174,19 @@
     600
    ],
    [
+    "mynte",
+    1
+   ],
+   [
+    "koriander",
+    1
+   ],
+   [
     "lime",
     1
    ],
    [
-    "frisk_chili",
+    "roed_chili",
     0.5
    ],
    [
@@ -6956,11 +7227,11 @@
     1600
    ],
    [
-    "revet_ost",
+    "cheddar",
     100
    ],
    [
-    "tomater",
+    "cherrytomater",
     50
    ],
    [
@@ -6968,7 +7239,7 @@
     1
    ],
    [
-    "loeg",
+    "purlog",
     1
    ],
    [
@@ -6980,7 +7251,7 @@
     1
    ],
    [
-    "creme_fraiche",
+    "creme_fraiche_18",
     100
    ]
   ],
@@ -7008,17 +7279,21 @@
   "emoji": "🥗",
   "hue": 64,
   "hero": [
-   "nudler",
-   "spinat"
+   "babyspinat",
+   "nudler"
   ],
   "ingredients": [
    [
-    "sesam",
-    57
+    "sesamolie",
+    50
    ],
    [
     "hvidloeg",
     2
+   ],
+   [
+    "sesam",
+    27
    ],
    [
     "chili",
@@ -7037,11 +7312,11 @@
     0.38
    ],
    [
-    "aerter",
+    "edamame",
     100
    ],
    [
-    "spinat",
+    "babyspinat",
     100
    ],
    [
@@ -7053,7 +7328,7 @@
     0.2
    ],
    [
-    "krydderurter",
+    "koriander",
     1
    ],
    [
@@ -7113,7 +7388,7 @@
     500
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     1.6
    ],
    [
@@ -7125,19 +7400,19 @@
     200
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     1
    ],
    [
-    "flode",
+    "piskeflode",
     200
    ],
    [
-    "hvedemel",
+    "majsstivelse",
     17
    ],
    [
-    "olie",
+    "olivenolie",
     30
    ],
    [
@@ -7149,11 +7424,11 @@
     1
    ],
    [
-    "krydderurter",
+    "bredbladet_persille",
     1
    ],
    [
-    "ris",
+    "basmatiris",
     255
    ]
   ],
@@ -7185,7 +7460,7 @@
   ],
   "ingredients": [
    [
-    "pasta",
+    "spaghetti",
     400
    ],
    [
@@ -7209,19 +7484,19 @@
     200
    ],
    [
-    "krydderurter",
+    "basilikum",
     2
    ],
    [
-    "flode",
+    "piskeflode",
     100
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     2
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
@@ -7233,8 +7508,8 @@
     1
    ],
    [
-    "nodder",
-    50
+    "pinjekerner",
+    15
    ],
    [
     "parmesan",
@@ -7293,11 +7568,11 @@
     30
    ],
    [
-    "soja",
+    "fiskesauce",
     15
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     2
    ],
    [
@@ -7313,8 +7588,8 @@
     200
    ],
    [
-    "hvidkaal",
-    0.17
+    "spidskaal",
+    0.19
    ],
    [
     "spinat",
@@ -7325,8 +7600,8 @@
     1
    ],
    [
-    "sesam",
-    39
+    "sesamolie",
+    15
    ],
    [
     "forarsloeg",
@@ -7335,6 +7610,10 @@
    [
     "chili",
     2
+   ],
+   [
+    "sesam",
+    30
    ]
   ],
   "steps": [
@@ -7362,7 +7641,7 @@
   "hue": 47,
   "hero": [
    "kyllingebryst",
-   "spegeskinke"
+   "parmaskinke"
   ],
   "ingredients": [
    [
@@ -7375,15 +7654,23 @@
    ],
    [
     "timian",
-    3
+    2
    ],
    [
-    "krydderier",
+    "toerret_rosmarin",
+    1.5
+   ],
+   [
+    "fennikelfro",
     2.25
    ],
    [
-    "bouillon",
-    3
+    "hoensebouillon",
+    1
+   ],
+   [
+    "groentsagsbouillon",
+    2
    ],
    [
     "squash",
@@ -7402,11 +7689,11 @@
     300
    ],
    [
-    "spinat",
+    "babyspinat",
     200
    ],
    [
-    "flode",
+    "piskeflode",
     100
    ],
    [
@@ -7414,7 +7701,7 @@
     100
    ],
    [
-    "olie",
+    "olivenolie",
     5
    ],
    [
@@ -7426,11 +7713,11 @@
     1
    ],
    [
-    "spegeskinke",
+    "parmaskinke",
     90
    ],
    [
-    "krydderurter",
+    "basilikum",
     1
    ]
   ],
@@ -7467,7 +7754,7 @@
     400
    ],
    [
-    "hvedemel",
+    "fuldkornshvedemel",
     28
    ],
    [
@@ -7510,7 +7797,7 @@
     400
    ],
    [
-    "nodder",
+    "hasselnodder",
     75
    ],
    [
@@ -7518,7 +7805,7 @@
     75
    ],
    [
-    "timian",
+    "frisk_salvie",
     5
    ],
    [
@@ -7582,23 +7869,31 @@
     2.25
    ],
    [
-    "krydderier",
-    2.48
+    "roeget_paprika",
+    2.25
    ],
    [
     "chili",
     2
    ],
    [
-    "krydderurter",
-    0.35
+    "stoedt_koriander",
+    2.25
+   ],
+   [
+    "nelliker",
+    0.23
    ],
    [
     "tomatpure",
     33
    ],
    [
-    "olie",
+    "mynte",
+    0.3
+   ],
+   [
+    "olivenolie",
     15
    ],
    [
@@ -7618,7 +7913,7 @@
     125
    ],
    [
-    "revet_ost",
+    "cheddar",
     150
    ],
    [
@@ -7630,7 +7925,7 @@
     1
    ],
    [
-    "loeg",
+    "roedloeg",
     1
    ],
    [
@@ -7665,23 +7960,27 @@
   ],
   "ingredients": [
    [
-    "olie",
+    "olivenolie",
     30
    ],
    [
-    "hvedemel",
-    400
+    "tipo00",
+    100
    ],
    [
-    "krydderier",
-    4.73
+    "hvedemel",
+    300
+   ],
+   [
+    "bagepulver",
+    9
    ],
    [
     "salt",
     9
    ],
    [
-    "creme_fraiche",
+    "creme_fraiche_38",
     400
    ],
    [
@@ -7689,16 +7988,20 @@
     1
    ],
    [
+    "muskatnod",
+    0.23
+   ],
+   [
     "bacon",
     250
    ],
    [
-    "loeg",
+    "roedloeg",
     2
    ],
    [
-    "timian",
-    30
+    "frisk_timian",
+    1
    ]
   ],
   "steps": [
@@ -7732,18 +8035,22 @@
   "ingredients": [
    [
     "karry",
-    7.88
+    2.25
+   ],
+   [
+    "garam_masala",
+    4.5
    ],
    [
     "spidskommen",
     2.25
    ],
    [
-    "krydderurter",
-    1.05
+    "stoedt_koriander",
+    2.25
    ],
    [
-    "loeg",
+    "roedloeg",
     1
    ],
    [
@@ -7755,11 +8062,15 @@
     3
    ],
    [
+    "gurkemeje",
+    1.13
+   ],
+   [
     "linser",
     85
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     0.4
    ],
    [
@@ -7779,23 +8090,31 @@
     1
    ],
    [
-    "yoghurt",
+    "graesk_yoghurt",
     300
    ],
    [
-    "spinat",
+    "babyspinat",
     30
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
     "salt",
-    28
+    3
    ],
    [
     "peber",
+    1
+   ],
+   [
+    "saltmandler",
+    25
+   ],
+   [
+    "mynte",
     1
    ]
   ],
@@ -7836,15 +8155,15 @@
     1
    ],
    [
-    "krydderurter",
-    1.05
+    "stoedt_koriander",
+    2.25
    ],
    [
     "paprika",
     2.25
    ],
    [
-    "krydderier",
+    "roeget_paprika",
     2.25
    ],
    [
@@ -7856,8 +8175,8 @@
     2
    ],
    [
-    "olie",
-    80
+    "soltorrede_tomater",
+    50
    ],
    [
     "hakket_okse",
@@ -7880,16 +8199,16 @@
     800
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     0.4
    ],
    [
-    "bonner",
+    "kidneybonner",
     400
    ],
    [
-    "frisk_chili",
-    2.67
+    "jalapenos",
+    40
    ],
    [
     "majs",
@@ -7900,8 +8219,12 @@
     125
    ],
    [
-    "revet_ost",
+    "cheddar",
     200
+   ],
+   [
+    "olivenolie",
+    30
    ],
    [
     "salt",
@@ -7922,6 +8245,10 @@
    [
     "nachos",
     125
+   ],
+   [
+    "koriander",
+    1
    ]
   ],
   "steps": [
@@ -7953,15 +8280,27 @@
   ],
   "ingredients": [
    [
-    "krydderier",
-    10.13
+    "kardemomme",
+    2.25
    ],
    [
-    "krydderurter",
-    1.05
+    "nelliker",
+    1.13
+   ],
+   [
+    "kanel",
+    2.25
+   ],
+   [
+    "stoedt_koriander",
+    2.25
    ],
    [
     "spidskommen",
+    2.25
+   ],
+   [
+    "fennikelfro",
     2.25
    ],
    [
@@ -7977,15 +8316,19 @@
     4
    ],
    [
+    "sennepsfro",
+    2.25
+   ],
+   [
     "paprika",
     2.25
    ],
    [
-    "karry",
+    "gurkemeje",
     2.25
    ],
    [
-    "eddike",
+    "aeblecidereddike",
     50
    ],
    [
@@ -8001,7 +8344,7 @@
     2
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     0.2
    ],
    [
@@ -8009,7 +8352,7 @@
     33
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
@@ -8021,8 +8364,12 @@
     1
    ],
    [
-    "ris",
+    "basmatiris",
     340
+   ],
+   [
+    "koriander",
+    1
    ]
   ],
   "steps": [
@@ -8070,7 +8417,7 @@
     4.75
    ],
    [
-    "olie",
+    "olivenolie",
     5
    ],
    [
@@ -8082,7 +8429,7 @@
     1
    ],
    [
-    "krydderurter",
+    "dild",
     1
    ]
   ],
@@ -8111,11 +8458,11 @@
   "hue": 36,
   "hero": [
    "blomkaal",
-   "aerter"
+   "tomater"
   ],
   "ingredients": [
    [
-    "aerter",
+    "kikaerter",
     400
    ],
    [
@@ -8135,7 +8482,7 @@
     1
    ],
    [
-    "krydderurter",
+    "bredbladet_persille",
     1
    ],
    [
@@ -8143,11 +8490,11 @@
     11
    ],
    [
-    "krydderier",
+    "sumak",
     6.75
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
@@ -8163,7 +8510,7 @@
     8
    ],
    [
-    "salat",
+    "rucola",
     80
    ],
    [
@@ -8175,7 +8522,7 @@
     300
    ],
    [
-    "nodder",
+    "graeskarkerner",
     30
    ]
   ],
@@ -8203,6 +8550,7 @@
   "emoji": "🥗",
   "hue": 47,
   "hero": [
+   "groenkaal",
    "kartofler"
   ],
   "ingredients": [
@@ -8219,19 +8567,19 @@
     800
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     2.4
    ],
    [
-    "hvidkaal",
-    0.28
+    "groenkaal",
+    250
    ],
    [
-    "flode",
+    "piskeflode",
     100
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
@@ -8247,7 +8595,7 @@
     1
    ],
    [
-    "nodder",
+    "graeskarkerner",
     60
    ]
   ],
@@ -8275,7 +8623,7 @@
   "emoji": "🥗",
   "hue": 64,
   "hero": [
-   "spinat"
+   "mozzarella"
   ],
   "ingredients": [
    [
@@ -8295,7 +8643,7 @@
     4
    ],
    [
-    "spinat",
+    "frossen_spinat",
     200
    ],
    [
@@ -8371,15 +8719,15 @@
     1
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     1.6
    ],
    [
-    "flode",
+    "piskeflode",
     100
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
@@ -8391,11 +8739,11 @@
     1
    ],
    [
-    "nodder",
+    "mandler",
     60
    ],
    [
-    "creme_fraiche",
+    "creme_fraiche_18",
     100
    ]
   ],
@@ -8422,7 +8770,7 @@
   "emoji": "🥗",
   "hue": 31,
   "hero": [
-   "hakkede_tomater"
+   "mozzarella"
   ],
   "ingredients": [
    [
@@ -8458,7 +8806,7 @@
     3
    ],
    [
-    "hakkede_tomater",
+    "flaaede_tomater",
     1200
    ],
    [
@@ -8467,22 +8815,22 @@
    ],
    [
     "timian",
-    31.1
+    1
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     2
    ],
    [
-    "nudler",
+    "suppenudler",
     100
    ],
    [
-    "flode",
+    "piskeflode",
     50
    ],
    [
-    "olie",
+    "olivenolie",
     30
    ],
    [
@@ -8494,8 +8842,12 @@
     1
    ],
    [
-    "creme_fraiche",
+    "creme_fraiche_18",
     100
+   ],
+   [
+    "frisk_timian",
+    1.01
    ],
    [
     "brod",
@@ -8543,8 +8895,8 @@
     0.5
    ],
    [
-    "krydderurter",
-    1.15
+    "toerret_mynte",
+    3
    ],
    [
     "oregano",
@@ -8555,7 +8907,7 @@
     3
    ],
    [
-    "olie",
+    "olivenolie",
     90
    ],
    [
@@ -8568,15 +8920,23 @@
    ],
    [
     "hvedemel",
-    300
+    200
+   ],
+   [
+    "fuldkornshvedemel",
+    100
    ],
    [
     "agurk",
     1
    ],
    [
-    "yoghurt",
+    "graesk_yoghurt",
     100
+   ],
+   [
+    "mynte",
+    1
    ]
   ],
   "steps": [
@@ -8622,7 +8982,7 @@
    ],
    [
     "loeg",
-    2
+    1
    ],
    [
     "hvidloeg",
@@ -8633,7 +8993,7 @@
     2
    ],
    [
-    "sennep",
+    "dijonsennep",
     5
    ],
    [
@@ -8645,7 +9005,7 @@
     1
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
@@ -8653,8 +9013,8 @@
     14
    ],
    [
-    "revet_ost",
-    100
+    "cheddar",
+    80
    ],
    [
     "burgerboller",
@@ -8671,6 +9031,10 @@
    [
     "avocado",
     2
+   ],
+   [
+    "roedloeg",
+    1
    ],
    [
     "agurk",
@@ -8713,8 +9077,12 @@
     3
    ],
    [
-    "timian",
-    44
+    "frisk_rosmarin",
+    1.4
+   ],
+   [
+    "frisk_timian",
+    1
    ],
    [
     "smor",
@@ -8757,11 +9125,11 @@
   "emoji": "🍖",
   "hue": 31,
   "hero": [
-   "oksekod_tern"
+   "oksekod"
   ],
   "ingredients": [
    [
-    "oksekod_tern",
+    "oksekod",
     600
    ],
    [
@@ -8781,15 +9149,15 @@
     33
    ],
    [
-    "timian",
-    6
-   ],
-   [
-    "bouillon",
+    "laurbaer",
     0.6
    ],
    [
-    "flode",
+    "kalvebouillon",
+    0.6
+   ],
+   [
+    "piskeflode",
     200
    ],
    [
@@ -8805,7 +9173,7 @@
     86
    ],
    [
-    "olie",
+    "olivenolie",
     30
    ],
    [
@@ -8817,7 +9185,7 @@
     2
    ],
    [
-    "krydderurter",
+    "bredbladet_persille",
     1
    ],
    [
@@ -8829,7 +9197,7 @@
     200
    ],
    [
-    "krydderier",
+    "muskatnod",
     0.23
    ]
   ],
@@ -8866,16 +9234,16 @@
     2
    ],
    [
-    "spinat",
+    "frossen_spinat",
     500
    ],
    [
-    "krydderier",
+    "muskatnod",
     0.23
    ],
    [
-    "flode",
-    225
+    "mascarpone",
+    175
    ],
    [
     "hvidloeg",
@@ -8884,6 +9252,10 @@
    [
     "hakkede_tomater",
     400
+   ],
+   [
+    "piskeflode",
+    50
    ],
    [
     "oregano",
@@ -8898,7 +9270,7 @@
     200
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
@@ -8979,11 +9351,11 @@
     800
    ],
    [
-    "vin",
+    "roedvin",
     100
    ],
    [
-    "olie",
+    "olivenolie",
     30
    ],
    [
@@ -9007,7 +9379,7 @@
     300
    ],
    [
-    "krydderier",
+    "muskatnod",
     0.23
    ],
    [
@@ -9061,8 +9433,8 @@
     4.5
    ],
    [
-    "krydderurter",
-    1.15
+    "stoedt_koriander",
+    6.75
    ],
    [
     "paprika",
@@ -9073,7 +9445,7 @@
     12
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     3
    ],
    [
@@ -9081,7 +9453,7 @@
     230
    ],
    [
-    "olie",
+    "olivenolie",
     5
    ],
    [
@@ -9090,6 +9462,10 @@
    ],
    [
     "peber",
+    1
+   ],
+   [
+    "bredbladet_persille",
     1
    ]
   ],
@@ -9145,8 +9521,8 @@
     2
    ],
    [
-    "olie",
-    15
+    "soltorrede_tomater",
+    9
    ],
    [
     "timian",
@@ -9161,11 +9537,11 @@
     2
    ],
    [
-    "hvidkaal",
+    "spidskaal",
     1
    ],
    [
-    "salat",
+    "feldsalat",
     75
    ],
    [
@@ -9173,19 +9549,23 @@
     0.5
    ],
    [
-    "loeg",
+    "roedloeg",
     1
    ],
    [
     "krydderurter",
-    2
+    1
    ],
    [
-    "creme_fraiche",
+    "creme_fraiche_18",
     100
    ],
    [
-    "sennep",
+    "dild",
+    1
+   ],
+   [
+    "dijonsennep",
     2.5
    ]
   ],
@@ -9213,12 +9593,12 @@
   "emoji": "🐟",
   "hue": 52,
   "hero": [
-   "hvid_fisk"
+   "roedspaette"
   ],
   "ingredients": [
    [
-    "hvid_fisk",
-    500
+    "roedspaette",
+    400
    ],
    [
     "hvedemel",
@@ -9241,8 +9621,8 @@
     3
    ],
    [
-    "krydderurter",
-    2.15
+    "dild",
+    0.15
    ],
    [
     "aeg",
@@ -9253,7 +9633,7 @@
     14
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
@@ -9269,12 +9649,16 @@
     0.53
    ],
    [
-    "creme_fraiche",
+    "creme_fraiche_38",
     150
    ],
    [
     "mayonnaise",
     29
+   ],
+   [
+    "krydderurter",
+    2
    ],
    [
     "burgerboller",
@@ -9305,7 +9689,8 @@
   "emoji": "🍖",
   "hue": 20,
   "hero": [
-   "svinemorbrad"
+   "svinemorbrad",
+   "parmaskinke"
   ],
   "ingredients": [
    [
@@ -9313,15 +9698,15 @@
     700
    ],
    [
-    "flode",
+    "hvidlogsflodeost",
     150
    ],
    [
-    "timian",
-    6
+    "frisk_timian",
+    0.3
    ],
    [
-    "spegeskinke",
+    "parmaskinke",
     100
    ],
    [
@@ -9365,8 +9750,12 @@
     400
    ],
    [
-    "krydderurter",
-    2
+    "persille",
+    1
+   ],
+   [
+    "dild",
+    1
    ],
    [
     "loeg",
@@ -9393,7 +9782,7 @@
     1
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ]
   ],
@@ -9453,12 +9842,12 @@
     17
    ],
    [
-    "flode",
+    "piskeflode",
     150
    ],
    [
     "oregano",
-    5
+    1
    ],
    [
     "timian",
@@ -9469,11 +9858,11 @@
     400
    ],
    [
-    "spinat",
+    "babyspinat",
     80
    ],
    [
-    "olie",
+    "olivenolie",
     45
    ],
    [
@@ -9487,6 +9876,10 @@
    [
     "parmesan",
     75
+   ],
+   [
+    "frisk_oregano",
+    0.4
    ]
   ],
   "steps": [
@@ -9577,15 +9970,15 @@
     3
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     2.4
    ],
    [
-    "krydderier",
+    "vaniljepulver",
     0.23
    ],
    [
-    "flode",
+    "piskeflode",
     50
    ],
    [
@@ -9593,7 +9986,7 @@
     0.5
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
@@ -9605,11 +9998,11 @@
     1
    ],
    [
-    "brod",
-    120
+    "rugbroed",
+    150
    ],
    [
-    "nodder",
+    "graeskarkerner",
     27
    ],
    [
@@ -9617,8 +10010,8 @@
     60
    ],
    [
-    "timian",
-    1
+    "frisk_timian",
+    0.05
    ]
   ],
   "steps": [
@@ -9653,7 +10046,7 @@
     500
    ],
    [
-    "nodder",
+    "mandler",
     30
    ],
    [
@@ -9669,15 +10062,15 @@
     2
    ],
    [
-    "flode",
+    "piskeflode",
     100
    ],
    [
-    "krydderurter",
+    "basilikum",
     1
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
@@ -9713,11 +10106,11 @@
   "emoji": "🥗",
   "hue": 44,
   "hero": [
-   "graeskar"
+   "butternut"
   ],
   "ingredients": [
    [
-    "graeskar",
+    "butternut",
     1
    ],
    [
@@ -9737,15 +10130,23 @@
     4
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
-    "timian",
-    8
+    "frisk_salvie",
+    5
    ],
    [
-    "bouillon",
+    "frisk_rosmarin",
+    0.2
+   ],
+   [
+    "timian",
+    1
+   ],
+   [
+    "groentsagsbouillon",
     1.6
    ],
    [
@@ -9765,15 +10166,19 @@
     1
    ],
    [
-    "creme_fraiche",
+    "creme_fraiche_18",
     75
    ],
    [
-    "nodder",
-    45
+    "graeskarkerner",
+    30
    ],
    [
-    "krydderurter",
+    "hasselnodder",
+    15
+   ],
+   [
+    "bredbladet_persille",
     1
    ]
   ],
@@ -9805,8 +10210,12 @@
   ],
   "ingredients": [
    [
+    "fuldkornshvedemel",
+    50
+   ],
+   [
     "hvedemel",
-    195
+    145
    ],
    [
     "smor",
@@ -9821,7 +10230,7 @@
     200
    ],
    [
-    "polser",
+    "chorizo",
     30
    ],
    [
@@ -9837,15 +10246,15 @@
     100
    ],
    [
-    "feta",
+    "hytteost",
     200
    ],
    [
-    "revet_ost",
+    "cheddar",
     50
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
@@ -9882,8 +10291,12 @@
   ],
   "ingredients": [
    [
+    "fuldkornshvedemel",
+    50
+   ],
+   [
     "hvedemel",
-    175
+    125
    ],
    [
     "smor",
@@ -9906,15 +10319,15 @@
     200
    ],
    [
-    "creme_fraiche",
+    "creme_fraiche_18",
     100
    ],
    [
-    "sennep",
+    "dijonsennep",
     5
    ],
    [
-    "krydderier",
+    "muskatnod",
     1.13
    ],
    [
@@ -9967,7 +10380,7 @@
     400
    ],
    [
-    "woksauce",
+    "teriyakisauce",
     90
    ],
    [
@@ -9979,11 +10392,11 @@
     2
    ],
    [
-    "sukker",
+    "brun_farin",
     26
    ],
    [
-    "hvedemel",
+    "majsstivelse",
     8.25
    ],
    [
@@ -9991,19 +10404,19 @@
     6
    ],
    [
-    "eddike",
+    "riseddike",
     10
    ],
    [
-    "sesam",
-    18
+    "sesamolie",
+    15
    ],
    [
-    "ris",
+    "basmatiris",
     300
    ],
    [
-    "aerter",
+    "edamame",
     150
    ],
    [
@@ -10013,6 +10426,10 @@
    [
     "forarsloeg",
     0.2
+   ],
+   [
+    "sesam",
+    9
    ],
    [
     "lime",
@@ -10049,7 +10466,7 @@
   "ingredients": [
    [
     "karry",
-    16.25
+    14
    ],
    [
     "squash",
@@ -10072,11 +10489,15 @@
     1
    ],
    [
+    "gurkemeje",
+    2.25
+   ],
+   [
     "kokosmaelk",
     400
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     0.2
    ],
    [
@@ -10084,15 +10505,15 @@
     5
    ],
    [
-    "sesam",
-    3
+    "sesamolie",
+    5
    ],
    [
     "peber",
     6
    ],
    [
-    "aerter",
+    "kikaerter",
     175
    ],
    [
@@ -10116,23 +10537,23 @@
     3
    ],
    [
-    "olie",
+    "olivenolie",
     5
    ],
    [
-    "ris",
+    "basmatiris",
     255
    ],
    [
-    "mango",
-    0.21
+    "mangochutney",
+    75
    ],
    [
     "chili",
     1
    ],
    [
-    "krydderurter",
+    "persille",
     0.5
    ]
   ],
@@ -10165,7 +10586,7 @@
   "ingredients": [
    [
     "loeg",
-    3
+    2
    ],
    [
     "hvidloeg",
@@ -10180,11 +10601,11 @@
     400
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     2.4
    ],
    [
-    "flode",
+    "hvidlogsflodeost",
     150
    ],
    [
@@ -10200,8 +10621,12 @@
     1
    ],
    [
-    "brod",
-    160
+    "purlog",
+    1
+   ],
+   [
+    "rugbroed",
+    200
    ]
   ],
   "steps": [
@@ -10228,15 +10653,15 @@
   "emoji": "🍖",
   "hue": 37,
   "hero": [
-   "bacon"
+   "guanciale"
   ],
   "ingredients": [
    [
-    "pasta",
+    "spaghetti",
     400
    ],
    [
-    "bacon",
+    "guanciale",
     200
    ],
    [
@@ -10244,7 +10669,7 @@
     5
    ],
    [
-    "parmesan",
+    "pecorino",
     100
    ],
    [
@@ -10288,7 +10713,7 @@
     600
    ],
    [
-    "woksauce",
+    "teriyakisauce",
     100
    ],
    [
@@ -10300,11 +10725,11 @@
     2
    ],
    [
-    "sukker",
+    "brun_farin",
     26
    ],
    [
-    "hvedemel",
+    "majsstivelse",
     2.75
    ],
    [
@@ -10312,7 +10737,7 @@
     6
    ],
    [
-    "eddike",
+    "riseddike",
     15
    ],
    [
@@ -10320,7 +10745,7 @@
     15
    ],
    [
-    "krydderurter",
+    "koriander",
     0.15
    ],
    [
@@ -10352,11 +10777,11 @@
   "emoji": "🍖",
   "hue": 16,
   "hero": [
-   "skinke"
+   "hamburgerryg"
   ],
   "ingredients": [
    [
-    "skinke",
+    "hamburgerryg",
     1000
    ],
    [
@@ -10368,11 +10793,11 @@
     2
    ],
    [
-    "timian",
-    4
+    "laurbaer",
+    0.4
    ],
    [
-    "peber",
+    "peberkorn",
     5
    ]
   ],
@@ -10408,15 +10833,15 @@
     1000
    ],
    [
-    "loeg",
-    4
+    "roedloeg",
+    3
    ],
    [
     "hvidloeg",
     9
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     1.5
    ],
    [
@@ -10424,11 +10849,11 @@
     400
    ],
    [
-    "timian",
+    "toerret_rosmarin",
     5
    ],
    [
-    "olie",
+    "olivenolie",
     5
    ],
    [
@@ -10448,12 +10873,20 @@
     1
    ],
    [
-    "sennep",
-    10
+    "dijonsennep",
+    5
+   ],
+   [
+    "purlog",
+    1
    ],
    [
     "sukker",
     2.13
+   ],
+   [
+    "sennep",
+    5
    ]
   ],
   "steps": [
@@ -10500,11 +10933,11 @@
     200
    ],
    [
-    "salat",
+    "rucola",
     60
    ],
    [
-    "krydderurter",
+    "persille",
     1
    ],
    [
@@ -10556,19 +10989,23 @@
     8
    ],
    [
-    "olie",
+    "olivenolie",
     5
    ],
    [
-    "hvidkaal",
+    "krydderiblanding",
+    5
+   ],
+   [
+    "savoykaal",
     1
    ],
    [
-    "flode",
+    "madlavningsflode",
     400
    ],
    [
-    "krydderier",
+    "muskatnod",
     5
    ],
    [
@@ -10605,11 +11042,11 @@
   ],
   "ingredients": [
    [
-    "pasta",
+    "spaghetti",
     400
    ],
    [
-    "loeg",
+    "roedloeg",
     2
    ],
    [
@@ -10625,19 +11062,19 @@
     2.25
    ],
    [
-    "timian",
-    9
+    "toerret_rosmarin",
+    14
    ],
    [
-    "bouillon",
-    0.2
+    "kalvefond",
+    100
    ],
    [
     "flode",
     300
    ],
    [
-    "salat",
+    "rucola",
     60
    ],
    [
@@ -10677,23 +11114,24 @@
   "emoji": "🥗",
   "hue": 75,
   "hero": [
-   "broccoli"
+   "broccoli",
+   "risottoris"
   ],
   "ingredients": [
    [
-    "loeg",
+    "skalotteloeg",
     2
    ],
    [
-    "ris",
+    "risottoris",
     250
    ],
    [
-    "vin",
+    "hvidvin",
     50
    ],
    [
-    "bouillon",
+    "hoensebouillon",
     1.4
    ],
    [
@@ -10705,7 +11143,7 @@
     1
    ],
    [
-    "krydderurter",
+    "persille",
     1
    ],
    [
@@ -10741,11 +11179,11 @@
   "emoji": "🍖",
   "hue": 43,
   "hero": [
-   "hel_kylling"
+   "kylling"
   ],
   "ingredients": [
    [
-    "loeg",
+    "roedloeg",
     1
    ],
    [
@@ -10753,15 +11191,15 @@
     2
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     2
    ],
    [
-    "hvidkaal",
+    "spidskaal",
     1
    ],
    [
-    "hel_kylling",
+    "kylling",
     500
    ],
    [
@@ -10769,7 +11207,7 @@
     5
    ],
    [
-    "woksauce",
+    "hoisinsauce",
     30
    ],
    [
@@ -10793,7 +11231,7 @@
     1
    ],
    [
-    "krydderurter",
+    "persille",
     1
    ]
   ],
@@ -10839,11 +11277,11 @@
     1
    ],
    [
-    "krydderurter",
+    "basilikum",
     1
    ],
    [
-    "flode",
+    "flodeost",
     30
    ],
    [
@@ -10855,7 +11293,7 @@
     25
    ],
    [
-    "nodder",
+    "hasselnodder",
     30
    ],
    [
@@ -10891,15 +11329,15 @@
   "emoji": "🐟",
   "hue": 39,
   "hero": [
-   "hvid_fisk"
+   "fiskefars"
   ],
   "ingredients": [
    [
-    "hvid_fisk",
+    "fiskefars",
     600
    ],
    [
-    "loeg",
+    "forarsloeg",
     5
    ],
    [
@@ -10911,7 +11349,7 @@
     18
    ],
    [
-    "krydderurter",
+    "koriander",
     1
    ],
    [
@@ -10983,7 +11421,7 @@
     1
    ],
    [
-    "brod",
+    "flute",
     300
    ],
    [
@@ -11023,16 +11461,19 @@
   "emoji": "🥗",
   "hue": 41,
   "hero": [
-   "spinat",
-   "tomater"
+   "spinat"
   ],
   "ingredients": [
    [
     "hvedemel",
-    145
+    95
    ],
    [
-    "olie",
+    "fuldkornshvedemel",
+    50
+   ],
+   [
+    "olivenolie",
     75
    ],
    [
@@ -11040,7 +11481,7 @@
     6
    ],
    [
-    "feta",
+    "ricotta",
     200
    ],
    [
@@ -11056,7 +11497,7 @@
     2.5
    ],
    [
-    "krydderurter",
+    "dild",
     0.3
    ],
    [
@@ -11064,7 +11505,7 @@
     1
    ],
    [
-    "krydderier",
+    "muskatnod",
     1.13
    ],
    [
@@ -11076,8 +11517,8 @@
     3
    ],
    [
-    "tomater",
-    500
+    "cherrytomater",
+    75
    ]
   ],
   "steps": [
@@ -11129,7 +11570,7 @@
     1
    ],
    [
-    "flode",
+    "madlavningsflode",
     250
    ],
    [
@@ -11141,7 +11582,7 @@
     0.5
    ],
    [
-    "krydderurter",
+    "dild",
     1
    ],
    [
@@ -11190,12 +11631,12 @@
     650
    ],
    [
-    "olie",
+    "olivenolie",
     5
    ],
    [
-    "hvidloeg",
-    2
+    "hvidlogspulver",
+    10
    ],
    [
     "paprika",
@@ -11278,11 +11719,11 @@
     550
    ],
    [
-    "flode",
+    "flodeost",
     200
    ],
    [
-    "olie",
+    "olivenolie",
     23
    ],
    [
@@ -11318,15 +11759,15 @@
   "emoji": "🐟",
   "hue": 35,
   "hero": [
-   "hvid_fisk"
+   "sej"
   ],
   "ingredients": [
    [
-    "hvid_fisk",
+    "sej",
     600
    ],
    [
-    "olie",
+    "olivenolie",
     5
    ],
    [
@@ -11338,7 +11779,7 @@
     5
    ],
    [
-    "krydderurter",
+    "persille",
     1
    ]
   ],
@@ -11378,11 +11819,11 @@
     100
    ],
    [
-    "krydderurter",
+    "basilikum",
     1
    ],
    [
-    "loeg",
+    "purlog",
     1
    ],
    [
@@ -11434,7 +11875,7 @@
     600
    ],
    [
-    "olie",
+    "olivenolie",
     30
    ],
    [
@@ -11454,16 +11895,16 @@
     2
    ],
    [
-    "spinat",
+    "babyspinat",
     75
    ],
    [
-    "loeg",
+    "roedloeg",
     1
    ],
    [
-    "broccoli",
-    0.5
+    "broccolini",
+    200
    ],
    [
     "ris",
@@ -11474,23 +11915,23 @@
     40
    ],
    [
-    "sukker",
+    "brun_farin",
     40
    ],
    [
-    "chilisauce",
+    "sweet_chilisauce",
     30
    ],
    [
-    "ingefaer",
-    3
+    "stoedt_ingefaer",
+    2.25
    ],
    [
     "hvidloeg",
     4
    ],
    [
-    "hvedemel",
+    "majsstivelse",
     8.25
    ]
   ],
@@ -11543,7 +11984,7 @@
     4.12
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     2
    ],
    [
@@ -11551,7 +11992,7 @@
     1
    ],
    [
-    "flode",
+    "madlavningsflode",
     200
    ],
    [
@@ -11559,7 +12000,7 @@
     240
    ],
    [
-    "krydderurter",
+    "persille",
     1
    ],
    [
@@ -11628,7 +12069,7 @@
     2
    ],
    [
-    "soja",
+    "engelsk_sauce",
     23
    ],
    [
@@ -11664,11 +12105,11 @@
   "emoji": "🍖",
   "hue": 29,
   "hero": [
-   "oksekod_tern"
+   "oksekod"
   ],
   "ingredients": [
    [
-    "oksekod_tern",
+    "oksekod",
     300
    ],
    [
@@ -11684,7 +12125,7 @@
     1
    ],
    [
-    "loeg",
+    "roedloeg",
     2
    ],
    [
@@ -11692,7 +12133,7 @@
     6
    ],
    [
-    "frisk_chili",
+    "roed_chili",
     1
    ],
    [
@@ -11700,15 +12141,15 @@
     1
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     2
    ],
    [
-    "chilisauce",
+    "sweet_chilisauce",
     30
    ],
    [
-    "hvedemel",
+    "majsstivelse",
     5.5
    ],
    [
@@ -11741,11 +12182,11 @@
   "emoji": "🐟",
   "hue": 31,
   "hero": [
-   "hvid_fisk"
+   "torsk"
   ],
   "ingredients": [
    [
-    "hvid_fisk",
+    "torsk",
     600
    ],
    [
@@ -11761,11 +12202,11 @@
     600
    ],
    [
-    "hvidkaal",
+    "spidskaal",
     1
    ],
    [
-    "flode",
+    "madlavningsflode",
     500
    ],
    [
@@ -11813,7 +12254,7 @@
     2
    ],
    [
-    "loeg",
+    "roedloeg",
     1
    ],
    [
@@ -11829,7 +12270,7 @@
     1
    ],
    [
-    "flode",
+    "piskeflode",
     250
    ],
    [
@@ -11869,11 +12310,11 @@
   "emoji": "🐟",
   "hue": 23,
   "hero": [
-   "hvid_fisk"
+   "hellefisk"
   ],
   "ingredients": [
    [
-    "hvid_fisk",
+    "hellefisk",
     500
    ],
    [
@@ -11897,7 +12338,7 @@
     1
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     1
    ],
    [
@@ -11937,7 +12378,8 @@
   "emoji": "🥗",
   "hue": 38,
   "hero": [
-   "pasta"
+   "pasta",
+   "groenkaal"
   ],
   "ingredients": [
    [
@@ -11945,11 +12387,11 @@
     400
    ],
    [
-    "olie",
+    "olivenolie",
     5
    ],
    [
-    "loeg",
+    "roedloeg",
     1
    ],
    [
@@ -11965,19 +12407,19 @@
     1.47
    ],
    [
-    "hvidkaal",
-    0.11
+    "groenkaal",
+    100
    ],
    [
-    "tomater",
-    60
+    "soltorrede_tomater",
+    36
    ],
    [
     "oregano",
     2
    ],
    [
-    "krydderurter",
+    "basilikum",
     1
    ],
    [
@@ -12017,11 +12459,11 @@
   "emoji": "🍖",
   "hue": 19,
   "hero": [
-   "oksekod_tern"
+   "oksetykkam"
   ],
   "ingredients": [
    [
-    "oksekod_tern",
+    "oksetykkam",
     2000
    ],
    [
@@ -12042,19 +12484,23 @@
    ],
    [
     "gulerod",
-    3
+    2
+   ],
+   [
+    "persillerod",
+    1
    ],
    [
     "knoldselleri",
     1
    ],
    [
-    "timian",
-    4
+    "laurbaer",
+    0.4
    ],
    [
-    "bouillon",
-    1.2
+    "kalvefond",
+    600
    ]
   ],
   "steps": [
@@ -12090,7 +12536,7 @@
     400
    ],
    [
-    "olie",
+    "olivenolie",
     5
    ],
    [
@@ -12098,7 +12544,7 @@
     150
    ],
    [
-    "loeg",
+    "roedloeg",
     1
    ],
    [
@@ -12204,11 +12650,11 @@
     200
    ],
    [
-    "olie",
+    "olivenolie",
     60
    ],
    [
-    "krydderurter",
+    "persille",
     1
    ],
    [
@@ -12243,11 +12689,11 @@
   "emoji": "🍖",
   "hue": 37,
   "hero": [
-   "koteletter"
+   "nakkefilet"
   ],
   "ingredients": [
    [
-    "koteletter",
+    "nakkefilet",
     1000
    ],
    [
@@ -12320,7 +12766,7 @@
     4
    ],
    [
-    "hvidkaal",
+    "spidskaal",
     0.5
    ],
    [
@@ -12377,15 +12823,15 @@
   "emoji": "🍖",
   "hue": 37,
   "hero": [
-   "kyllingebryst"
+   "kalkunbryst"
   ],
   "ingredients": [
    [
-    "kyllingebryst",
+    "kalkunbryst",
     800
    ],
    [
-    "olie",
+    "olivenolie",
     35
    ],
    [
@@ -12433,7 +12879,7 @@
     0.5
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     2
    ]
   ],
@@ -12462,7 +12908,7 @@
   "emoji": "🍖",
   "hue": 24,
   "hero": [
-   "polser"
+   "salsiccia"
   ],
   "ingredients": [
    [
@@ -12470,11 +12916,11 @@
     500
    ],
    [
-    "olie",
+    "olivenolie",
     23
    ],
    [
-    "squash",
+    "aubergine",
     0.5
    ],
    [
@@ -12486,11 +12932,11 @@
     2
    ],
    [
-    "polser",
+    "salsiccia",
     400
    ],
    [
-    "vin",
+    "hvidvin",
     150
    ],
    [
@@ -12502,7 +12948,7 @@
     120
    ],
    [
-    "krydderurter",
+    "basilikum",
     1
    ],
    [
@@ -12539,7 +12985,8 @@
   "emoji": "🥗",
   "hue": 38,
   "hero": [
-   "pasta"
+   "spaghetti",
+   "bladselleri"
   ],
   "ingredients": [
    [
@@ -12551,7 +12998,7 @@
     3
    ],
    [
-    "olie",
+    "olivenolie",
     5
    ],
    [
@@ -12563,7 +13010,7 @@
     0.63
    ],
    [
-    "eddike",
+    "balsamico",
     15
    ],
    [
@@ -12583,11 +13030,11 @@
     1
    ],
    [
-    "krydderurter",
+    "basilikum",
     1
    ],
    [
-    "salat",
+    "rucola",
     60
    ],
    [
@@ -12599,7 +13046,7 @@
     1
    ],
    [
-    "pasta",
+    "spaghetti",
     400
    ]
   ],
@@ -12628,12 +13075,12 @@
   "emoji": "🍖",
   "hue": 34,
   "hero": [
-   "oksestrimler"
+   "oksemorbrad"
   ],
   "ingredients": [
    [
-    "oksestrimler",
-    300
+    "oksemorbrad",
+    360
    ],
    [
     "sennep",
@@ -12648,15 +13095,15 @@
     2.25
    ],
    [
-    "vin",
+    "portvin",
     50
    ],
    [
-    "flode",
+    "piskeflode",
     100
    ],
    [
-    "eddike",
+    "balsamico",
     15
    ],
    [
@@ -12668,8 +13115,8 @@
     4.25
    ],
    [
-    "bouillon",
-    0.2
+    "kalvefond",
+    100
    ],
    [
     "salt",
@@ -12705,8 +13152,8 @@
   "emoji": "🍖",
   "hue": 48,
   "hero": [
-   "bacon",
-   "hel_kylling"
+   "kylling",
+   "bacon"
   ],
   "ingredients": [
    [
@@ -12714,15 +13161,15 @@
     200
    ],
    [
-    "hel_kylling",
+    "kylling",
     400
    ],
    [
-    "loeg",
+    "roedloeg",
     1
    ],
    [
-    "pasta",
+    "spaghetti",
     400
    ],
    [
@@ -12730,7 +13177,7 @@
     1
    ],
    [
-    "krydderurter",
+    "persille",
     1
    ],
    [
@@ -12746,7 +13193,7 @@
     500
    ],
    [
-    "krydderier",
+    "muskatnod",
     5
    ],
    [
@@ -12790,12 +13237,12 @@
   "emoji": "🍖",
   "hue": 30,
   "hero": [
-   "kyllingelaar"
+   "kyllingeoverlaar"
   ],
   "ingredients": [
    [
-    "kyllingelaar",
-    1200
+    "kyllingeoverlaar",
+    1500
    ],
    [
     "kartofler",
@@ -12806,7 +13253,7 @@
     4
    ],
    [
-    "olie",
+    "olivenolie",
     155
    ],
    [
@@ -12838,7 +13285,7 @@
     2
    ],
    [
-    "yoghurt",
+    "graesk_yoghurt",
     300
    ]
   ],
@@ -12879,7 +13326,7 @@
     200
    ],
    [
-    "loeg",
+    "roedloeg",
     1
    ],
    [
@@ -12887,12 +13334,12 @@
     250
    ],
    [
-    "salat",
+    "rucola",
     50
    ],
    [
-    "bouillon",
-    0.09
+    "kyllingefond",
+    45
    ],
    [
     "salt",
@@ -12980,7 +13427,7 @@
     500
    ],
    [
-    "krydderurter",
+    "persille",
     1
    ]
   ],
@@ -13028,7 +13475,7 @@
     1000
    ],
    [
-    "krydderier",
+    "muskatnod",
     5
    ],
    [
@@ -13040,7 +13487,7 @@
     1
    ],
    [
-    "loeg",
+    "roedloeg",
     2
    ],
    [
@@ -13085,15 +13532,16 @@
   "emoji": "🍖",
   "hue": 24,
   "hero": [
-   "koteletter"
+   "nakkefilet",
+   "brunchpolser"
   ],
   "ingredients": [
    [
-    "koteletter",
+    "nakkefilet",
     750
    ],
    [
-    "loeg",
+    "roedloeg",
     2
    ],
    [
@@ -13109,19 +13557,19 @@
     400
    ],
    [
-    "bouillon",
-    0.8
+    "kalvefond",
+    400
    ],
    [
     "flode",
     300
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     2
    ],
    [
-    "polser",
+    "brunchpolser",
     200
    ],
    [
@@ -13179,11 +13627,11 @@
     1
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     1
    ],
    [
-    "polser",
+    "cocktailpolser",
     200
    ],
    [
@@ -13191,19 +13639,19 @@
     400
    ],
    [
-    "eddike",
+    "balsamico",
     30
    ],
    [
-    "bouillon",
-    0.4
-   ],
-   [
-    "flode",
+    "kalvefond",
     200
    ],
    [
-    "hvedemel",
+    "piskeflode",
+    200
+   ],
+   [
+    "majsstivelse",
     2.75
    ],
    [
@@ -13249,12 +13697,16 @@
     3
    ],
    [
-    "olie",
+    "rapsolie",
     15
    ],
    [
     "karry",
-    13.5
+    6.75
+   ],
+   [
+    "garam_masala",
+    6.75
    ],
    [
     "spidskommen",
@@ -13285,7 +13737,7 @@
     400
    ],
    [
-    "flode",
+    "madlavningsflode",
     250
    ],
    [
@@ -13321,11 +13773,11 @@
   "emoji": "🐟",
   "hue": 39,
   "hero": [
-   "hvid_fisk"
+   "kuller"
   ],
   "ingredients": [
    [
-    "hvid_fisk",
+    "kuller",
     600
    ],
    [
@@ -13341,11 +13793,11 @@
     1
    ],
    [
-    "olie",
+    "olivenolie",
     5
    ],
    [
-    "krydderurter",
+    "persille",
     1
    ]
   ],
@@ -13429,19 +13881,19 @@
     1400
    ],
    [
-    "woksauce",
+    "barbecuesauce",
     60
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     2
    ],
    [
-    "ris",
+    "bulgur",
     213
    ],
    [
-    "olie",
+    "olivenolie",
     45
    ],
    [
@@ -13457,11 +13909,11 @@
     1
    ],
    [
-    "peberfrugt",
+    "gul_peberfrugt",
     1
    ],
    [
-    "krydderurter",
+    "persille",
     1
    ]
   ],
@@ -13502,7 +13954,7 @@
     5
    ],
    [
-    "olie",
+    "rapsolie",
     5
    ],
    [
@@ -13510,7 +13962,7 @@
     50
    ],
    [
-    "bouillon",
+    "hoensebouillon",
     1
    ],
    [
@@ -13518,11 +13970,11 @@
     1
    ],
    [
-    "flode",
+    "madlavningsflode",
     200
    ],
    [
-    "hvedemel",
+    "majsstivelse",
     17
    ],
    [
@@ -13566,11 +14018,11 @@
   "emoji": "🍖",
   "hue": 33,
   "hero": [
-   "oksekod_tern"
+   "ribeye"
   ],
   "ingredients": [
    [
-    "oksekod_tern",
+    "ribeye",
     500
    ],
    [
@@ -13586,7 +14038,7 @@
     0.38
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     1
    ],
    [
@@ -13618,7 +14070,7 @@
     1
    ],
    [
-    "hvedemel",
+    "majsstivelse",
     17
    ]
   ],
@@ -13659,7 +14111,7 @@
     3
    ],
    [
-    "olie",
+    "olivenolie",
     5
    ],
    [
@@ -13675,11 +14127,11 @@
     33
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     1
    ],
    [
-    "bonner",
+    "kidneybonner",
     400
    ],
    [
@@ -13735,7 +14187,7 @@
     600
    ],
    [
-    "loeg",
+    "roedloeg",
     1
    ],
    [
@@ -13751,11 +14203,11 @@
     1
    ],
    [
-    "hvedemel",
+    "majsstivelse",
     17
    ],
    [
-    "soja",
+    "engelsk_sauce",
     30
    ],
    [
@@ -13811,7 +14263,7 @@
     4
    ],
    [
-    "olie",
+    "olivenolie",
     35
    ],
    [
@@ -13884,7 +14336,7 @@
     400
    ],
    [
-    "loeg",
+    "roedloeg",
     1
    ],
    [
@@ -13912,7 +14364,7 @@
     500
    ],
    [
-    "bouillon",
+    "hoensebouillon",
     0.4
    ],
    [
@@ -13936,7 +14388,7 @@
     12
    ],
    [
-    "krydderier",
+    "muskatnod",
     5
    ],
    [
@@ -13986,7 +14438,7 @@
     200
    ],
    [
-    "olie",
+    "olivenolie",
     45
    ],
    [
@@ -13994,11 +14446,11 @@
     1
    ],
    [
-    "salat",
+    "rucola",
     30
    ],
    [
-    "krydderurter",
+    "basilikum",
     1
    ],
    [
@@ -14046,7 +14498,7 @@
     1
    ],
    [
-    "loeg",
+    "roedloeg",
     1
    ],
    [
@@ -14058,7 +14510,7 @@
     2
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     1
    ],
    [
@@ -14070,7 +14522,7 @@
     6.75
    ],
    [
-    "soja",
+    "fiskesauce",
     30
    ],
    [
@@ -14126,11 +14578,11 @@
     500
    ],
    [
-    "olie",
+    "rapsolie",
     5
    ],
    [
-    "loeg",
+    "roedloeg",
     1
    ],
    [
@@ -14178,7 +14630,7 @@
     1
    ],
    [
-    "krydderurter",
+    "dild",
     1
    ]
   ],
@@ -14227,11 +14679,11 @@
     3
    ],
    [
-    "eddike",
+    "balsamico",
     15
    ],
    [
-    "krydderurter",
+    "basilikum",
     0.05
    ],
    [
@@ -14283,7 +14735,7 @@
   "emoji": "🥗",
   "hue": 35,
   "hero": [
-   "tomater",
+   "blommetomater",
    "mozzarella"
   ],
   "ingredients": [
@@ -14296,7 +14748,7 @@
     425
    ],
    [
-    "olie",
+    "olivenolie",
     35
    ],
    [
@@ -14304,19 +14756,19 @@
     6
    ],
    [
-    "hakkede_tomater",
+    "pizzasauce",
     100
    ],
    [
-    "tomater",
-    400
+    "blommetomater",
+    280
    ],
    [
     "oregano",
     5
    ],
    [
-    "krydderurter",
+    "basilikum",
     1
    ],
    [
@@ -14349,16 +14801,16 @@
   "emoji": "🐟",
   "hue": 39,
   "hero": [
-   "hvid_fisk"
+   "torskerogn"
   ],
   "ingredients": [
    [
-    "hvid_fisk",
-    375
+    "torskerogn",
+    450
    ],
    [
-    "timian",
-    4
+    "laurbaer",
+    0.4
    ],
    [
     "citron",
@@ -14373,19 +14825,19 @@
     6
    ],
    [
-    "brod",
-    80
+    "rugbroed",
+    100
    ],
    [
     "smor",
     5
    ],
    [
-    "salat",
-    30
+    "hjertesalat",
+    0.2
    ],
    [
-    "loeg",
+    "purlog",
     1
    ],
    [
@@ -14417,12 +14869,12 @@
   "emoji": "🍖",
   "hue": 37,
   "hero": [
-   "polser"
+   "kaalpolser"
   ],
   "ingredients": [
    [
-    "polser",
-    320
+    "kaalpolser",
+    400
    ],
    [
     "smor",
@@ -14433,15 +14885,19 @@
     200
    ],
    [
+    "toerret_rosmarin",
+    5
+   ],
+   [
     "timian",
-    10
+    5
    ],
    [
-    "hvidkaal",
-    0.5
+    "groenkaal",
+    450
    ],
    [
-    "flode",
+    "madlavningsflode",
     200
    ],
    [
@@ -14493,7 +14949,7 @@
     1400
    ],
    [
-    "olie",
+    "olivenolie",
     5
    ],
    [
@@ -14501,15 +14957,15 @@
     9
    ],
    [
-    "hvidloeg",
-    2
+    "hvidlogspulver",
+    4.5
    ],
    [
-    "aerter",
+    "kikaerter",
     400
    ],
    [
-    "loeg",
+    "roedloeg",
     2
    ],
    [
@@ -14517,7 +14973,7 @@
     1
    ],
    [
-    "tomater",
+    "blommetomater",
     150
    ],
    [
@@ -14525,11 +14981,11 @@
     400
    ],
    [
-    "polser",
+    "chorizo",
     100
    ],
    [
-    "krydderurter",
+    "persille",
     1
    ],
    [
@@ -14578,7 +15034,7 @@
     2
    ],
    [
-    "krydderurter",
+    "basilikum",
     0.1
    ],
    [
@@ -14598,15 +15054,19 @@
     4
    ],
    [
-    "olie",
+    "olivenolie",
     30
    ],
    [
     "squash",
-    2
+    1
    ],
    [
-    "hakkede_tomater",
+    "aubergine",
+    1
+   ],
+   [
+    "passata",
     400
    ],
    [
@@ -14642,7 +15102,7 @@
   "emoji": "🍖",
   "hue": 25,
   "hero": [
-   "kyllingebryst"
+   "kyllingeinderfilet"
   ],
   "ingredients": [
    [
@@ -14650,11 +15110,11 @@
     200
    ],
    [
-    "kyllingebryst",
+    "kyllingeinderfilet",
     500
    ],
    [
-    "olie",
+    "olivenolie",
     5
    ],
    [
@@ -14666,11 +15126,11 @@
     3
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     1
    ],
    [
-    "vin",
+    "roedvin",
     200
    ],
    [
@@ -14678,16 +15138,24 @@
     400
    ],
    [
+    "aubergine",
+    0.5
+   ],
+   [
     "squash",
-    1
+    0.5
    ],
    [
     "bouillon",
     1
    ],
    [
-    "timian",
-    9
+    "toerret_salvie",
+    6
+   ],
+   [
+    "toerret_rosmarin",
+    4.5
    ],
    [
     "pasta",
@@ -14731,12 +15199,12 @@
   "emoji": "🥗",
   "hue": 24,
   "hero": [
-   "aerter",
-   "hakkede_tomater"
+   "pasta",
+   "kikaerter"
   ],
   "ingredients": [
    [
-    "olie",
+    "olivenolie",
     45
    ],
    [
@@ -14748,7 +15216,7 @@
     1
    ],
    [
-    "aerter",
+    "kikaerter",
     240
    ],
    [
@@ -14760,11 +15228,11 @@
     1
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     1
    ],
    [
-    "hakkede_tomater",
+    "pastasauce",
     400
    ],
    [
@@ -14784,7 +15252,7 @@
     1
    ],
    [
-    "krydderurter",
+    "basilikum",
     1
    ]
   ],
@@ -14816,12 +15284,12 @@
   ],
   "ingredients": [
    [
-    "loeg",
+    "roedloeg",
     1
    ],
    [
-    "hvidkaal",
-    0.39
+    "rosenkaal",
+    350
    ],
    [
     "gulerod",
@@ -14836,15 +15304,15 @@
     720
    ],
    [
-    "olie",
+    "olivenolie",
     30
    ],
    [
-    "bouillon",
+    "hoensebouillon",
     1
    ],
    [
-    "flode",
+    "madlavningsflode",
     250
    ],
    [
@@ -14852,12 +15320,12 @@
     15
    ],
    [
-    "soja",
+    "engelsk_sauce",
     30
    ],
    [
-    "timian",
-    30
+    "frisk_timian",
+    1
    ],
    [
     "citron",
@@ -14918,7 +15386,7 @@
     1
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     2
    ],
    [
@@ -14986,15 +15454,15 @@
     1.76
    ],
    [
-    "hvidkaal",
-    0.11
+    "spidskaal",
+    0.13
    ],
    [
     "hvidloeg",
     4
    ],
    [
-    "olie",
+    "olivenolie",
     60
    ],
    [
@@ -15014,7 +15482,7 @@
     1
    ],
    [
-    "flode",
+    "madlavningsflode",
     250
    ],
    [
@@ -15083,11 +15551,11 @@
     75
    ],
    [
-    "vin",
+    "hvidvin",
     100
    ],
    [
-    "bouillon",
+    "hoensebouillon",
     0.3
    ],
    [
@@ -15132,7 +15600,7 @@
   ],
   "ingredients": [
    [
-    "loeg",
+    "skalotteloeg",
     1
    ],
    [
@@ -15156,7 +15624,7 @@
     2
    ],
    [
-    "eddike",
+    "aeblecidereddike",
     5
    ],
    [
@@ -15168,7 +15636,7 @@
     1
    ],
    [
-    "krydderier",
+    "muskatnod",
     5
    ],
    [
@@ -15188,7 +15656,7 @@
     80
    ],
    [
-    "krydderurter",
+    "persille",
     1
    ]
   ],
@@ -15225,15 +15693,15 @@
     800
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     1
    ],
    [
-    "eddike",
+    "balsamico",
     15
    ],
    [
-    "olie",
+    "olivenolie",
     30
    ],
    [
@@ -15241,7 +15709,7 @@
     8
    ],
    [
-    "loeg",
+    "skalotteloeg",
     2
    ],
    [
@@ -15257,7 +15725,7 @@
     1
    ],
    [
-    "krydderurter",
+    "basilikum",
     1
    ],
    [
@@ -15309,15 +15777,15 @@
     3.53
    ],
    [
-    "hvidkaal",
-    0.17
+    "spidskaal",
+    0.19
    ],
    [
     "forarsloeg",
     1
    ],
    [
-    "flode",
+    "madlavningsflode",
     500
    ],
    [
@@ -15387,11 +15855,11 @@
   ],
   "ingredients": [
    [
-    "ris",
+    "couscous",
     90
    ],
    [
-    "pesto",
+    "groen_pesto",
     65
    ],
    [
@@ -15407,8 +15875,8 @@
     150
    ],
    [
-    "loeg",
-    0.6
+    "syltede_roedloeg",
+    60
    ],
    [
     "salt",
@@ -15455,7 +15923,7 @@
     50
    ],
    [
-    "tomater",
+    "soltorrede_tomater",
     30
    ],
    [
@@ -15496,7 +15964,7 @@
   "emoji": "🍖",
   "hue": 32,
   "hero": [
-   "spegeskinke"
+   "serranoskinke"
   ],
   "ingredients": [
    [
@@ -15520,7 +15988,7 @@
     0.5
    ],
    [
-    "krydderurter",
+    "persille",
     0.25
    ],
    [
@@ -15528,7 +15996,7 @@
     15
    ],
    [
-    "spegeskinke",
+    "serranoskinke",
     60
    ]
   ],
@@ -15556,20 +16024,20 @@
   "emoji": "🥗",
   "hue": 49,
   "hero": [
-   "granataeble",
-   "aerter"
+   "edamame",
+   "granataeble"
   ],
   "ingredients": [
    [
-    "pasta",
+    "fuldkornspasta",
     200
    ],
    [
-    "pesto",
+    "groen_pesto",
     90
    ],
    [
-    "aerter",
+    "edamame",
     200
    ],
    [
@@ -15609,7 +16077,7 @@
   ],
   "ingredients": [
    [
-    "graeskar",
+    "hokkaido",
     0.5
    ],
    [
@@ -15633,7 +16101,7 @@
     100
    ],
    [
-    "krydderurter",
+    "persille",
     0.25
    ]
   ],
@@ -15661,11 +16129,11 @@
   "emoji": "🐟",
   "hue": 37,
   "hero": [
-   "rejer"
+   "tigerrejer"
   ],
   "ingredients": [
    [
-    "rejer",
+    "tigerrejer",
     200
    ],
    [
@@ -15673,11 +16141,15 @@
     60
    ],
    [
-    "chilisauce",
-    65
+    "sweet_chilisauce",
+    60
    ],
    [
-    "sukker",
+    "chilisauce",
+    5
+   ],
+   [
+    "brun_farin",
     6.38
    ],
    [
@@ -15689,11 +16161,11 @@
     60
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     0.5
    ],
    [
-    "loeg",
+    "roedloeg",
     1
    ],
    [
@@ -15717,7 +16189,7 @@
     1
    ],
    [
-    "salt",
+    "peanuts",
     20
    ]
   ],
@@ -15746,15 +16218,15 @@
   "emoji": "🍖",
   "hue": 36,
   "hero": [
-   "polser"
+   "chorizo"
   ],
   "ingredients": [
    [
-    "bonner",
+    "kidneybonner",
     400
    ],
    [
-    "polser",
+    "chorizo",
     100
    ],
    [
@@ -15770,24 +16242,28 @@
     50
    ],
    [
-    "revet_ost",
-    450
+    "cheddar",
+    325
+   ],
+   [
+    "havarti",
+    125
    ],
    [
     "tomater",
     400
    ],
    [
-    "peberfrugt",
+    "groen_peberfrugt",
     1
    ],
    [
-    "loeg",
+    "roedloeg",
     0.5
    ],
    [
-    "frisk_chili",
-    1.33
+    "jalapenos",
+    20
    ],
    [
     "lime",
@@ -15802,8 +16278,8 @@
     200
    ],
    [
-    "tortillas",
-    10
+    "tortillachips",
+    400
    ]
   ],
   "steps": [
@@ -15839,7 +16315,7 @@
     800
    ],
    [
-    "flode",
+    "hvidlogsflodeost",
     150
    ],
    [
@@ -15895,11 +16371,11 @@
     0.56
    ],
    [
-    "bouillon",
+    "hoensebouillon",
     1
    ],
    [
-    "flode",
+    "madlavningsflode",
     250
    ],
    [
@@ -15915,7 +16391,7 @@
     200
    ],
    [
-    "krydderurter",
+    "persille",
     0.5
    ]
   ],
@@ -15945,24 +16421,28 @@
   "hue": 24,
   "hero": [
    "aeg",
-   "butterdej"
+   "taertedej"
   ],
   "ingredients": [
    [
-    "butterdej",
+    "taertedej",
     275
    ],
    [
     "tomater",
-    140
+    100
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     0.5
    ],
    [
     "kartofler",
     250
+   ],
+   [
+    "soltorrede_tomater",
+    40
    ],
    [
     "aeg",
@@ -16010,7 +16490,7 @@
   ],
   "ingredients": [
    [
-    "butterdej",
+    "taertedej",
     275
    ],
    [
@@ -16030,11 +16510,11 @@
     150
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     1
    ],
    [
-    "tomater",
+    "soltorrede_tomater",
     30
    ],
    [
@@ -16046,7 +16526,7 @@
     3
    ],
    [
-    "flode",
+    "madlavningsflode",
     200
    ],
    [
@@ -16103,27 +16583,31 @@
     4.5
    ],
    [
-    "krydderurter",
-    0.05
+    "stoedt_koriander",
+    2.25
    ],
    [
-    "krydderier",
-    2.26
+    "kanel",
+    1.13
    ],
    [
-    "chili",
-    1
+    "cayennepeber",
+    1.13
    ],
    [
     "paprika",
     2.25
    ],
    [
+    "kardemomme",
+    1.13
+   ],
+   [
     "citron",
     0.09
    ],
    [
-    "yoghurt",
+    "graesk_yoghurt",
     100
    ],
    [
@@ -16175,7 +16659,7 @@
     2.94
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     1
    ],
    [
@@ -16195,8 +16679,8 @@
     2
    ],
    [
-    "ingefaer",
-    3
+    "stoedt_ingefaer",
+    2.25
    ],
    [
     "linser",
@@ -16223,15 +16707,15 @@
     100
    ],
    [
-    "krydderurter",
+    "persille",
     0.25
    ],
    [
-    "pita",
+    "naan",
     4
    ],
    [
-    "ris",
+    "brune_ris",
     300
    ]
   ],
@@ -16276,7 +16760,7 @@
     50
    ],
    [
-    "sukker",
+    "brun_farin",
     38
    ],
    [
@@ -16288,19 +16772,19 @@
     3
    ],
    [
-    "ris",
+    "perlespelt",
     120
    ],
    [
-    "pesto",
+    "groen_pesto",
     45
    ],
    [
-    "salat",
+    "rucola",
     20
    ],
    [
-    "tomater",
+    "cherrytomater",
     120
    ],
    [
@@ -16353,8 +16837,8 @@
     3
    ],
    [
-    "tortillas",
-    2.5
+    "tortillachips",
+    100
    ],
    [
     "hvedemel",
@@ -16373,8 +16857,8 @@
     4
    ],
    [
-    "salat",
-    250
+    "kroelsalat",
+    1
    ],
    [
     "avocado",
@@ -16385,8 +16869,8 @@
     200
    ],
    [
-    "loeg",
-    0.8
+    "syltede_roedloeg",
+    80
    ],
    [
     "hvidloeg",
@@ -16397,11 +16881,11 @@
     200
    ],
    [
-    "eddike",
+    "hvidvinseddike",
     10
    ],
    [
-    "sennep",
+    "soed_sennep",
     5
    ]
   ],
@@ -16430,24 +16914,24 @@
   "emoji": "🍖",
   "hue": 18,
   "hero": [
-   "oksestrimler"
+   "oksemorbrad"
   ],
   "ingredients": [
    [
-    "oksestrimler",
-    300
+    "oksemorbrad",
+    360
    ],
    [
     "smor",
     43
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
-    "timian",
-    6
+    "frisk_timian",
+    0.6
    ],
    [
     "hvidloeg",
@@ -16498,7 +16982,7 @@
     4.71
    ],
    [
-    "olie",
+    "olivenolie",
     45
    ],
    [
@@ -16518,7 +17002,7 @@
     275
    ],
    [
-    "flode",
+    "pikant_flodeost",
     60
    ],
    [
@@ -16571,7 +17055,7 @@
   "emoji": "🍖",
   "hue": 33,
   "hero": [
-   "skinke"
+   "skinkestrimler"
   ],
   "ingredients": [
    [
@@ -16580,7 +17064,11 @@
    ],
    [
     "hvedemel",
-    170
+    100
+   ],
+   [
+    "grahamsmel",
+    70
    ],
    [
     "aeg",
@@ -16599,15 +17087,15 @@
     0.5
    ],
    [
-    "feta",
+    "hytteost",
     200
    ],
    [
-    "skinke",
+    "skinkestrimler",
     150
    ],
    [
-    "mozzarella",
+    "revet_mozzarella",
     100
    ],
    [
@@ -16644,7 +17132,8 @@
   "emoji": "🍖",
   "hue": 31,
   "hero": [
-   "hvid_fisk"
+   "torsk",
+   "serranoskinke"
   ],
   "ingredients": [
    [
@@ -16652,11 +17141,11 @@
     400
    ],
    [
-    "hvid_fisk",
+    "torsk",
     300
    ],
    [
-    "spegeskinke",
+    "serranoskinke",
     60
    ],
    [
@@ -16664,16 +17153,16 @@
     1
    ],
    [
-    "tomater",
+    "cherrytomater",
     150
    ],
    [
-    "olie",
+    "olivenolie",
     50
    ],
    [
-    "krydderurter",
-    0.6
+    "toerret_basilikum",
+    2
    ],
    [
     "salt",
@@ -16689,6 +17178,10 @@
    ],
    [
     "forarsloeg",
+    0.5
+   ],
+   [
+    "dild",
     0.5
    ],
    [
@@ -16733,7 +17226,7 @@
     450
    ],
    [
-    "loeg",
+    "roedloeg",
     1
    ],
    [
@@ -16741,12 +17234,16 @@
     1
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     1
    ],
    [
-    "flode",
-    300
+    "flodeost",
+    200
+   ],
+   [
+    "hvidlogsflodeost",
+    100
    ],
    [
     "salt",
@@ -16794,7 +17291,7 @@
     450
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
@@ -16802,7 +17299,7 @@
     2
    ],
    [
-    "honning",
+    "akaciehonning",
     21
    ],
    [
@@ -16814,7 +17311,7 @@
     1
    ],
    [
-    "krydderurter",
+    "dild",
     0.25
    ],
    [
@@ -16863,7 +17360,7 @@
     200
    ],
    [
-    "polser",
+    "cocktailpolser",
     200
    ],
    [
@@ -16883,7 +17380,7 @@
     17
    ],
    [
-    "flode",
+    "madlavningsflode",
     100
    ],
    [
@@ -16899,7 +17396,7 @@
     6.75
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     1
    ],
    [
@@ -16932,7 +17429,7 @@
   "emoji": "🍖",
   "hue": 34,
   "hero": [
-   "spegeskinke"
+   "serranoskinke"
   ],
   "ingredients": [
    [
@@ -16944,7 +17441,7 @@
     2
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     2
    ],
    [
@@ -16952,11 +17449,11 @@
     4.5
    ],
    [
-    "bouillon",
+    "hoensebouillon",
     1
    ],
    [
-    "flode",
+    "flodeost",
     150
    ],
    [
@@ -16976,11 +17473,11 @@
     30
    ],
    [
-    "spegeskinke",
+    "serranoskinke",
     60
    ],
    [
-    "krydderurter",
+    "persille",
     0.25
    ]
   ],
@@ -17046,7 +17543,7 @@
     3
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     1
    ],
    [
@@ -17066,15 +17563,15 @@
     4.5
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     1
    ],
    [
-    "eddike",
+    "balsamico",
     15
    ],
    [
-    "flode",
+    "madlavningsflode",
     250
    ],
    [
@@ -17082,7 +17579,7 @@
     320
    ],
    [
-    "krydderurter",
+    "persille",
     0.5
    ]
   ],
@@ -17123,7 +17620,7 @@
     2
    ],
    [
-    "flode",
+    "flodeost",
     200
    ],
    [
@@ -17135,7 +17632,7 @@
     450
    ],
    [
-    "tomater",
+    "soltorrede_tomater",
     75
    ],
    [
@@ -17179,11 +17676,11 @@
   ],
   "ingredients": [
    [
-    "ris",
+    "bulgur",
     130
    ],
    [
-    "pesto",
+    "groen_pesto",
     60
    ],
    [
@@ -17191,7 +17688,7 @@
     250
    ],
    [
-    "olie",
+    "olivenolie",
     30
    ],
    [
@@ -17207,7 +17704,7 @@
     150
    ],
    [
-    "hvidkaal",
+    "roed_spidskaal",
     0.25
    ],
    [
@@ -17215,8 +17712,8 @@
     40
    ],
    [
-    "loeg",
-    0.5
+    "syltede_roedloeg",
+    50
    ]
   ],
   "steps": [
@@ -17243,7 +17740,7 @@
   "emoji": "🍖",
   "hue": 32,
   "hero": [
-   "oksestrimler"
+   "oksemorbrad"
   ],
   "ingredients": [
    [
@@ -17255,7 +17752,7 @@
     2
    ],
    [
-    "oksestrimler",
+    "oksemorbrad",
     600
    ],
    [
@@ -17279,7 +17776,7 @@
     17
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     1
    ],
    [
@@ -17287,11 +17784,11 @@
     33
    ],
    [
-    "eddike",
+    "balsamico",
     15
    ],
    [
-    "flode",
+    "piskeflode",
     250
    ],
    [
@@ -17311,7 +17808,7 @@
     200
    ],
    [
-    "krydderurter",
+    "persille",
     0.5
    ]
   ],
@@ -17340,11 +17837,11 @@
   "emoji": "🐟",
   "hue": 33,
   "hero": [
-   "hvid_fisk"
+   "torsk"
   ],
   "ingredients": [
    [
-    "hvid_fisk",
+    "torsk",
     400
    ],
    [
@@ -17356,12 +17853,12 @@
     33
    ],
    [
-    "rasp",
+    "panko",
     50
    ],
    [
-    "krydderurter",
-    0.1
+    "toerret_basilikum",
+    2
    ],
    [
     "salt",
@@ -17428,11 +17925,11 @@
     400
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     1
    ],
    [
-    "flode",
+    "piskeflode",
     200
    ],
    [
@@ -17444,7 +17941,7 @@
     1
    ],
    [
-    "krydderurter",
+    "dild",
     1
    ],
    [
@@ -17477,7 +17974,7 @@
   "emoji": "🐟",
   "hue": 30,
   "hero": [
-   "rejer"
+   "tigerrejer"
   ],
   "ingredients": [
    [
@@ -17489,7 +17986,7 @@
     8
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     1
    ],
    [
@@ -17497,7 +17994,7 @@
     118
    ],
    [
-    "ris",
+    "risottoris",
     310
    ],
    [
@@ -17505,11 +18002,11 @@
     66
    ],
    [
-    "honning",
+    "akaciehonning",
     42
    ],
    [
-    "vin",
+    "hvidvin",
     200
    ],
    [
@@ -17525,7 +18022,7 @@
     1
    ],
    [
-    "rejer",
+    "tigerrejer",
     300
    ],
    [
@@ -17533,11 +18030,11 @@
     0.5
    ],
    [
-    "krydderurter",
+    "persille",
     0.25
    ],
    [
-    "olie",
+    "olivenolie",
     30
    ]
   ],
@@ -17566,11 +18063,11 @@
   "emoji": "🍖",
   "hue": 15,
   "hero": [
-   "polser"
+   "chorizo"
   ],
   "ingredients": [
    [
-    "squash",
+    "aubergine",
     2
    ],
    [
@@ -17578,15 +18075,15 @@
     5
    ],
    [
-    "olie",
+    "olivenolie",
     30
    ],
    [
-    "hakkede_tomater",
+    "pizzasauce",
     200
    ],
    [
-    "polser",
+    "chorizo",
     100
    ],
    [
@@ -17670,7 +18167,7 @@
   "emoji": "🍖",
   "hue": 61,
   "hero": [
-   "spegeskinke"
+   "serranoskinke"
   ],
   "ingredients": [
    [
@@ -17690,15 +18187,15 @@
     100
    ],
    [
-    "spegeskinke",
+    "serranoskinke",
     80
    ],
    [
-    "ris",
+    "risottoris",
     200
    ],
    [
-    "bouillon",
+    "hoensebouillon",
     1
    ],
    [
@@ -17743,7 +18240,7 @@
   "emoji": "🥗",
   "hue": 29,
   "hero": [
-   "tomater",
+   "cherrytomater",
    "pasta"
   ],
   "ingredients": [
@@ -17752,7 +18249,7 @@
     300
    ],
    [
-    "tomater",
+    "cherrytomater",
     300
    ],
    [
@@ -17760,7 +18257,7 @@
     2
    ],
    [
-    "krydderurter",
+    "basilikum",
     0.25
    ],
    [
@@ -17768,7 +18265,7 @@
     2.13
    ],
    [
-    "olie",
+    "olivenolie",
     45
    ],
    [
@@ -17808,7 +18305,7 @@
   "emoji": "🍖",
   "hue": 46,
   "hero": [
-   "kyllingebryst"
+   "kyllingeinderfilet"
   ],
   "ingredients": [
    [
@@ -17816,7 +18313,7 @@
     300
    ],
    [
-    "kyllingebryst",
+    "kyllingeinderfilet",
     200
    ],
    [
@@ -17828,15 +18325,15 @@
     2
    ],
    [
-    "vin",
+    "hvidvin",
     100
    ],
    [
-    "timian",
-    2
+    "frisk_salvie",
+    0.2
    ],
    [
-    "flode",
+    "mascarpone",
     45
    ],
    [
@@ -17872,12 +18369,12 @@
   "emoji": "🥗",
   "hue": 24,
   "hero": [
-   "pasta",
-   "hakkede_tomater"
+   "hakkede_tomater",
+   "spaghetti"
   ],
   "ingredients": [
    [
-    "olie",
+    "olivenolie",
     45
    ],
    [
@@ -17893,7 +18390,7 @@
     400
    ],
    [
-    "krydderurter",
+    "basilikum",
     0.5
    ],
    [
@@ -17905,7 +18402,7 @@
     4.25
    ],
    [
-    "pasta",
+    "spaghetti",
     300
    ],
    [
@@ -17941,8 +18438,7 @@
   "emoji": "🥗",
   "hue": 63,
   "hero": [
-   "pasta",
-   "tomater"
+   "pasta"
   ],
   "ingredients": [
    [
@@ -17954,11 +18450,11 @@
     3
    ],
    [
-    "eddike",
+    "balsamico",
     60
    ],
    [
-    "olie",
+    "olivenolie",
     60
    ],
    [
@@ -17966,16 +18462,20 @@
     1
    ],
    [
-    "flode",
+    "mascarpone",
     250
    ],
    [
-    "tomater",
+    "soltorrede_tomater",
     100
    ],
    [
-    "krydderurter",
-    1
+    "basilikum",
+    0.5
+   ],
+   [
+    "persille",
+    0.5
    ],
    [
     "parmesan",
@@ -18015,16 +18515,16 @@
   "emoji": "🥗",
   "hue": 35,
   "hero": [
-   "squash",
-   "mozzarella"
+   "cherrytomater",
+   "aubergine"
   ],
   "ingredients": [
    [
-    "squash",
+    "aubergine",
     1
    ],
    [
-    "olie",
+    "olivenolie",
     30
    ],
    [
@@ -18032,11 +18532,11 @@
     1
    ],
    [
-    "krydderurter",
-    0.3
+    "toerret_basilikum",
+    1
    ],
    [
-    "tomater",
+    "cherrytomater",
     225
    ],
    [
@@ -18046,6 +18546,10 @@
    [
     "hvidloeg",
     1
+   ],
+   [
+    "basilikum",
+    0.25
    ],
    [
     "mozzarella",
@@ -18088,7 +18592,7 @@
   "emoji": "🐟",
   "hue": 46,
   "hero": [
-   "laks"
+   "varmroeget_laks"
   ],
   "ingredients": [
    [
@@ -18096,7 +18600,7 @@
     1
    ],
    [
-    "flode",
+    "piskeflode",
     100
    ],
    [
@@ -18124,15 +18628,15 @@
     0.5
    ],
    [
-    "krydderurter",
+    "dild",
     0.7
    ],
    [
-    "olie",
+    "olivenolie",
     15
    ],
    [
-    "laks",
+    "varmroeget_laks",
     200
    ]
   ],
@@ -18184,23 +18688,23 @@
     1
    ],
    [
-    "pasta",
+    "pastaskruer",
     180
    ],
    [
-    "peberfrugt",
-    0.56
+    "peberfrugtpesto",
+    90
    ],
    [
     "agurk",
     1
    ],
    [
-    "hvidkaal",
+    "spidskaal",
     0.25
    ],
    [
-    "tomater",
+    "cherrytomater",
     150
    ],
    [
@@ -18208,8 +18712,8 @@
     150
    ],
    [
-    "loeg",
-    0.6
+    "syltede_roedloeg",
+    60
    ]
   ],
   "steps": [
@@ -18264,7 +18768,7 @@
     6.75
    ],
    [
-    "bouillon",
+    "hoensebouillon",
     0.5
    ],
    [
@@ -18321,7 +18825,7 @@
    ],
    [
     "loeg",
-    1.1
+    1
    ],
    [
     "karry",
@@ -18330,6 +18834,10 @@
    [
     "paprika",
     9
+   ],
+   [
+    "loegpulver",
+    4.5
    ],
    [
     "salt",
@@ -18344,7 +18852,7 @@
     2
    ],
    [
-    "yoghurt",
+    "graesk_yoghurt",
     150
    ],
    [
@@ -18356,7 +18864,7 @@
     200
    ],
    [
-    "krydderurter",
+    "persille",
     0.5
    ],
    [
@@ -18406,7 +18914,11 @@
    ],
    [
     "squash",
-    2
+    1
+   ],
+   [
+    "aubergine",
+    1
    ],
    [
     "hakket_okse",
@@ -18433,7 +18945,7 @@
     2
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     1
    ],
    [
@@ -18457,7 +18969,7 @@
     300
    ],
    [
-    "krydderier",
+    "muskatnod",
     1.13
    ],
    [
@@ -18494,11 +19006,11 @@
   "emoji": "🍖",
   "hue": 38,
   "hero": [
-   "spegeskinke"
+   "serranoskinke"
   ],
   "ingredients": [
    [
-    "spegeskinke",
+    "serranoskinke",
     60
    ],
    [
@@ -18510,11 +19022,11 @@
     2
    ],
    [
-    "groenne_bonner",
-    15
+    "groenne_asparges",
+    125
    ],
    [
-    "pasta",
+    "spaghetti",
     210
    ],
    [
@@ -18574,11 +19086,11 @@
     0.5
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     1
    ],
    [
-    "hvidkaal",
+    "spidskaal",
     0.5
    ],
    [
@@ -18586,15 +19098,15 @@
     4.5
    ],
    [
-    "krydderurter",
-    0.6
+    "toerret_basilikum",
+    2
    ],
    [
     "spidskommen",
     2.25
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     1
    ],
    [
@@ -18602,8 +19114,12 @@
     400
    ],
    [
-    "mozzarella",
+    "revet_mozzarella",
     140
+   ],
+   [
+    "persille",
+    0.5
    ]
   ],
   "steps": [
@@ -18646,15 +19162,15 @@
     600
    ],
    [
-    "pesto",
+    "roed_pesto",
     130
    ],
    [
-    "bouillon",
+    "hoensebouillon",
     1
    ],
    [
-    "flode",
+    "madlavningsflode",
     500
    ],
    [
@@ -18670,7 +19186,7 @@
     400
    ],
    [
-    "krydderurter",
+    "persille",
     1
    ]
   ],
@@ -18698,7 +19214,7 @@
   "emoji": "🍖",
   "hue": 29,
   "hero": [
-   "spegeskinke"
+   "serranoskinke"
   ],
   "ingredients": [
    [
@@ -18706,7 +19222,7 @@
     8
    ],
    [
-    "hakkede_tomater",
+    "pizzasauce",
     400
    ],
    [
@@ -18714,11 +19230,11 @@
     250
    ],
    [
-    "salat",
+    "rucola",
     50
    ],
    [
-    "spegeskinke",
+    "serranoskinke",
     120
    ],
    [
@@ -18750,19 +19266,19 @@
   "emoji": "🥗",
   "hue": 53,
   "hero": [
-   "pasta"
+   "ravioli"
   ],
   "ingredients": [
    [
-    "pasta",
+    "ravioli",
     250
    ],
    [
-    "pesto",
+    "groen_pesto",
     40
    ],
    [
-    "tomater",
+    "cherrytomater",
     100
    ],
    [
@@ -18774,7 +19290,7 @@
     40
    ],
    [
-    "nodder",
+    "pinjekerner",
     30
    ],
    [
@@ -18782,7 +19298,7 @@
     30
    ],
    [
-    "krydderurter",
+    "basilikum",
     0.25
    ]
   ],
@@ -18819,12 +19335,8 @@
     450
    ],
    [
-    "bouillon",
+    "hoensebouillon",
     1
-   ],
-   [
-    "groenne_bonner",
-    150
    ],
    [
     "champignon",
@@ -18851,7 +19363,7 @@
     100
    ],
    [
-    "sennep",
+    "soed_sennep",
     10
    ],
    [
@@ -18863,7 +19375,7 @@
     1
    ],
    [
-    "brod",
+    "ciabatta",
     600
    ],
    [
@@ -18874,6 +19386,13 @@
     "bacon",
     200
    ]
+  ],
+  "extra": [
+   {
+    "name": "asparges på dåse",
+    "amount": 150,
+    "unit": "g"
+   }
   ],
   "steps": [
    "Kog kyllingen i vand med bouillonterning i 20–25 min, og lad den køle af. Riv den i stykker.",
@@ -18908,11 +19427,11 @@
     225
    ],
    [
-    "pasta",
+    "spaghetti",
     300
    ],
    [
-    "aerter",
+    "edamame",
     50
    ],
    [
@@ -18924,7 +19443,7 @@
     1
    ],
    [
-    "nodder",
+    "mandler",
     25
    ],
    [
@@ -18932,7 +19451,7 @@
     25
    ],
    [
-    "salat",
+    "rucola",
     40
    ],
    [
@@ -18988,7 +19507,7 @@
     50
    ],
    [
-    "sukker",
+    "brun_farin",
     38
    ],
    [
@@ -19024,7 +19543,7 @@
   "emoji": "🥗",
   "hue": 35,
   "hero": [
-   "tomater"
+   "cherrytomater"
   ],
   "ingredients": [
    [
@@ -19032,12 +19551,16 @@
     400
    ],
    [
-    "tomater",
+    "cherrytomater",
     500
    ],
    [
-    "krydderurter",
-    1.25
+    "basilikum",
+    1
+   ],
+   [
+    "persille",
+    0.25
    ],
    [
     "forarsloeg",
@@ -19048,7 +19571,7 @@
     2
    ],
    [
-    "olie",
+    "olivenolie",
     45
    ],
    [
@@ -19056,7 +19579,7 @@
     125
    ],
    [
-    "eddike",
+    "balsamicoglace",
     60
    ],
    [
@@ -19100,7 +19623,7 @@
     3
    ],
    [
-    "loeg",
+    "roedloeg",
     2
    ],
    [
@@ -19108,11 +19631,11 @@
     0.5
    ],
    [
-    "tomater",
+    "cherrytomater",
     150
    ],
    [
-    "olie",
+    "olivenolie",
     30
    ],
    [
@@ -19128,15 +19651,15 @@
     450
    ],
    [
-    "peberfrugt",
-    1.19
+    "peberfrugtpesto",
+    190
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     1
    ],
    [
-    "flode",
+    "madlavningsflode",
     500
    ],
    [
@@ -19144,7 +19667,7 @@
     400
    ],
    [
-    "krydderurter",
+    "dild",
     0.25
    ],
    [
@@ -19178,7 +19701,7 @@
   "hue": 20,
   "hero": [
    "pasta",
-   "peberfrugt"
+   "cherrytomater"
   ],
   "ingredients": [
    [
@@ -19186,11 +19709,11 @@
     400
    ],
    [
-    "peberfrugt",
-    1.19
+    "peberfrugtpesto",
+    190
    ],
    [
-    "tomater",
+    "cherrytomater",
     150
    ],
    [
@@ -19221,8 +19744,8 @@
   "emoji": "🥗",
   "hue": 42,
   "hero": [
-   "graeskar",
-   "champignon"
+   "champignon",
+   "hokkaido"
   ],
   "ingredients": [
    [
@@ -19238,15 +19761,15 @@
     45
    ],
    [
-    "ris",
+    "risottoris",
     200
    ],
    [
-    "bouillon",
+    "hoensebouillon",
     1
    ],
    [
-    "graeskar",
+    "hokkaido",
     0.5
    ],
    [
@@ -19270,7 +19793,7 @@
     1
    ],
    [
-    "krydderurter",
+    "persille",
     0.25
    ]
   ],
@@ -19299,7 +19822,7 @@
   "emoji": "🍖",
   "hue": 35,
   "hero": [
-   "polser"
+   "chorizo"
   ],
   "ingredients": [
    [
@@ -19307,8 +19830,12 @@
     110
    ],
    [
+    "grahamsmel",
+    80
+   ],
+   [
     "hvedemel",
-    180
+    100
    ],
    [
     "aeg",
@@ -19319,11 +19846,11 @@
     8
    ],
    [
-    "polser",
+    "chorizo",
     200
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     1
    ],
    [
@@ -19335,7 +19862,7 @@
     2
    ],
    [
-    "flode",
+    "madlavningsflode",
     150
    ],
    [
@@ -19380,7 +19907,7 @@
     300
    ],
    [
-    "loeg",
+    "roedloeg",
     1
    ],
    [
@@ -19396,7 +19923,7 @@
     2
    ],
    [
-    "hvidkaal",
+    "spidskaal",
     0.25
    ],
    [
@@ -19420,8 +19947,8 @@
     1
    ],
    [
-    "butterdej",
-    275
+    "filodej",
+    250
    ],
    [
     "aeg",
@@ -19500,11 +20027,11 @@
     4.71
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     1
    ],
    [
-    "sukker",
+    "sukkeraerter",
     125
    ],
    [
@@ -19512,7 +20039,7 @@
     400
    ],
    [
-    "bouillon",
+    "hoensebouillon",
     1
    ],
    [
@@ -19520,7 +20047,7 @@
     320
    ],
    [
-    "krydderurter",
+    "koriander",
     0.3
    ]
   ],
@@ -19549,12 +20076,12 @@
   "emoji": "🍖",
   "hue": 27,
   "hero": [
-   "bacon",
-   "polser"
+   "guanciale",
+   "salsiccia"
   ],
   "ingredients": [
    [
-    "bacon",
+    "guanciale",
     120
    ],
    [
@@ -19562,7 +20089,7 @@
     1
    ],
    [
-    "polser",
+    "salsiccia",
     200
    ],
    [
@@ -19615,7 +20142,7 @@
   "emoji": "🐟",
   "hue": 41,
   "hero": [
-   "rejer"
+   "tigerrejer"
   ],
   "ingredients": [
    [
@@ -19631,7 +20158,7 @@
     5
    ],
    [
-    "rejer",
+    "tigerrejer",
     300
    ],
    [
@@ -19639,7 +20166,7 @@
     0.5
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     1
    ],
    [
@@ -19647,7 +20174,7 @@
     0.5
    ],
    [
-    "bouillon",
+    "groentsagsbouillon",
     0.5
    ],
    [
@@ -19659,7 +20186,7 @@
     1
    ],
    [
-    "krydderurter",
+    "dild",
     1
    ],
    [
@@ -19667,7 +20194,7 @@
     250
    ],
    [
-    "flode",
+    "madlavningsflode",
     250
    ]
   ],
@@ -19705,15 +20232,15 @@
     300
    ],
    [
-    "flode",
-    300
+    "hvidlogsflodeost",
+    50
    ],
    [
     "bacon",
     100
    ],
    [
-    "pasta",
+    "spaghetti",
     210
    ],
    [
@@ -19733,7 +20260,11 @@
     3.38
    ],
    [
-    "bouillon",
+    "madlavningsflode",
+    250
+   ],
+   [
+    "hoensebouillon",
     0.5
    ],
    [
@@ -19745,7 +20276,7 @@
     1
    ],
    [
-    "krydderurter",
+    "persille",
     0.25
    ]
   ],
@@ -19786,7 +20317,7 @@
     2
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     1
    ],
    [
@@ -19798,11 +20329,11 @@
     300
    ],
    [
-    "flode",
+    "madlavningsflode",
     250
    ],
    [
-    "bouillon",
+    "hoensebouillon",
     1
    ],
    [
@@ -19810,11 +20341,11 @@
     2.25
    ],
    [
-    "chilisauce",
+    "sweet_chilisauce",
     30
    ],
    [
-    "krydderurter",
+    "persille",
     0.5
    ],
    [
@@ -19826,7 +20357,7 @@
     1
    ],
    [
-    "pasta",
+    "spaghetti",
     220
    ]
   ],
@@ -19855,7 +20386,7 @@
   "emoji": "🍖",
   "hue": 31,
   "hero": [
-   "oksestrimler"
+   "flanksteak"
   ],
   "ingredients": [
    [
@@ -19867,11 +20398,11 @@
     2
    ],
    [
-    "oksestrimler",
+    "flanksteak",
     300
    ],
    [
-    "flode",
+    "madlavningsflode",
     250
    ],
    [
@@ -19883,7 +20414,7 @@
     1
    ],
    [
-    "tomater",
+    "cherrytomater",
     125
    ],
    [
@@ -19891,7 +20422,7 @@
     200
    ],
    [
-    "bouillon",
+    "oksebouillon",
     1
    ],
    [
@@ -19899,7 +20430,7 @@
     250
    ],
    [
-    "krydderurter",
+    "persille",
     0.5
    ]
   ],
@@ -19939,7 +20470,7 @@
     200
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     1
    ],
    [
@@ -19955,15 +20486,15 @@
     2
    ],
    [
-    "flode",
+    "madlavningsflode",
     250
    ],
    [
-    "bouillon",
+    "hoensebouillon",
     1
    ],
    [
-    "pasta",
+    "penne",
     400
    ],
    [
@@ -19971,7 +20502,7 @@
     600
    ],
    [
-    "krydderurter",
+    "persille",
     0.5
    ]
   ],
@@ -20020,19 +20551,19 @@
     150
    ],
    [
-    "tomater",
+    "soltorrede_tomater",
     100
    ],
    [
-    "vin",
+    "hvidvin",
     100
    ],
    [
-    "bouillon",
+    "hoensebouillon",
     1
    ],
    [
-    "flode",
+    "madlavningsflode",
     250
    ],
    [
@@ -20048,11 +20579,11 @@
     1
    ],
    [
-    "pasta",
+    "fettuccine",
     220
    ],
    [
-    "krydderurter",
+    "persille",
     0.5
    ]
   ],
@@ -20080,7 +20611,7 @@
   "emoji": "🍖",
   "hue": 35,
   "hero": [
-   "polser"
+   "salsiccia"
   ],
   "ingredients": [
    [
@@ -20092,15 +20623,15 @@
     3
    ],
    [
-    "polser",
+    "salsiccia",
     150
    ],
    [
-    "vin",
+    "hvidvin",
     100
    ],
    [
-    "flode",
+    "piskeflode",
     200
    ],
    [
@@ -20160,7 +20691,7 @@
     2.25
    ],
    [
-    "olie",
+    "olivenolie",
     30
    ],
    [
@@ -20176,7 +20707,7 @@
     80
    ],
    [
-    "aerter",
+    "edamame",
     150
    ],
    [
@@ -20200,7 +20731,7 @@
     0.5
    ],
    [
-    "mayonnaise",
+    "chilimayo",
     57
    ]
   ],
@@ -20232,7 +20763,7 @@
   ],
   "ingredients": [
    [
-    "graeskar",
+    "hokkaido",
     0.5
    ],
    [
@@ -20244,7 +20775,7 @@
     3
    ],
    [
-    "olie",
+    "olivenolie",
     30
    ],
    [
@@ -20256,7 +20787,7 @@
     1
    ],
    [
-    "flode",
+    "piskeflode",
     100
    ],
    [
@@ -20276,8 +20807,8 @@
     100
    ],
    [
-    "timian",
-    30
+    "frisk_salvie",
+    1
    ],
    [
     "smor",
@@ -20309,15 +20840,15 @@
   "emoji": "🍖",
   "hue": 29,
   "hero": [
-   "koteletter"
+   "nakkekoteletter"
   ],
   "ingredients": [
    [
-    "koteletter",
+    "nakkekoteletter",
     720
    ],
    [
-    "olie",
+    "olivenolie",
     45
    ],
    [
@@ -20329,8 +20860,12 @@
     1
    ],
    [
-    "timian",
-    6
+    "frisk_timian",
+    0.1
+   ],
+   [
+    "frisk_rosmarin",
+    0.1
    ],
    [
     "salt",
@@ -20365,11 +20900,11 @@
   "emoji": "🍖",
   "hue": 10,
   "hero": [
-   "oksestrimler"
+   "oksefilet"
   ],
   "ingredients": [
    [
-    "oksestrimler",
+    "oksefilet",
     1000
    ],
    [
@@ -20461,7 +20996,7 @@
   "emoji": "🍖",
   "hue": 40,
   "hero": [
-   "polser"
+   "salsiccia"
   ],
   "ingredients": [
    [
@@ -20469,7 +21004,7 @@
     300
    ],
    [
-    "polser",
+    "salsiccia",
     150
    ],
    [
@@ -20481,8 +21016,8 @@
     0.5
    ],
    [
-    "broccoli",
-    0.25
+    "broccolini",
+    100
    ],
    [
     "parmesan",
@@ -20517,7 +21052,7 @@
   ],
   "ingredients": [
    [
-    "butterdej",
+    "taertedej",
     275
    ],
    [
@@ -20525,7 +21060,7 @@
     5
    ],
    [
-    "flode",
+    "madlavningsflode",
     100
    ],
    [
@@ -20582,15 +21117,15 @@
     50
    ],
    [
-    "nodder",
-    50
+    "mandelmel",
+    30
    ],
    [
     "salt",
-    43
+    13
    ],
    [
-    "hvidkaal",
+    "spidskaal",
     0.2
    ],
    [
@@ -20610,7 +21145,11 @@
     0.25
    ],
    [
-    "krydderurter",
+    "saltmandler",
+    30
+   ],
+   [
+    "persille",
     1
    ],
    [
@@ -20620,6 +21159,10 @@
    [
     "olie",
     150
+   ],
+   [
+    "solsikkekerner",
+    20
    ]
   ],
   "steps": [
@@ -20662,11 +21205,11 @@
     3
    ],
    [
-    "bouillon",
+    "hoensebouillon",
     1
    ],
    [
-    "flode",
+    "madlavningsflode",
     250
    ],
    [
@@ -20682,11 +21225,11 @@
     1
    ],
    [
-    "krydderurter",
+    "persille",
     0.25
    ],
    [
-    "pasta",
+    "frisk_pasta",
     250
    ]
   ],
@@ -20723,7 +21266,7 @@
    ],
    [
     "olie",
-    35
+    15
    ],
    [
     "lime",
@@ -20734,7 +21277,7 @@
     30
    ],
    [
-    "honning",
+    "akaciehonning",
     7
    ],
    [
@@ -20750,7 +21293,7 @@
     1
    ],
    [
-    "peberfrugt",
+    "roed_peberfrugt",
     1
    ],
    [
@@ -20758,12 +21301,12 @@
     400
    ],
    [
-    "bouillon",
+    "hoensebouillon",
     1
    ],
    [
     "salt",
-    43
+    3
    ],
    [
     "peber",
@@ -20772,6 +21315,14 @@
    [
     "ris",
     320
+   ],
+   [
+    "chiliolie",
+    20
+   ],
+   [
+    "peanuts",
+    40
    ]
   ],
   "steps": [
@@ -20799,11 +21350,11 @@
   "emoji": "🐟",
   "hue": 46,
   "hero": [
-   "rejer"
+   "tigerrejer"
   ],
   "ingredients": [
    [
-    "rejer",
+    "tigerrejer",
     400
    ],
    [
@@ -20815,7 +21366,7 @@
     29
    ],
    [
-    "krydderurter",
+    "persille",
     0.2
    ],
    [
@@ -20883,7 +21434,7 @@
     145
    ],
    [
-    "yoghurt",
+    "graesk_yoghurt",
     250
    ],
    [
@@ -20891,11 +21442,11 @@
     2
    ],
    [
-    "tomater",
+    "cherrytomater",
     150
    ],
    [
-    "loeg",
+    "roedloeg",
     1
    ],
    [
@@ -20911,7 +21462,7 @@
     33
    ],
    [
-    "rasp",
+    "panko",
     75
    ],
    [
@@ -20939,12 +21490,12 @@
   "title": "Grillet tun med mangosalat",
   "blurb": "Kortgrillet tunbøf med frisk mango, sukkerærter, edamame og chili.",
   "minutes": 20,
-  "diet": "kod",
+  "diet": "fisk",
   "serves": 2,
-  "emoji": "🍖",
+  "emoji": "🐟",
   "hue": 47,
   "hero": [
-   "oksestrimler"
+   "tunbof"
   ],
   "ingredients": [
    [
@@ -20956,15 +21507,15 @@
     0.5
    ],
    [
-    "krydderurter",
+    "koriander",
     0.3
    ],
    [
-    "sukker",
+    "sukkeraerter",
     150
    ],
    [
-    "aerter",
+    "edamame",
     150
    ],
    [
@@ -20980,7 +21531,7 @@
     2
    ],
    [
-    "oksestrimler",
+    "tunbof",
     200
    ],
    [
@@ -21028,7 +21579,7 @@
     6
    ],
    [
-    "sukker",
+    "brun_farin",
     32
    ],
    [
@@ -21040,8 +21591,8 @@
     3.38
    ],
    [
-    "chili",
-    3
+    "cayennepeber",
+    3.38
    ],
    [
     "olie",
@@ -21052,7 +21603,7 @@
     250
    ],
    [
-    "krydderurter",
+    "persille",
     1
    ],
    [
@@ -21068,23 +21619,23 @@
     1
    ],
    [
-    "tomater",
+    "cherrytomater",
     250
    ],
    [
-    "aerter",
+    "edamame",
     200
    ],
    [
-    "loeg",
-    0.8
+    "syltede_roedloeg",
+    80
    ],
    [
     "spinat",
     40
    ],
    [
-    "hvidkaal",
+    "roed_spidskaal",
     0.5
    ]
   ],
@@ -21121,7 +21672,7 @@
    ],
    [
     "loeg",
-    1.6
+    1
    ],
    [
     "hvidloeg",
@@ -21150,6 +21701,10 @@
    [
     "peber",
     1
+   ],
+   [
+    "purlog",
+    0.6
    ]
   ],
   "steps": [

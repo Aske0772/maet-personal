@@ -3,7 +3,7 @@ import { DishArt } from './ui.jsx';
 import { X, Heart, Minus, Plus, Clock, Tag, Check } from './icons.jsx';
 import { DIET_LABEL } from './SwipeView.jsx';
 import { priceDish, isExact, coverage } from '../lib/pricing.js';
-import { kr, krSmall, qty, capitalize, sourceParts } from '../lib/format.js';
+import { kr, krSmall, qty, capitalize, sourceParts, freeQty } from '../lib/format.js';
 import { layoutWeek, DAY_SHORT, DAY_NAMES } from '../lib/week.js';
 
 // Order of ingredient groups in the dish view (keys from server CATEGORIES).
@@ -152,6 +152,21 @@ export function DishDetail({ data, recipe, item, mode, prefs, plan, week = {}, s
                 </ul>
               </section>
             ))}
+            {(recipe.extra ?? []).length > 0 && (
+              <section className="ing-group" aria-label="Uden pris">
+                <h3 className="ing-group-title">Uden pris</h3>
+                <p className="ing-group-hint">Står i opskriften, men vi har ingen pris på dem endnu. Kommer med på indkøbslisten.</p>
+                <ul className="ing-boxes">
+                  {recipe.extra.map((x) => (
+                    <li key={x.name} className="ing-box">
+                      <span className="box-name">{capitalize(x.name)}</span>
+                      <span className="box-qty">{freeQty(x.amount == null ? null : (x.amount * people * days) / recipe.serves, x.unit)}</span>
+                      <span className="box-note">Uden pris</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
             {stapleLines.length > 0 && (
               <section className="ing-group" aria-label="Basisvarer">
                 <h3 className="ing-group-title">Basisvarer</h3>

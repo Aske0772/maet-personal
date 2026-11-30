@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Check, Share, Undo } from './icons.jsx';
 import { Qty } from './Qty.jsx';
 import { isExact } from '../lib/pricing.js';
-import { kr, packSize, productSize, capitalize, sourceParts, updatedLabel, qty } from '../lib/format.js';
+import { kr, packSize, productSize, capitalize, sourceParts, updatedLabel, qty, freeQty } from '../lib/format.js';
 import { AddItem } from './AddItem.jsx';
 
 export function ListView({ data, list, checked, stores, countOf, onCheck, onStep, onStepProduct, onBackHome }) {
@@ -31,11 +31,12 @@ export function ListView({ data, list, checked, stores, countOf, onCheck, onStep
   const product = (i) => `${i.source.packs} × ${pack(i)}`;
   const nameOf = (i) => (i.extra ? i.extra.title : capitalize(i.ing.name));
 
+  const unpriced = list.unpriced ?? [];
   const share = async () => {
     const text = list.groups.map((g) => {
       const name = g.key === 'other' ? 'Øvrige varer' : storesById[g.key]?.name;
       return `${name}\n${g.items.map((i) => `• ${nameOf(i)}: ${product(i)}`).join('\n')}`;
-    }).join('\n\n');
+    }).concat(unpriced.length ? [`Uden pris\n${unpriced.map((u) => `• ${[capitalize(u.name), freeQty(u.amount, u.unit)].filter(Boolean).join(': ')}`).join('\n')}`] : []).join('\n\n');
     try {
       if (navigator.share) await navigator.share({ title: 'Indkøbsliste', text });
       else {
@@ -48,8 +49,8 @@ export function ListView({ data, list, checked, stores, countOf, onCheck, onStep
     }
   };
 
-  const empty = list.groups.length === 0;
-  const items = list.groups.flatMap((g) => g.items);
+  const empty = list.groups.length === 0 && unpriced.length === 0;
+  const items = [...list.groups.flatMap((g) => g.items), ...unpriced];
   const done = items.filter((i) => checked.includes(i.id)).length;
 
   return (
@@ -128,6 +129,33 @@ export function ListView({ data, list, checked, stores, countOf, onCheck, onStep
           </section>
         );
       })}
+
+      {unpriced.length > 0 && (
+        <section className="shop-group" aria-label="Uden pris">
+          <h2 className="shop-group-title"><span>Uden pris</span></h2>
+          <p className="shop-group-hint">Står i opskriften, men vi har ingen pris på dem endnu. De tæller ikke med i beløbet.</p>
+          <ul className="shop-items">
+            {unpriced.map((u) => {
+              const on = checked.includes(u.id);
+              return (
+                <li key={u.id} className={`shop-item ${on ? 'is-done' : ''}`}>
+                  <button
+                    type="button" className="shop-check" aria-pressed={on}
+                    aria-label={`${u.name} ${on ? 'købt' : 'ikke købt'}`}
+                    onClick={() => onCheck(u.id)}
+                  >
+                    {on && <Check size={15} />}
+                  </button>
+                  <span className="shop-text">
+                    <span className="shop-name">{capitalize(u.name)}</span>
+                    <span className="shop-product">{[freeQty(u.amount, u.unit), u.dishes.join(', ')].filter(Boolean).join(' · ')}</span>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
 
       {list.home.length > 0 && (
         <section className="shop-group" aria-label="Har hjemme">

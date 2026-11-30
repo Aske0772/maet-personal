@@ -1,5 +1,6 @@
 const kr0 = new Intl.NumberFormat('da-DK', { maximumFractionDigits: 0 });
 const num1 = new Intl.NumberFormat('da-DK', { maximumFractionDigits: 1 });
+const num2 = new Intl.NumberFormat('da-DK', { maximumFractionDigits: 2 });
 
 export const kr = (n) => `${kr0.format(Math.round(n))} kr`;
 
@@ -28,6 +29,13 @@ export function qty(need, ing) {
   const n = Math.ceil(need * 2 - 1e-9) / 2;
   const label = ing.label ?? 'stk';
   return `${num1.format(n)} ${label}`;
+}
+
+// A recipe line we have no ingredient for, as the recipe writes it: "½ l karrysauce".
+export function freeQty(amount, unit) {
+  if (amount == null) return '';
+  const n = amount >= 10 ? Math.round(amount) : Math.round(amount * 4) / 4;
+  return [num2.format(n), unit].filter(Boolean).join(' ');
 }
 
 // A partly covered ingredient: "500 g af 600 g kartofler".
