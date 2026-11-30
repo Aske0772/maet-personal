@@ -10,12 +10,14 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { rawRecipes } from '../src/raw-recipes.js';
 import { parseIngredient } from '../src/parse-ingredient.js';
 import { INGREDIENTS } from '../src/ingredients.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const DATA = join(here, '..', 'data');
-const raw = JSON.parse(readFileSync(join(DATA, 'recipes-raw.json'), 'utf8')).recipes;
+// Main courses and tilbehør (src/raw-recipes.js).
+const raw = rawRecipes();
 const textFile = join(DATA, 'recipe-text.json');
 const texts = existsSync(textFile) ? JSON.parse(readFileSync(textFile, 'utf8')) : {};
 const reportOnly = process.argv.includes('--report');
@@ -109,7 +111,8 @@ for (const r of raw) {
   const { ingredients, extra } = mapRecipe(r);
   if (!r.serves && !texts[r.id]?.serves) { report.noServes++; continue; }
   for (const x of extra) report.missing.set(x.name, [...(report.missing.get(x.name) ?? []), r.id]);
-  if (ingredients.filter(([id]) => !INGREDIENTS[id].staple).length < 2) continue;
+  // A main course needs two things to buy; a side can be one (lynstegt spidskål).
+  if (ingredients.filter(([id]) => !INGREDIENTS[id].staple).length < (r.course === 'side' ? 1 : 2)) continue;
   report.ok.push(r.id);
   const text = texts[r.id];
   if (!text) { report.noText++; continue; }
@@ -120,7 +123,10 @@ for (const r of raw) {
     blurb: text.blurb,
     minutes: text.minutes ?? r.minutes ?? 40,
     diet, serves: text.serves ?? r.serves, emoji: EMOJI[diet], hue: hueOf(colors[r.id]?.color ?? r.color),
-    hero: text.hero ?? heroesOf(ingredients),
+    // Tilbehør is never in the deck, so it has no hero ingredient to be on offer.
+    hero: r.course === 'side' ? [] : text.hero ?? heroesOf(ingredients),
+    // 'side': tilbehør, added to a main course. kind: kartofler, salat, korn, groent, dip or brod.
+    ...(r.course === 'side' ? { course: 'side', kind: text.kind } : {}),
     ingredients,
     // Lines we have no ingredient for: shown as written, never priced.
     ...(extra.length ? { extra } : {}),

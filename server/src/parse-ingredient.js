@@ -71,6 +71,9 @@ export function splitLine(raw) {
   if (!unit && /blade?(?![a-zæøå])/.test(name.split(/,| - /)[0])) unit = ['kvist', 1];
   // "200 g. kyllingebryst, i strimler" → name stops at the first comma; "af"/"à" fillers go.
   const parts = name.split(/,| - | – /);
+  // "200 g blandede, tørrede frugter og nødder": the comma sits between two adjectives,
+  // so the name goes on to the noun.
+  if (parts.length > 1 && /^(blandede|hakkede|tørrede|friske|kogte|revne|frosne|små|store)$/.test(parts[0].trim())) parts.splice(0, 2, `${parts[0].trim()} ${parts[1].trim()}`);
   name = parts[0].replace(/^(af|à|a)\s+/, '').replace(/\s+/g, ' ').trim();
   // What the recipe says about the thing besides its name: "(grøntsagsbouillon)",
   // ", fx penne". An alternative ("(eller madlavningsfløde)") is not the thing.
@@ -129,7 +132,7 @@ function fromBase(ing, value, kind) {
 }
 
 // Water is free; a section heading ("Mornaysauce", "Til servering:") is not an ingredient.
-const FREE = /^(koldt |kogende |varmt |lunkent |is)?vand$|^isterninger$|^kolde?$|pastavand|kogevand/;
+const FREE = /^((koldt|kogende|varmt|lunkent|stuetempereret|tempereret|håndvarmt|is) )?vand$|^isterninger$|^kolde?$|pastavand|kogevand/;
 
 // One line → { id, qty, optional }, or { free } for something we have no ingredient
 // for (it stays in the dish and on the shopping list, without a price), or { skip }
@@ -154,7 +157,9 @@ export function parseIngredient(raw) {
   if (BY_UNIT[id]?.spoon && kind === 'ml') id = BY_UNIT[id].spoon;
   // "1 kylling" is a whole bird, "500 g kylling" is chicken meat.
   if (BY_UNIT[id]?.whole && (kind == null || kind === 'stk')) id = BY_UNIT[id].whole;
-  if (BY_UNIT[id]?.fresh && ['kvist', 'bundt', 'haandfuld'].includes(kind)) id = BY_UNIT[id].fresh;
+  // "2 spsk timian (friske blade)": the recipe itself says fresh.
+  const saysFresh = parsed.more.some((t) => /(^|[^a-zæøå])friske?([^a-zæøå]|$)/.test(t));
+  if (BY_UNIT[id]?.fresh && (['kvist', 'bundt', 'haandfuld'].includes(kind) || saysFresh)) id = BY_UNIT[id].fresh;
   const free = { free: { name: parsed.name, amount: parsed.amount, unit: parsed.unitWord }, optional: parsed.optional };
   if (!id) return parsed.amount == null ? { skip: true, heading: parsed.name } : free;
   const ing = INGREDIENTS[id];

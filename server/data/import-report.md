@@ -1,11 +1,11 @@
 # Opskriftsimport – rapport
 
-- Importeret: 275 opskrifter
-- Retter med mindst to varer: **275**
-- Heraf med egne trin (i appen): **275**
+- Importeret: 315 opskrifter
+- Retter med mindst to varer: **315**
+- Heraf med egne trin (i appen): **315**
 - Uden portioner (sprunget over): 0
 
-- Forskellige varer i brug: **337**
+- Forskellige varer i brug: **351**
 
 ## Linjer uden en vare i kataloget (7)
 

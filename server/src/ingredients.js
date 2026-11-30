@@ -862,6 +862,22 @@ Object.assign(INGREDIENTS, {
   laurbaer: spice('laurbærblade', 'laurbær', { normal: [5, 10], convert: { density: 0.2, stk: 0.2, kvist: 0.2 } }),
   loegpulver: spice('løgpulver', 'løgpulver|løg ?granulat'),
   hvidlogspulver: spice('hvidløgspulver', 'hvidløgspulver|hvidløg ?granulat|hvidløg,? pulver'),
+  // Tilbehør
+  sherry: item('sherry', 'drikke', 'ml', [750, 70], 'sherry', 'eddike', { maxAmount: 1000 }),
+  sherryeddike: item('sherryeddike', 'basis', 'ml', [250, 25], 'sherryeddike|sherry ?eddike|vinagre de jerez', null, { staple: true }),
+  majskolber: item('majskolber', 'gront', 'stk', [2, 15], 'majskolbe', 'mini|baby|frost|frossen|chips|popcorn', { gPerStk: 250 }),
+  roedkaal: item('rødkål', 'gront', 'stk', [1, 15], '(?<![a-zæøå])rødkål(shoved)?(?![a-zæøå]*(salat|glas|syltet|færdig))', 'syltet|glas|færdig|salat|stuvet|frost|spidskål', { gPerStk: 1000 }),
+  rodfrugter: item('rodfrugter', 'gront', 'g', [1000, 20], 'rodfrugt', 'chips|mos|suppe|frost|frossen|tærte|fritter|hasselback', { minAmount: 400 }),
+  rosiner: item('rosiner', 'kolonial', 'g', [250, 15], 'rosin', 'chokolade|bolle|brød|kage|müsli|granola|rom'),
+  tranebaer: item('tørrede tranebær', 'kolonial', 'g', [150, 18], 'tranebær', 'juice|saft|sauce|gele|chokolade|müsli|granola|bar(?![a-zæøå])|frost|frossen|frisk'),
+  abrikoser: item('tørrede abrikoser', 'kolonial', 'g', [200, 25], 'abrikos', 'marmelade|syltetøj|juice|nektar|dåse|kage|yoghurt'),
+  svesker: item('svesker', 'kolonial', 'g', [250, 22], 'sveske', 'grød|mos|kage|juice'),
+  frugt_noedder: item('frugt- og nøddemix', 'kolonial', 'g', [200, 25], 'frugt.{0,6}(og|&).{0,6}nød|studenterhavre|trail ?mix|nøddemix med frugt', 'chokolade|bar(?![a-zæøå])'),
+  grillede_peberfrugter: item('grillede peberfrugter', 'kolonial', 'g', [280, 18], 'grillede peberfrugt|peberfrugt.{0,12}grillede|peberfrugter i olie', 'pesto|dip|hummus|ost', { convert: { density: 0.8 } }),
+  sirup: item('sirup', 'basis', 'g', [500, 15], '(mørk|lys) sirup|(?<![a-zæøå])sirup(?![a-zæøå])', 'ahorn|agave|dadel|kaffe|is(?![a-zæøå])|pandekage|squash|saft', { staple: true, convert: { density: 1.4 } }),
+  brondkarse: herb('brøndkarse', 'brøndkarse|(?<![a-zæøå])karse', { normal: [1, 12] }),
+  oelandshvedemel: item('ølandshvedemel', 'basis', 'g', [1000, 25], 'ølandshvede|øland', null, { staple: true, convert: { density: 0.55 } }),
+  nigellafroe: spice('nigellafrø', 'nigella|sortkommen'),
   krydderiblanding: spice('italiensk krydderiblanding', 'italiensk krydderi|italian (spice|seasoning)|krydderiblanding.{0,10}itali')
 });
 
@@ -896,6 +912,6 @@ export const VARIANTS = {
   svampe: ['champignon'],
   // "salat" is weighed, the heads are counted: the kind is used for the recipe line only.
   salat: ['icebergsalat', 'hjertesalat', 'romainesalat', 'kroelsalat', 'rucola'],
-  krydderurter: ['persille', 'bredbladet_persille', 'dild', 'purlog', 'basilikum', 'koriander', 'mynte', 'frisk_timian', 'timian']
+  krydderurter: ['persille', 'bredbladet_persille', 'dild', 'purlog', 'basilikum', 'koriander', 'mynte', 'frisk_timian', 'timian', 'brondkarse']
 };
 for (const [id, kinds] of Object.entries(VARIANTS)) INGREDIENTS[id].variants = kinds;

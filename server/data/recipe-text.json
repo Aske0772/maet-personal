@@ -2741,5 +2741,509 @@
    "Pisk æggeblommer og parmesan sammen.",
    "Vend den varme pasta med skinke og æggemassen væk fra varmen, så det bliver cremet. Smag til med peber."
   ]
+ },
+ "arla-kartoffelsalat": {
+  "kind": "kartofler",
+  "title": "Kartoffelsalat",
+  "blurb": "Klassisk kold kartoffelsalat med creme fraiche, krydderurter og sød sennep.",
+  "steps": [
+   "Rør creme fraiche med persille, purløg, revet skalotteløg, sennep, citronsaft, salt og peber. Smag til.",
+   "Skær de kolde kartofler i skiver, vend dem i dressingen, og lad salaten trække ca. ½ time.",
+   "Server kartoffelsalaten pyntet med lidt friske krydderurter, fx brøndkarse."
+  ]
+ },
+ "madensverden-lun-kartoffelsalat": {
+  "kind": "kartofler",
+  "title": "Lun kartoffelsalat",
+  "blurb": "Ovnstegte, krydrede kartofler vendt med salat, tomat og en syrlig dressing.",
+  "steps": [
+   "Halver kartoflerne og kom dem i en skål. Vend dem med et skvæt olivenolie, paprika, oregano, løgpulver, hvidløgspulver og flagesalt.",
+   "Fordel kartoflerne på en bageplade og steg dem ca. 20 min ved 200 °C (varmluft), til de er sprøde.",
+   "Skyl salaten og fordel den på et fad. Skær rødløg i tynde ringe og tomaterne i halve.",
+   "Pisk olivenolie, sherryeddike, citronsaft, sennep, sukker, salt og peber sammen til en dressing.",
+   "Fordel de lune kartofler, rødløg, tomater og persille over salaten, hæld dressingen over, og server med det samme."
+  ]
+ },
+ "arla-hasselback-kartofler": {
+  "kind": "kartofler",
+  "serves": 6,
+  "title": "Hasselbackkartofler",
+  "blurb": "Kartofler skåret tæt som en vifte og bagt sprøde med smør og salt.",
+  "steps": [
+   "Skær tætte snit i kartoflerne, næsten helt igennem. Læg en grydeske på hver side, så kniven stopper i tide.",
+   "Læg kartoflerne i en smurt bradepande, pensl dem med det smeltede smør, og drys med groft salt.",
+   "Steg kartoflerne midt i ovnen ved 225 °C i ca. 1 time, til de er gyldne og møre."
+  ]
+ },
+ "madensverden-ovnkartofler-med-rosmarin": {
+  "kind": "kartofler",
+  "title": "Ovnkartofler med rosmarin",
+  "blurb": "Små kartofler bagt sprøde i ovnen med olivenolie, rosmarin og salt.",
+  "steps": [
+   "Skyl kartoflerne og halver de største. Kom dem i en skål og vend dem med olivenolie.",
+   "Hak rosmarinen groft og vend den i kartoflerne med salt.",
+   "Fordel kartoflerne i et ovnfast fad og bag dem ca. 30 min ved 200 °C (varmluft), til de er gyldne og møre. Vend dem en gang undervejs."
+  ]
+ },
+ "arla-ovnbagte-kartoffelbade": {
+  "kind": "kartofler",
+  "title": "Ovnbagte kartoffelbåde med hvidløgsdip",
+  "blurb": "Sprøde kartoffelbåde fra ovnen med en hurtig dip af creme fraiche og hvidløg.",
+  "steps": [
+   "Skær kartoflerne i både og vend dem med olien i en skål.",
+   "Bag bådene midt i ovnen ved 225 °C (varmluft) i ca. ½ time. Vend dem en gang undervejs.",
+   "Drys kartoffelbådene med flagesalt.",
+   "Rør creme fraiche med de knuste hvidløg, groft salt og peber, og server dippen til kartoflerne."
+  ]
+ },
+ "valdemarsro-kartoffelmos": {
+  "kind": "kartofler",
+  "minutes": 30,
+  "title": "Kartoffelmos",
+  "blurb": "Cremet kartoffelmos med smør, mælk og et strejf af muskat.",
+  "steps": [
+   "Kog de skrællede kartofler møre i letsaltet vand. Hæld vandet fra.",
+   "Lun mælken imens.",
+   "Mos kartoflerne med smørret, og pisk den lune mælk i lidt ad gangen, til mosen er cremet.",
+   "Smag til med revet muskatnød, salt og peber."
+  ]
+ },
+ "arla-pommes-frites-i-airfryer": {
+  "kind": "kartofler",
+  "minutes": 60,
+  "title": "Pommes frites i airfryer",
+  "blurb": "Hjemmelavede pommes frites med tørrede krydderurter, sprøde fra airfryeren.",
+  "steps": [
+   "Skær kartoflerne i stave og læg dem i koldt vand i ca. 30 min. Hæld vandet fra og dup dem tørre.",
+   "Bland salt, hvidløgspulver, oregano, timian, basilikum, paprika og cayennepeber.",
+   "Vend kartoffelstavene med olien og krydderiblandingen i en skål.",
+   "Bag pommes fritterne i airfryeren ved 180 °C i ca. 25 min. Ryst kurven et par gange undervejs."
+  ]
+ },
+ "mummum-soede-kartofler-i-ovn": {
+  "kind": "kartofler",
+  "title": "Søde kartofler i ovn",
+  "blurb": "Søde kartofler bagt i ovnen med hvidløg og olie, til de er gyldne.",
+  "steps": [
+   "Tænd ovnen på 200 °C (varmluft).",
+   "Skær de søde kartofler i både eller tern og læg dem på en bageplade.",
+   "Pres hvidløget og bland det med olie, salt og peber. Hæld det over kartoflerne og vend dem godt.",
+   "Bag kartoflerne i 20-25 min, til de er gyldne. Vend dem en gang undervejs."
+  ]
+ },
+ "arla-sode-kartoffelfritter-i-airfryer": {
+  "kind": "kartofler",
+  "title": "Søde kartoffelfritter i airfryer",
+  "blurb": "Sprøde fritter af søde kartofler med hvidløg og chili.",
+  "steps": [
+   "Skær de søde kartofler i stave.",
+   "Bland salt, hvidløgspulver, chiliflager og majsstivelse.",
+   "Vend kartoffelstavene med olien og krydderiblandingen i en skål.",
+   "Bag fritterne i airfryeren ved 200 °C i ca. 15 min. Ryst kurven et par gange undervejs."
+  ]
+ },
+ "arla-gron-salat": {
+  "kind": "salat",
+  "title": "Grøn salat med basilikumvinaigrette",
+  "blurb": "Babysalat og rucola med rødløg, ristede pinjekerner og en frisk basilikumvinaigrette.",
+  "steps": [
+   "Blend eller hak olivenolie, eddike, hvidløg, honning, salt, peber, citronsaft og basilikum til en vinaigrette. Smag til.",
+   "Vend salatbladene og rucolaen med rødløgsringe, ristede pinjekerner og vinaigretten lige før servering."
+  ]
+ },
+ "arla-agurkesalat": {
+  "kind": "salat",
+  "serves": 4,
+  "title": "Agurkesalat",
+  "blurb": "Klassisk sursød agurkesalat med eddike, sukker og peber.",
+  "steps": [
+   "Vend de tynde agurkeskiver med salt og lad dem trække i ca. 5 min.",
+   "Drys sukker over, og hæld eddike, peber og peberkorn ved.",
+   "Vend salaten og lad den trække ca. 10 min mere.",
+   "Smag til og server."
+  ]
+ },
+ "valdemarsro-asiatisk-agurkesalat": {
+  "kind": "salat",
+  "tags": [
+   "asiatisk"
+  ],
+  "title": "Asiatisk agurkesalat",
+  "blurb": "Sprød agurk i soja, riseddike, sesam og chili med frisk koriander.",
+  "steps": [
+   "Skær agurkerne i tynde skiver eller stykker og kom dem i en skål.",
+   "Drys med salt, vend og lad dem trække i ca. 10 min. Hæld væden fra.",
+   "Rør hvidløg, soja, riseddike, limesaft og -skal, sukker, sesamolie, ingefær og chiliflager sammen, og vend det med agurken. Drys med ristede sesamfrø og koriander lige inden servering."
+  ]
+ },
+ "madensverden-coleslaw": {
+  "kind": "salat",
+  "tags": [
+   "amerikansk"
+  ],
+  "title": "Coleslaw",
+  "blurb": "Cremet coleslaw af hvidkål og gulerødder i en dressing af mayonnaise og creme fraiche.",
+  "steps": [
+   "Snit hvidkålen fint og riv gulerødderne groft. Kom begge dele i en skål.",
+   "Vend grøntsagerne med citronsaft, æbleeddike og sukker.",
+   "Rør creme fraiche, mayonnaise, sukker, salt og peber sammen i en anden skål, og smag til.",
+   "Vend dressingen i grøntsagerne og lad salaten trække lidt i køleskabet før servering."
+  ]
+ },
+ "arla-gulerodssalat": {
+  "kind": "salat",
+  "title": "Gulerodssalat med æble og rosiner",
+  "blurb": "Revne gulerødder med æble, rosiner og persille i appelsindressing.",
+  "steps": [
+   "Pisk appelsinsaft med salt og peber i en skål.",
+   "Vend æble, gulerødder, rosiner og halvdelen af persillen i dressingen.",
+   "Server salaten drysset med resten af persillen."
+  ]
+ },
+ "arla-broccolisalat": {
+  "kind": "salat",
+  "title": "Broccolisalat med bacon",
+  "blurb": "Sprød broccoli med æble, rødløg og tranebær i sennepsdressing med sprød bacon.",
+  "steps": [
+   "Steg bacontern sprøde og gyldne på en pande ved middel til høj varme i ca. 2 min. Lad dem dryppe af på køkkenrulle.",
+   "Rør fraiche med sennep, citronsaft, salt og peber til en dressing.",
+   "Skær broccolien i små buketter og vend den med æble, rødløg og dressingen.",
+   "Drys bacon og tranebær over salaten."
+  ]
+ },
+ "mummum-salat-med-agurk-og-tomat": {
+  "kind": "salat",
+  "tags": [
+   "italiensk"
+  ],
+  "title": "Tomatsalat med agurk og mozzarella",
+  "blurb": "Tomat, agurk og mozzarella med basilikum, ristede pinjekerner og balsamicoglace.",
+  "steps": [
+   "Kom balsamicoen i en lille gryde og lad den simre ved middel varme i ca. 10 min, til den er kogt ind og tyk. Lad den køle af.",
+   "Rist pinjekernerne gyldne på en tør pande.",
+   "Skær tomaterne og agurken i stykker og rødløget i tynde ringe, og vend det sammen.",
+   "Fordel grøntsagerne på et fad, og riv mozzarellaen i stykker over. Dryp med olivenolie.",
+   "Drys basilikum og pinjekerner over, krydr med salt og peber, og dryp balsamicoen over før servering."
+  ]
+ },
+ "madensverden-roedkaalssalat": {
+  "kind": "salat",
+  "title": "Rødkålssalat med æble og granatæble",
+  "blurb": "Fintsnittet rødkål med æble, granatæble og tranebær i appelsin-honningdressing.",
+  "steps": [
+   "Snit rødkålen meget fint, vend den med æbleeddike, salt og peber i en skål, og lad den trække ca. 15 min.",
+   "Skær æblet i tynde både og tag kernerne ud af granatæblet.",
+   "Kom æble, granatæblekerner og tranebær til kålen.",
+   "Rør æbleeddike, olivenolie, appelsinsaft, honning, salt og peber til en dressing. Smag til.",
+   "Hæld dressingen over salaten og vend den godt."
+  ]
+ },
+ "madensverden-raakostsalat-spidskaal": {
+  "kind": "salat",
+  "title": "Råkostsalat med spidskål og gulerødder",
+  "blurb": "Sprød spidskål og revne gulerødder med tranebær og citron.",
+  "steps": [
+   "Snit spidskålen fint og læg den i en skål.",
+   "Riv gulerødderne groft over.",
+   "Drys tranebær over til sidst, og hæld citronsaften ved.",
+   "Vend salaten og server."
+  ]
+ },
+ "madensverden-basmati-ris": {
+  "kind": "korn",
+  "minutes": 30,
+  "tags": [
+   "indisk"
+  ],
+  "title": "Basmatiris med karry og broccoli",
+  "blurb": "Basmatiris kogt i bouillon med karry, peberfrugt og broccoli.",
+  "steps": [
+   "Hak rødløg og hvidløg, og skær peberfrugten i tern.",
+   "Svits løg, hvidløg og peberfrugt i en gryde med karry og spidskommen et par minutter.",
+   "Skyl risene, kom dem i gryden med den varme bouillon, salt og peber, og bring det i kog.",
+   "Lad risene koge ved svag varme i ca. 12 min, til de er møre.",
+   "Damp broccolibuketterne imens.",
+   "Hak persillen.",
+   "Vend broccoli og persille i risene til sidst, smag til med salt og peber, og server."
+  ]
+ },
+ "madensverden-loese-ris": {
+  "kind": "korn",
+  "title": "Løse ris med ærter og peberfrugt",
+  "blurb": "Løse ris vendt med svitsede forårsløg, peberfrugt, ærter og persille.",
+  "steps": [
+   "Kog risene efter anvisningen på posen med lidt salt, og lad dem trække.",
+   "Skær forårsløg i ringe og peberfrugten i tern.",
+   "Svits forårsløg og peberfrugt ved middel varme i en gryde et par minutter, og tilsæt ærterne.",
+   "Vend de kogte ris og den hakkede persille i grøntsagerne.",
+   "Smag til med citronsaft, salt og peber."
+  ]
+ },
+ "arla-rissalat": {
+  "kind": "korn",
+  "serves": 10,
+  "tags": [
+   "indisk"
+  ],
+  "title": "Rissalat med frugt og karry",
+  "blurb": "Kold rissalat med peberfrugt, tørret frugt, mangochutney og garam masala.",
+  "steps": [
+   "Kog risblandingen efter anvisningen på posen. Lad risene køle af.",
+   "Vend peberfrugterne, rødløg, bladselleri, tørret frugt, nødder og ananas i risene.",
+   "Rør mangochutney, græsk yoghurt og garam masala sammen, vend det i salaten, og smag til. Lad salaten trække ca. ½ time."
+  ]
+ },
+ "arla-bulgursalat": {
+  "kind": "korn",
+  "tags": [
+   "mellemøstlig"
+  ],
+  "title": "Bulgursalat med edamame og mandler",
+  "blurb": "Bulgur med krydderurter, cherrytomater, edamame, grillet peberfrugt og saltede mandler.",
+  "steps": [
+   "Kog bulguren efter anvisningen på posen og lad den dryppe af.",
+   "Pisk olivenolie, æblecidereddike, hvidløg, salt og peber sammen.",
+   "Vend den lune bulgur i dressingen i en skål.",
+   "Tilsæt krydderurter, cherrytomater, edamamebønner, grillet peberfrugt, agurk og rødløg. Smag til med citron, og drys de saltede mandler over.",
+   "Rør fraiche med salt og peber, og server den til salaten."
+  ]
+ },
+ "madensverden-couscous-salat": {
+  "kind": "korn",
+  "tags": [
+   "mellemøstlig"
+  ],
+  "title": "Couscoussalat",
+  "blurb": "Couscous med tomat, peberfrugt, agurk, forårsløg og persille.",
+  "steps": [
+   "Bring vandet i kog med lidt salt i en gryde.",
+   "Rør couscousen i, læg låg på, tag gryden af varmen, og lad den trække i ca. 5 min.",
+   "Rør couscousen løs med en gaffel og lidt olivenolie.",
+   "Skær tomater, peberfrugt og agurk i små tern.",
+   "Hak forårsløg og persille.",
+   "Vend det hele sammen i en skål med olivenolie og citronsaft, og smag til med salt."
+  ]
+ },
+ "arla-quinoasalat1": {
+  "kind": "korn",
+  "title": "Quinoasalat med søde kartofler og salatost",
+  "blurb": "Quinoa med bagte søde kartofler, grønkål, granatæble og salatost.",
+  "steps": [
+   "Skær de søde kartofler i tern, vend dem med olie, salt og peber, og bag dem midt i ovnen ved 225 °C i ca. 25 min.",
+   "Kog quinoaen efter anvisningen på posen.",
+   "Bland quinoa, de bagte kartofler, grønkål, persille, rødløg og granatæblekerner. Vend med rapsolie, citronsaft og -skal, smuldr salatosten over, og smag til."
+  ]
+ },
+ "madensverden-bagte-rodfrugter": {
+  "kind": "groent",
+  "title": "Bagte rodfrugter med honning og sennep",
+  "blurb": "Rodfrugter bagt i ovnen med en glasering af sennep, honning, balsamico og timian.",
+  "steps": [
+   "Tænd ovnen på 180 °C.",
+   "Skræl rodfrugterne og skær dem i stykker af nogenlunde samme størrelse. Kom dem i et ovnfast fad.",
+   "Rør sennep, honning, balsamico, olivenolie og citronsaft sammen.",
+   "Hæld blandingen over rodfrugterne med timian, salt og peber, og vend det hele godt. Fordel rodfrugterne jævnt i fadet.",
+   "Bag rodfrugterne i ca. 45 min, til de er møre. Vend dem efter 20-25 min.",
+   "Smag til med citronsaft, salt og peber inden servering."
+  ]
+ },
+ "madensverden-grillede-groentsager": {
+  "kind": "groent",
+  "tags": [
+   "middelhav"
+  ],
+  "title": "Stegte grøntsager med balsamico",
+  "blurb": "Champignon, peberfrugt, squash, aubergine og tomat stegt ved høj varme med balsamico og honning.",
+  "steps": [
+   "Varm en grillpande eller en stor pande op ved høj varme.",
+   "Steg champignonerne i olivenolie først, til de er gyldne.",
+   "Tilsæt løg og hvidløg og svits et par minutter.",
+   "Kom peberfrugt, squash, aubergine og tomater på, og steg det hele et par minutter mere. Vend undervejs.",
+   "Vend balsamico, honning, salt, peber og hakket persille i grøntsagerne inden servering. Server med citronbåde."
+  ]
+ },
+ "arla-butternut-squash-i-ovn": {
+  "kind": "groent",
+  "title": "Butternutsquash i ovn med kvark og rugbrød",
+  "blurb": "Bagte både af butternutsquash med spidskommen, sprøde rugbrødskrummer og kvark.",
+  "steps": [
+   "Pensl squashbådene med olivenolie og drys dem med spidskommen.",
+   "Fordel dem på en bageplade og bag dem midt i ovnen ved 200 °C i ca. 15 min. Giv dem 7-10 min under grillen øverst i ovnen, til de er gyldne.",
+   "Smuldr det ristede rugbrød groft.",
+   "Server squashen drysset med groft salt og rugbrødskrummer, med kvark og bredbladet persille."
+  ]
+ },
+ "arla-grillede-gronne-asparges": {
+  "kind": "groent",
+  "serves": 8,
+  "title": "Grillede grønne asparges med salatostcreme",
+  "blurb": "Grønne asparges grillet med bacon og serveret med en creme af salatost og græsk yoghurt.",
+  "steps": [
+   "Mos salatosten med græsk yoghurt og peber i en skål til en creme. Stil den koldt.",
+   "Knæk den træede ende af aspargesene.",
+   "Pisk rapsolie og sukker sammen og pensl aspargesene med det.",
+   "Grill bacon og asparges ved kraftig varme, aspargesene i ca. 3 min og baconen ca. 1 min på hver side.",
+   "Server aspargesene med baconen og ostecremen."
+  ]
+ },
+ "madensverden-opskrift-paa-honningglaserede-groentsager": {
+  "kind": "groent",
+  "title": "Honningglaserede grøntsager",
+  "blurb": "Gulerødder, grønne asparges og rødløg glaseret på panden med smør og honning.",
+  "steps": [
+   "Skræl gulerødderne og skær dem i stave.",
+   "Knæk den træede ende af aspargesene.",
+   "Skær rødløgene i tykke både.",
+   "Steg grøntsagerne i smør på en pande, og vend dem et par gange.",
+   "Tilsæt honningen og lad grøntsagerne glasere et par minutter.",
+   "Krydr med salt og peber og server."
+  ]
+ },
+ "madensverden-lynstegt-spidskaal": {
+  "kind": "groent",
+  "title": "Lynstegt spidskål",
+  "blurb": "Spidskål stegt kort ved god varme, så den bevarer sit bid.",
+  "steps": [
+   "Skyl spidskålen.",
+   "Skær den i kvarte på langs og derefter i grove strimler.",
+   "Varm rapsolien op på en pande ved god varme.",
+   "Kom kålen på og steg den kort, til den lige falder sammen. Vend den undervejs.",
+   "Krydr med salt til sidst og server."
+  ]
+ },
+ "madensverden-blomkaalsmos": {
+  "kind": "groent",
+  "title": "Blomkålsmos",
+  "blurb": "Blød blomkålsmos med smør og en dråbe æbleeddike.",
+  "steps": [
+   "Skær blomkålen groft i stykker.",
+   "Kog blomkålen mør i letsaltet vand i en gryde i 5-7 min.",
+   "Hæld vandet fra, og lad blomkålen dampe af.",
+   "Tilsæt æbleeddike, smør, salt og peber.",
+   "Mos eller blend blomkålen glat, og smag til med mere smør til sidst."
+  ]
+ },
+ "arla-grillede-majs-med-chilismor": {
+  "kind": "groent",
+  "tags": [
+   "mexicansk"
+  ],
+  "title": "Grillede majs med chilismør",
+  "blurb": "Majskolber grillet ved høj varme og serveret med lime-chilismør og salatost.",
+  "steps": [
+   "Rør det bløde smør med koriander, limeskal, limesaft, chili og groft salt.",
+   "Grill majskolberne ved høj varme, til de er gyldne hele vejen rundt. Server dem med chilismørret og den smuldrede salatost."
+  ]
+ },
+ "valdemarsro-tzatziki": {
+  "kind": "dip",
+  "tags": [
+   "græsk"
+  ],
+  "title": "Tzatziki",
+  "blurb": "Græsk yoghurt med revet agurk, hvidløg og olivenolie.",
+  "steps": [
+   "Halver agurkerne på langs og skrab kernerne ud med en teske.",
+   "Riv agurken groft, vend den med lidt salt, og lad den trække 5-10 min. Pres væden fra.",
+   "Rør yoghurt, agurk, presset hvidløg og olivenolie sammen, og smag til med salt og peber."
+  ]
+ },
+ "mummum-raita": {
+  "kind": "dip",
+  "tags": [
+   "indisk"
+  ],
+  "title": "Raita",
+  "blurb": "Indisk yoghurtdip med agurk, tomat, koriander og spidskommen.",
+  "steps": [
+   "Hak agurk, tomat, koriander og persille fint.",
+   "Bland det med den græske yoghurt, spidskommen og salt.",
+   "Smag til med salt."
+  ]
+ },
+ "madensverden-aioli-verdens-bedstehvidloegs-mayonnaise": {
+  "kind": "dip",
+  "tags": [
+   "middelhav"
+  ],
+  "title": "Aioli",
+  "blurb": "Hjemmerørt hvidløgsmayonnaise af æggeblommer og olivenolie.",
+  "steps": [
+   "Pisk æggeblommerne med sennep i en skål.",
+   "Pisk eddiken i.",
+   "Pres hvidløget og rør det i.",
+   "Pisk olivenolien i, først dråbe for dråbe og derefter i en tynd stråle, til aiolien er tyk og blank.",
+   "Smag til med salt og peber."
+  ]
+ },
+ "valdemarsro-hvidloegsflutes": {
+  "kind": "brod",
+  "minutes": 210,
+  "title": "Hvidløgsflutes",
+  "blurb": "Hjemmebagte flutes fyldt med hvidløg- og persillesmør.",
+  "steps": [
+   "Rør smørret med presset hvidløg og hakket persille til hvidløgssmør. Rul det til en pølse og læg det koldt.",
+   "Rør gæren ud i vandet, og tilsæt salt, honning og mel. Ælt dejen i ca. 10 min, til den er blød og smidig.",
+   "Lad dejen hæve tildækket i ca. 3 timer.",
+   "Del dejen i to, form den til flutes på et meldrysset bord, og skær snit i toppen.",
+   "Pensl med sammenpisket æg, og bag flutes ved 225 °C (varmluft) i 5-10 min. Skru ned på 200 °C og bag dem 7-8 min mere, til de er gyldne og sprøde.",
+   "Skær flutes i skiver uden at skære helt igennem, fyld snittene med hvidløgssmør, og varm dem 7-10 min ved 180 °C, til smørret er smeltet."
+  ]
+ },
+ "valdemarsro-naanbrod": {
+  "kind": "brod",
+  "minutes": 90,
+  "tags": [
+   "indisk"
+  ],
+  "title": "Naanbrød",
+  "blurb": "Bløde naanbrød med yoghurt, pensles med hvidløg- og koriandersmør.",
+  "steps": [
+   "Rør gæren ud i det lune vand og mælken. Tilsæt æg, yoghurt, olivenolie, salt, sukker og melet lidt ad gangen, og ælt en blød dej.",
+   "Lad dejen hæve tildækket ca. 1 time.",
+   "Del dejen i 8 stykker, rul dem ud til aflange brød, og læg dem på en bageplade. Lad dem hæve lidt igen.",
+   "Rør det smeltede smør med koriander og hvidløg. Pensl brødene, drys med nigellafrø, og bag dem ved 175 °C (varmluft) i ca. 20 min."
+  ]
+ },
+ "arla-brunede-kartofler-i-ovn": {
+  "kind": "kartofler",
+  "tags": [
+   "nordisk"
+  ],
+  "title": "Brunede kartofler i ovn",
+  "blurb": "Små kartofler brunet i ovnen med sirup og smør, uden at stå ved panden.",
+  "steps": [
+   "Kog kartoflerne under låg i vand med salt, ca. 20 min ved svag varme, til de er møre. Hæld vandet fra.",
+   "Fordel kartoflerne i et ovnfast fad. Smelt sirup og smør, hæld det over, og drys med groft salt.",
+   "Bag kartoflerne nederst i ovnen ved 175 °C (varmluft) i ca. 45 min. Vend dem et par gange.",
+   "Lad dem trække ca. 5 min, så glasuren sætter sig."
+  ]
+ },
+ "madensverden-groentsagsmos": {
+  "kind": "groent",
+  "title": "Grøntsagsmos med kartofler og kål",
+  "blurb": "Mos af kartofler, gulerødder, porre, broccoli og blomkål med smør.",
+  "steps": [
+   "Skræl kartofler og gulerødder, skær dem i stykker og kom dem i en gryde.",
+   "Skær broccoli og blomkål i buketter og porren i skiver, og kom det i gryden.",
+   "Hæld vand ved, så det lige dækker.",
+   "Kog grøntsagerne møre under låg ved svag varme i ca. 15 min.",
+   "Hæld vandet fra og lad grøntsagerne dampe af.",
+   "Mos grøntsagerne med smør, og smag til med salt og peber.",
+   "Vend hakket persille i lige inden servering."
+  ]
+ },
+ "arla-asiatisk-gulerodssalat": {
+  "kind": "salat",
+  "tags": [
+   "asiatisk"
+  ],
+  "title": "Asiatisk gulerodssalat",
+  "blurb": "Revne gulerødder i dressing af soja, riseddike, sesamolie og ingefær.",
+  "steps": [
+   "Skræl gulerødderne og riv dem groft eller skær dem i tynde strimler.",
+   "Rør riseddike, soja, sesamolie, ingefær og honning sammen.",
+   "Vend gulerødderne i dressingen og drys med ristede sesamfrø."
+  ]
  }
 }
