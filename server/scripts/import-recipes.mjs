@@ -8,6 +8,12 @@
 // step), and the steps are written anew in our own words (server/data/recipes.json).
 //
 //   node scripts/import-recipes.mjs [perSite=150] > data/recipes-raw.json
+//
+// Tilbehør (salads, potatoes, rice, bread, vegetables, dips) is read the same way,
+// in two steps: --sides-list prints every side-looking URL from the sitemaps (no
+// page is read), one is picked by hand into data/side-urls.json, and
+//   node scripts/import-recipes.mjs 0 --urls data/side-urls.json --course side > data/sides-raw.json
+// reads exactly those.
 
 import sharp from 'sharp';
 import { readFileSync } from 'node:fs';
@@ -17,6 +23,9 @@ const PER_SITE = Number(process.argv[2] ?? 150);
 // --urls <file>: re-read exactly these recipes ([{ site, url }]) instead of sampling sitemaps.
 const urlsArg = process.argv.indexOf('--urls');
 const ONLY = urlsArg > 0 ? JSON.parse(readFileSync(process.argv[urlsArg + 1], 'utf8')) : null;
+const SIDES_LIST = process.argv.includes('--sides-list');
+const courseArg = process.argv.indexOf('--course');
+const COURSE = courseArg > 0 ? process.argv[courseArg + 1] : 'main';
 const UA = 'Maet/0.1 (+https://github.com/Aske0772/maet-personal; opskriftsimport, personlig brug)';
 const GAP_MS = 1000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -36,6 +45,10 @@ const locs = (xml) => [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) 
 // Dinner-looking URLs, and what is clearly not a dinner.
 const DISH = /kylling|okse|svin|gris|kalv|lam|laks|torsk|fisk|rejer|tun|pasta|spaghetti|lasagne|frikadel|gryde|suppe|karry|curry|tacos|burrito|bolognese|risotto|wok|ovn|kartof|burger|pizza|chili|dahl|linse|kikært|boller-i|tærte|quiche|frittata|omelet|mørbrad|kotelet|medister|flæsk|bøf|boef|hakket|kød|koed|nudler|ris-|wrap|pita|fad|stroganoff|gullasch|biksemad|pølse|poelse|bacon|skinke|kalkun|and-|panden|sandwich|toast|stuvning|grøntsag|groentsag|vegetar|vegan|bønne|boenne|tofu|halloumi|feta|gratin|carbonara|pesto|ramen|teriyaki|tikka|tandoori|kebab/i;
 const NOT = /kage|dessert|is-|cookie|muffin|brød|broed|bolle(?!r-i)|smoothie|drink|cocktail|dressing|marinade|dip|sylte|syltet|marmelade|chutney|snack|tilbehoer|tilbehør|boganbefaling|anmeldelse|konkurrence|vin-|julegave|gaveide|rundstykke|scones|vafler|pandekage|grød|groed|morgenmad|brunch|krydderiblanding|bagning|smørrebrød|smoerrebroed|kiks|knækbrød|is$|sorbet|trifle|tiramisu|cheesecake|granola/i;
+
+// Side-looking URLs: what goes next to a main course – and not a main course itself.
+const SIDE = /salat|coleslaw|kartof|mos(?![a-z])|mos-|pure|puré|ris-|-ris|bulgur|couscous|quinoa|perlespelt|tzatziki|raita|aioli|rodfrugt|ovnbagt|ristede|grøntsag|groentsag|broccoli|blomkaal|blomkål|gulerød|guleroed|squash|bønner|boenner|hvidløgsbrød|hvidloegsbroed|naan|fladbrød|fladbroed|flutes|tilbehør|tilbehoer|rødkål|roedkaal|spidskål|spidskaal|tabouleh|ærter|aerter|asparges|rosenkål|rosenkaal|hasselback|fritter|pommes|bagekartof|ovnkartof|kartoffelbaade|kartoffelbåde|majs|edamame|agurk/i;
+const SIDE_NOT = /kylling|okse|svin|gris|kalv|lam-|lammekød|laks|torsk|fisk|rejer|tun-|tunsalat|bøf|boef|frikadel|pølse|poelse|skinke|kalkun|and-|hakket|kød|koed|suppe|gryde|lasagne|pizza|burger|wrap|tacos|bolognese|karry|curry|frittata|omelet|tærte|taerte|quiche|sandwich|toast|mørbrad|moerbrad|kotelet|medister|flæsk|flaesk|bacon|chorizo|hønse|hoense|æg-|aeg-|ægge|aegge|frugtsalat|kage|dessert|is-|smoothie|drink/i;
 
 const SITES = [
   { id: 'arla', name: 'Arla', sitemaps: ['https://www.arla.dk/sitemap.xml?type=Modules.Recipes.Business.SitemapUrlWriter.RecipeSitemapUrlWriter'] },
@@ -212,6 +225,8 @@ async function readRecipe(site, url) {
     id: `${site.id}-${new URL(url).pathname.split('/').filter(Boolean).pop()}`,
     site: site.id, siteName: site.name, url,
     title: text(r.name ?? ''),
+    // 'main' or 'side' (tilbehør, added to a main course; never in the deck).
+    course: COURSE,
     category: [].concat(ld?.recipeCategory ?? []).join(', '),
     minutes: minutesOf(r.totalTime) || (minutesOf(r.prepTime) + minutesOf(r.cookTime)) || null,
     serves: servingsOf(r.recipeYield),
@@ -221,6 +236,19 @@ async function readRecipe(site, url) {
     image: image?.url ?? null,
     color: image ? await colorOf(image.thumb) : null
   };
+}
+
+if (SIDES_LIST) {
+  for (const site of SITES) {
+    const urls = [];
+    for (const sm of site.sitemaps) {
+      try { urls.push(...locs(await (await get(sm, 'application/xml')).text())); } catch (e) { console.error(`  ${site.name}: ${e.message}`); }
+    }
+    const sides = urls.filter((u) => SIDE.test(u) && !SIDE_NOT.test(u) && !NOT.test(u.replace(/tilbeh(ø|oe)r/i, '')));
+    console.error(`${site.name}: ${urls.length} URL'er, ${sides.length} tilbehør-agtige`);
+    for (const url of sides) console.log(`SIDE ${site.id} ${url}`);
+  }
+  process.exit(0);
 }
 
 const out = [];
