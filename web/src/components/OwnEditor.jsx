@@ -1,3 +1,4 @@
+import { SearchField } from './SwipeRow.jsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { DishArt } from './ui.jsx';
 import { X, Minus, Plus } from './icons.jsx';
@@ -101,9 +102,9 @@ export function OwnEditor({ data, prefs, course = 'main', initial = null, inUse 
 
         <section className="ing-group" aria-label="Varer">
           <h3 className="ing-group-title">Varer</h3>
-          <input
-            type="search" className="own-search" placeholder="Søg fx agurk, græsk yoghurt, hvidløg" aria-label="Søg efter en vare"
-            enterKeyHint="search" autoComplete="off" value={query} onChange={(e) => setQuery(e.target.value)}
+          <SearchField
+            className="own-search" placeholder="Søg fx agurk, græsk yoghurt, hvidløg" aria-label="Søg efter en vare"
+            enterKeyHint="search" autoComplete="off" value={query} onChange={setQuery}
           />
           {words.length > 0 && (
             <ul className="own-hits">

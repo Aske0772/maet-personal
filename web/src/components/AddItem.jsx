@@ -1,3 +1,4 @@
+import { SearchField } from './SwipeRow.jsx';
 import { useMemo, useState } from 'react';
 import { fetchCatalog } from '../lib/api.js';
 import { krPrice, productSize, unitPrice, sourceParts } from '../lib/format.js';
@@ -66,10 +67,10 @@ export function AddItem({ stores, storesById, ingredients, countOf, onStep }) {
   return (
     <section className="add-item" aria-label="Tilføj vare">
       <h2 className="shop-group-title"><span>Tilføj vare</span></h2>
-      <input
-        type="search" className="add-search" placeholder="Søg fx kaffe, bleer, opvasketabs"
+      <SearchField
+        className="add-search" placeholder="Søg fx kaffe, bleer, opvasketabs"
         aria-label="Søg efter en vare i dine butikker" enterKeyHint="search" autoComplete="off"
-        value={query} onFocus={load} onChange={(e) => { setQuery(e.target.value); load(); }}
+        value={query} onFocus={load} onChange={(v) => { setQuery(v); load(); }}
       />
       <div className="add-cats" role="group" aria-label="Kategorier">
         {cats.map(([id, name]) => (
