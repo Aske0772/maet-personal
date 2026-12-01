@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { DishArt, preloadImages } from './ui.jsx';
-import { X, Plus, Undo, Store } from './icons.jsx';
+import { X, Plus, Undo, Store, Users } from './icons.jsx';
 import { heroOffers, portionPrice, suggestions, expandRecipe, isSide, recipeById } from '../lib/pricing.js';
 import { rankDeck } from '../lib/rank.js';
 import { krSmall, andList, partLabel } from '../lib/format.js';
@@ -12,7 +12,7 @@ const FILTERS = [
   { id: 'fisk', label: 'Fisk' },
   { id: 'vegetar', label: 'Vegetar' },
   { id: 'hurtig', label: 'Hurtig' },
-  { id: 'hjemme', label: 'Fra Hjemme' }
+  { id: 'hjemme', label: 'Råvarer til overs' }
 ];
 
 export const DIET_LABEL = { kod: 'Kød', fisk: 'Fisk', vegetar: 'Vegetar' };
@@ -22,13 +22,14 @@ export const DIET_LABEL = { kod: 'Kød', fisk: 'Fisk', vegetar: 'Vegetar' };
 // what it adds per portion is at most this share of its own portion price.
 export const REUSE_SHARE = 0.6;
 
-const passes = (filter, recipe, home) => {
+// "Råvarer til overs": dishes using Hjemme or what the week's dishes leave over.
+const passes = (filter, recipe, home, reuses) => {
   if (filter === 'hurtig') return recipe.minutes <= 30;
-  if (filter === 'hjemme') return home.length > 0;
+  if (filter === 'hjemme') return home.length > 0 || reuses;
   return filter === 'alle' || recipe.diet === filter;
 };
 
-export function SwipeView({ data, prefs, setPrefs, plan = [], seen, past, week = {}, budgetLeft = null, onSkip, onLike, onUndo, canUndo, onOpen, onStores, onReset }) {
+export function SwipeView({ data, prefs, setPrefs, plan = [], seen, past, week = {}, budgetLeft = null, onSkip, onLike, onUndo, canUndo, onOpen, onStores, onPeople, onReset }) {
   const storesById = useMemo(() => Object.fromEntries(data.stores.map((s) => [s.id, s])), [data]);
   const filter = FILTERS.some((f) => f.id === prefs.diet) ? prefs.diet : 'alle';
   const saved = prefs.saved ?? [];
@@ -51,12 +52,13 @@ export function SwipeView({ data, prefs, setPrefs, plan = [], seen, past, week =
     const items = data.recipes
       .filter((r) => !isSide(r) && !r.own)
       .map((r) => ({ r, home: usesPantry(r, left, data.ingredients, prefs.people) }))
-      .filter(({ r, home }) => !seen.includes(r.id) && passes(filter, r, home))
+      .filter(({ r, home }) => !seen.includes(r.id) && passes(filter, r, home, reuse.has(r.id)))
       .map(({ r, home }) => {
         // With the tilbehør chosen for it, when there is any.
         const price = portionPrice(data, expandRecipe(data, r, prefs.sides?.[r.id]), prefs.stores, prefs.people, left);
         const r2 = reuse.get(r.id);
-        const reuses = r2 && r2.perMeal <= REUSE_SHARE * price ? r2 : null;
+        // In "Råvarer til overs" every dish using the week's rest counts; else only cheap ones.
+        const reuses = r2 && (filter === 'hjemme' || r2.perMeal <= REUSE_SHARE * price) ? r2 : null;
         return { recipe: r, heroes: heroOffers(data, r, prefs.stores), price: reuses ? reuses.perMeal : price, reuses, home };
       });
     return rankDeck(data, items.filter((x) => x.heroes.length > 0 || x.reuses || x.home.length > 0), { week: data.week, past });
@@ -91,10 +93,16 @@ export function SwipeView({ data, prefs, setPrefs, plan = [], seen, past, week =
     <div className="swipe-view">
       <header className="topbar">
         <div className="brand">Mæt</div>
-        <button type="button" className="pill" onClick={onStores}>
-          <Store size={18} />
-          {prefs.stores.length === 1 ? storesById[prefs.stores[0]]?.name : `${prefs.stores.length} butikker`}
-        </button>
+        <div className="topbar-pills">
+          <button type="button" className="pill" onClick={onPeople} aria-label={`${prefs.people} personer – skift`}>
+            <Users size={18} />
+            {prefs.people}
+          </button>
+          <button type="button" className="pill" onClick={onStores}>
+            <Store size={18} />
+            {prefs.stores.length === 1 ? storesById[prefs.stores[0]]?.name : `${prefs.stores.length} butikker`}
+          </button>
+        </div>
       </header>
 
       <nav className="tabs" aria-label="Filtre">
@@ -114,7 +122,7 @@ export function SwipeView({ data, prefs, setPrefs, plan = [], seen, past, week =
             <p className="deck-empty-title">Det var ugens retter</p>
             <p className="muted">
               {filter === 'hjemme'
-                  ? 'Ingen retter bruger det, du har i Hjemme. Tilføj mere under Hjemme.'
+                  ? 'Ingen retter bruger det, du har i Hjemme eller har til overs fra ugens retter.'
                   : 'Skift butikker eller filtre for at se flere.'}
             </p>
             {seen.length > 0 && (

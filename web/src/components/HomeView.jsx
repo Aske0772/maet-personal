@@ -14,7 +14,7 @@ const IDEAS = 6;
 
 // Hjemme: what's in the cupboard. Search an ingredient (or a product that is one),
 // set how much you have, and the dishes use it first: their price leaves it out.
-export function HomeView({ data, prefs, pantry, onChange, onOpen, week = {}, carried = null, onDismissCarried, onBack }) {
+export function HomeView({ data, prefs, pantry, onChange, onOpen, week = {}, carried = null, onDismissCarried, onBack, onDeleted }) {
   const [query, setQuery] = useState('');
   const [catalog, setCatalog] = useState(null);
   const [loadError, setLoadError] = useState('');
@@ -173,7 +173,7 @@ export function HomeView({ data, prefs, pantry, onChange, onOpen, week = {}, car
               <PantryRow
                 key={id} ing={ings[id]} entry={pantry[id]} uses={usedIn[id] ?? 0} onSet={(e) => set(id, e)}
                 asking={asking === id} onAsk={() => setAsking(id)}
-                onDelete={() => { setAsking(null); set(id, null); }}
+                onDelete={() => { setAsking(null); const was = pantry[id]; set(id, null); onDeleted?.(id, was, capitalize(ings[id].name)); }}
               />
             ))}
           </ul>
