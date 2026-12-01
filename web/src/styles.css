@@ -736,3 +736,10 @@ ul, ol { margin: 0; padding: 0; }
 .budget-left { font-size: 13px; font-weight: 650; color: var(--muted); }
 .budget-left.is-over { color: #c4441c; }
 .glass-chip--over { color: #ffd2c2; }
+
+/* Shown instead of a blank page when something breaks. */
+.error-screen { text-align: center; gap: 14px; padding: 24px 20px; }
+.error-text {
+  max-width: 100%; max-height: 40dvh; overflow: auto; padding: 12px; border-radius: 14px; background: var(--surface-2);
+  font-size: 11px; line-height: 1.4; text-align: left; white-space: pre-wrap; word-break: break-word;
+}
