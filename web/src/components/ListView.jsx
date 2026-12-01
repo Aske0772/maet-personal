@@ -4,8 +4,10 @@ import { Qty } from './Qty.jsx';
 import { isExact } from '../lib/pricing.js';
 import { kr, packSize, productSize, capitalize, sourceParts, updatedLabel, qty, freeQty, isLoose } from '../lib/format.js';
 import { AddItem } from './AddItem.jsx';
+import { SwipeRow, useAsking } from './SwipeRow.jsx';
 
-export function ListView({ data, list, checked, stores, countOf, onCheck, onStep, onStepProduct, onBackHome, onUnskip }) {
+export function ListView({ data, list, checked, stores, countOf, onCheck, onStep, onStepProduct, onBackHome, onUnskip, onDelete }) {
+  const [asking, setAsking] = useAsking();
   const storesById = Object.fromEntries(data.stores.map((s) => [s.id, s]));
   const [toast, setToast] = useState('');
 
@@ -103,7 +105,11 @@ export function ListView({ data, list, checked, stores, countOf, onCheck, onStep
                 // The store is already the section title; only "Øvrige varer" names it per item.
                 const { store: where, note } = sourceParts(i.source, storesById);
                 return (
-                  <li key={i.id} className={`shop-item ${on ? 'is-done' : ''}`}>
+                  <SwipeRow
+                    key={i.id} className={`shop-item ${on ? 'is-done' : ''}`} label={nameOf(i)}
+                    asking={asking === i.id} onAsk={() => setAsking(i.id)}
+                    onDelete={() => { setAsking(null); onDelete(i); }}
+                  >
                     <button
                       type="button" className="shop-check" aria-pressed={on}
                       aria-label={`${nameOf(i)} ${on ? 'købt' : 'ikke købt'}`}
@@ -122,7 +128,7 @@ export function ListView({ data, list, checked, stores, countOf, onCheck, onStep
                         n={i.source.packs} label={i.extra ? i.extra.title : i.ing.name} onStep={(d) => onStep(i, d)}
                       />
                     </span>
-                  </li>
+                  </SwipeRow>
                 );
               })}
             </ul>

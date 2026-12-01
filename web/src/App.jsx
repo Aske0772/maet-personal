@@ -336,6 +336,9 @@ export default function App() {
               return { ...s, checked: toggleIn(s.checked, id), bought };
             })}
             onUnskip={unskip}
+            onDelete={(item) => (item.extra
+              ? setState((s) => ({ ...s, extras: s.extras.filter((x) => x.id !== item.extra.id), checked: s.checked.filter((c) => c !== item.id) }))
+              : skip(item))}
             onBackHome={(id) => setPantry((pantry) => { const next = { ...pantry }; delete next[id]; return next; })}
           />
         )}

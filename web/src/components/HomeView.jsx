@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { fetchCatalog } from '../lib/api.js';
 import { capitalize, krSmall, productSize, andList } from '../lib/format.js';
 import { nameScore, wordsOf } from '../lib/search.js';
 import { formatAmount, pantryAmounts, parseAmount, startAmount, stepFor, unitsFor, usesPantry } from '../lib/pantry.js';
 import { portionPrice, isSide } from '../lib/pricing.js';
-import { gesture, pull, commits } from '../lib/swipe.js';
+import { SwipeRow, SearchField, useAsking } from './SwipeRow.jsx';
 import { Minus, Plus, X, Chevron } from './icons.jsx';
 
 const LIMIT = 12;
@@ -18,20 +18,7 @@ export function HomeView({ data, prefs, pantry, onChange, onOpen, week = {}, car
   const [loadError, setLoadError] = useState('');
   const ings = data.ingredients;
 
-  // The row that was swiped to the left and now asks "Slet". Only one at a time; a
-  // tap anywhere else, or Escape, takes the question back.
-  const [asking, setAsking] = useState(null);
-  useEffect(() => {
-    if (!asking) return undefined;
-    const away = (e) => { if (!e.target.closest?.('.home-delete')) setAsking(null); };
-    const esc = (e) => { if (e.key === 'Escape') setAsking(null); };
-    document.addEventListener('pointerdown', away, true);
-    document.addEventListener('keydown', esc);
-    return () => {
-      document.removeEventListener('pointerdown', away, true);
-      document.removeEventListener('keydown', esc);
-    };
-  }, [asking]);
+  const [asking, setAsking] = useAsking();
 
   // Products are only a way to find the ingredient ("Barilla spaghetti" → pasta), so
   // the catalog loads the first time someone types.
@@ -137,10 +124,10 @@ export function HomeView({ data, prefs, pantry, onChange, onOpen, week = {}, car
       )}
 
       <section className="add-item" aria-label="Tilføj til Hjemme">
-        <input
-          type="search" className="add-search" placeholder="Søg fx spaghetti, løg, fløde"
+        <SearchField
+          className="add-search" placeholder="Søg fx spaghetti, løg, fløde"
           aria-label="Søg efter noget, du har hjemme" enterKeyHint="search" autoComplete="off"
-          value={query} onFocus={load} onChange={(e) => { setQuery(e.target.value); load(); }}
+          value={query} onFocus={load} onChange={(v) => { setQuery(v); load(); }}
         />
         {loadError && <p className="shop-group-hint">{loadError}</p>}
         {words.length > 0 && hits.length === 0 && (
@@ -216,35 +203,6 @@ export function HomeView({ data, prefs, pantry, onChange, onOpen, week = {}, car
 // One thing you have: − amount + and, where it makes sense, g ↔ stk. Swiped to the
 // left, the row fades and asks "Slet" in the middle; that button removes it.
 function PantryRow({ ing, entry, uses, onSet, asking, onAsk, onDelete }) {
-  const [dx, setDx] = useState(0);
-  const touch = useRef(null); // { x, y, kind } while a finger is down
-  const swiped = useRef(false);
-  const down = (e) => {
-    if (asking) return;
-    touch.current = { x: e.clientX, y: e.clientY, kind: null };
-    swiped.current = false;
-  };
-  const move = (e) => {
-    const t = touch.current;
-    if (!t) return;
-    const mx = e.clientX - t.x;
-    t.kind ??= gesture(mx, e.clientY - t.y);
-    if (t.kind !== 'swipe') return;
-    swiped.current = true;
-    setDx(pull(mx));
-  };
-  const up = () => {
-    if (touch.current?.kind === 'swipe' && commits(dx)) onAsk();
-    touch.current = null;
-    setDx(0);
-  };
-  // The finger ended on − or +: that was the end of a swipe, not a press.
-  const swallow = (e) => {
-    if (!swiped.current) return;
-    swiped.current = false;
-    e.preventDefault();
-    e.stopPropagation();
-  };
   const units = unitsFor(ing);
   const step = (d) => {
     const s = stepFor(entry.unit, entry.amount);
@@ -258,11 +216,7 @@ function PantryRow({ ing, entry, uses, onSet, asking, onAsk, onDelete }) {
     onSet({ amount, unit });
   };
   return (
-    <li
-      className={`shop-item home-row ${asking ? 'is-asking' : ''} ${dx ? 'is-dragging' : ''}`}
-      onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onClickCapture={swallow}
-    >
-      <span className="home-row-body" style={dx ? { transform: `translateX(${dx}px)` } : undefined} inert={asking ? '' : undefined}>
+    <SwipeRow className="shop-item" label={`${ing.name} fra Hjemme`} asking={asking} onAsk={onAsk} onDelete={onDelete}>
       <span className="shop-text">
         <span className="shop-name">{capitalize(ing.name)}</span>
         <span className="shop-product">{uses ? `${uses} retter bruger det` : 'Ingen retter bruger det'}</span>
@@ -281,13 +235,7 @@ function PantryRow({ ing, entry, uses, onSet, asking, onAsk, onDelete }) {
           </button>
         )}
       </span>
-      </span>
-      {asking && (
-        <button type="button" className="home-delete" onClick={onDelete} aria-label={`Slet ${ing.name} fra Hjemme`}>
-          Slet
-        </button>
-      )}
-    </li>
+    </SwipeRow>
   );
 }
 
