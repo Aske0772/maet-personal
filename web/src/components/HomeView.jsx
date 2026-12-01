@@ -7,7 +7,7 @@ import { AmountField } from './AmountField.jsx';
 import { portionPrice, isSide } from '../lib/pricing.js';
 import { SwipeRow, SearchField, useAsking } from './SwipeRow.jsx';
 import { Minus, Plus, X, Chevron } from './icons.jsx';
-import { DishArt } from './ui.jsx';
+import { DishArt, useEdgeBack } from './ui.jsx';
 
 const LIMIT = 12;
 const IDEAS = 6;
@@ -21,6 +21,7 @@ export function HomeView({ data, prefs, pantry, onChange, onOpen, week = {}, car
   const ings = data.ingredients;
 
   const [asking, setAsking] = useAsking();
+  const edgeRef = useEdgeBack(onBack);
 
   // Products are only a way to find the ingredient ("Barilla spaghetti" → pasta), so
   // the catalog loads the first time someone types.
@@ -103,7 +104,7 @@ export function HomeView({ data, prefs, pantry, onChange, onOpen, week = {}, car
   }, [data.recipes]);
 
   return (
-    <div className="page">
+    <div className="page" ref={edgeRef}>
       <div className="saved-head">
         {onBack && (
           <button type="button" className="saved-back" aria-label="Tilbage" onClick={onBack}>

@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { DishArt } from './ui.jsx';
+import { DishArt, useEdgeBack } from './ui.jsx';
 import { Plus, Chevron } from './icons.jsx';
 import { DIET_LABEL } from './SwipeView.jsx';
 import { KIND_LABEL } from '../lib/sides.js';
@@ -45,6 +45,7 @@ export function LibraryView({ data, prefs, plan = [], week = {}, pantryCount = 0
   );
 
   const cat = CATS.find((c) => c.id === catId);
+  const edgeRef = useEdgeBack(cat ? () => onCat(null) : null);
   if (!cat) {
     return (
       <div className="page">
@@ -87,7 +88,7 @@ export function LibraryView({ data, prefs, plan = [], week = {}, pantryCount = 0
   }
 
   return (
-    <div className="page">
+    <div className="page" ref={edgeRef}>
       <div className="saved-head">
         <button type="button" className="saved-back" aria-label="Tilbage til Hjemme" onClick={() => onCat(null)}>
           <Chevron size={18} />

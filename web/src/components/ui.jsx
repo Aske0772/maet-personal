@@ -50,6 +50,67 @@ export function usePullDown(onClose) {
   return ref;
 }
 
+// Swipe in from the left edge to go back, like a pushed page on iPhone: the page
+// follows the finger, and past a third of the width (or with a flick) it goes back.
+// Returns a callback ref for the page. onBack null: nothing happens.
+const EDGE_PX = 28;
+export function useEdgeBack(onBack) {
+  const [el, ref] = useState(null); // a callback ref: the page can come and go
+  const back = useRef(onBack);
+  back.current = onBack;
+  useEffect(() => {
+    if (!el) return undefined;
+    let g = null; // { x, y, t, on, dx }
+    const start = (e) => {
+      const t = e.touches[0];
+      // Not when a sheet or a dish is open on top of the page.
+      const covered = document.querySelector('[role="dialog"]');
+      g = back.current && !covered && e.touches.length === 1 && t.clientX <= EDGE_PX ? { x: t.clientX, y: t.clientY, t: Date.now(), on: false, dx: 0 } : null;
+    };
+    const move = (e) => {
+      if (!g) return;
+      const dx = e.touches[0].clientX - g.x;
+      const dy = e.touches[0].clientY - g.y;
+      if (!g.on) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) > dx) { g = null; return; } // a scroll
+        if (dx < 8) return;
+        g.on = true;
+      }
+      e.preventDefault();
+      g.dx = Math.max(0, dx);
+      el.style.transition = 'none';
+      el.style.transform = `translateX(${g.dx}px)`;
+      el.style.boxShadow = '-12px 0 30px -18px rgba(0, 0, 0, 0.35)';
+    };
+    const end = () => {
+      if (!g?.on) { g = null; return; }
+      const w = el.offsetWidth;
+      const gone = g.dx > w / 3 || (g.dx > 40 && g.dx / (Date.now() - g.t) > 0.5);
+      g = null;
+      el.style.transition = 'transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1)';
+      el.style.transform = gone ? `translateX(${w}px)` : '';
+      setTimeout(() => {
+        el.style.transition = '';
+        el.style.transform = '';
+        el.style.boxShadow = '';
+        if (gone) back.current?.();
+      }, 200);
+    };
+    // On the document: the edge is outside the page's own padding box.
+    document.addEventListener('touchstart', start, { passive: true });
+    document.addEventListener('touchmove', move, { passive: false });
+    document.addEventListener('touchend', end);
+    document.addEventListener('touchcancel', end);
+    return () => {
+      document.removeEventListener('touchstart', start);
+      document.removeEventListener('touchmove', move);
+      document.removeEventListener('touchend', end);
+      document.removeEventListener('touchcancel', end);
+    };
+  }, [el]);
+  return ref;
+}
+
 export function Sheet({ open, onClose, children, label }) {
   useEffect(() => {
     if (!open) return;
