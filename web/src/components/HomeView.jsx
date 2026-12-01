@@ -246,12 +246,7 @@ function PantryRow({ ing, entry, uses, onSet, asking, onAsk, onDelete }) {
     e.stopPropagation();
   };
   const units = unitsFor(ing);
-  const enough = entry.amount == null;
   const step = (d) => {
-    if (enough) {
-      if (d < 0) return onSet(null);
-      return onSet(startAmount(ing));
-    }
     const s = stepFor(entry.unit, entry.amount);
     const next = Math.max(0, Math.round((entry.amount + d * s) / s) * s);
     onSet(next > 0 ? { ...entry, amount: next } : null);
@@ -275,12 +270,12 @@ function PantryRow({ ing, entry, uses, onSet, asking, onAsk, onDelete }) {
       <span className="shop-side">
         <span className="qty">
           <button type="button" aria-label={`Mindre ${ing.name}`} onClick={() => step(-1)}>
-            {!enough && entry.amount <= stepFor(entry.unit, entry.amount) ? <X size={16} /> : <Minus size={16} />}
+            {entry.amount <= stepFor(entry.unit, entry.amount) ? <X size={16} /> : <Minus size={16} />}
           </button>
           <AmountField ing={ing} entry={entry} onSet={onSet} />
           <button type="button" aria-label={`Mere ${ing.name}`} onClick={() => step(1)}><Plus size={16} /></button>
         </span>
-        {!enough && units.length > 1 && (
+        {units.length > 1 && (
           <button type="button" className="shop-pill home-unit" onClick={switchUnit} aria-label={`Angiv i ${units.find((u) => u !== entry.unit)}`}>
             {units.find((u) => u !== entry.unit)}
           </button>
@@ -300,7 +295,7 @@ function PantryRow({ ing, entry, uses, onSet, asking, onAsk, onDelete }) {
 // Enter or tapping away saves it; 0 removes the row, anything else that is not a number keeps the old amount.
 function AmountField({ ing, entry, onSet }) {
   const [text, setText] = useState(null); // null while not typing
-  const unit = entry.unit ?? startAmount(ing).unit;
+  const unit = entry.unit;
   const commit = () => {
     if (text == null) return;
     const typed = parseAmount(text, unit, unitsFor(ing));
@@ -312,7 +307,7 @@ function AmountField({ ing, entry, onSet }) {
     return (
       <button
         type="button" className="qty-n home-amount" aria-live="polite" aria-label={`${formatAmount(entry.amount, entry.unit)} – skriv mængden`}
-        onClick={() => setText(entry.amount == null ? '' : String(entry.amount).replace('.', ','))}
+        onClick={() => setText(String(entry.amount).replace('.', ','))}
       >
         {formatAmount(entry.amount, entry.unit)}
       </button>
