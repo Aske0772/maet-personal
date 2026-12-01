@@ -511,6 +511,22 @@ ul, ol { margin: 0; padding: 0; }
 .week-item .muted { color: rgba(255, 255, 255, 0.82); }
 .week-title { font-size: 16px; font-weight: 700; }
 .week-sub { font-size: 13px; opacity: 0.85; }
+/* Six small dots at the left edge of a dish in the week: it can be held and moved. */
+.week-grip {
+  position: absolute; left: 6px; top: 50%; width: 7px; height: 13px; transform: translateY(-50%); opacity: 0.55;
+  background: radial-gradient(circle, #fff 1.1px, transparent 1.5px) 0 0 / 3.5px 4.5px;
+}
+.week-slot .week-item { padding-left: 20px; }
+/* Topbar in Swipe: people and stores. */
+.topbar-pills { display: flex; gap: 8px; }
+/* "… er fjernet · Fortryd" */
+.toast--undo { display: flex; align-items: center; gap: 14px; padding: 6px 6px 6px 18px; max-width: calc(100% - 32px); white-space: nowrap; }
+.toast--undo span { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.toast--undo button {
+  flex: none; height: 36px; padding: 0 14px; border-radius: 999px; font-weight: 700;
+  color: var(--accent-on-photo, #a9d8bb); background: rgba(255, 255, 255, 0.1);
+}
+@media (prefers-reduced-motion: no-preference) { .toast--undo { animation: fade 0.2s ease; } }
 .week-price small { font-size: 12px; font-weight: 500; opacity: 0.85; }
 .week-price { font-weight: 700; font-variant-numeric: tabular-nums; }
 /* Week as seven evenings: day labels on the left, dishes span the evenings they cover. */
@@ -744,7 +760,11 @@ ul, ol { margin: 0; padding: 0; }
 .home-carried p { margin: 0; flex: 1; }
 .home-carried-ok { min-height: 36px; padding: 0 16px; font-size: 14px; }
 .home-amount { min-width: 64px; white-space: nowrap; }
-/* The amount between − and +, which can be typed. */
+/* The amount between − and +, which can be typed: a thin dotted line under it says so. */
+.amount-field:not(.amount-field--edit) {
+  text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 5px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
 .qty button.amount-field, .own-qty button.amount-field { width: auto; height: 30px; padding: 0 6px; border-radius: 999px; font: inherit; font-weight: 700; flex: 1; }
 .amount-field--edit { display: inline-flex; align-items: center; justify-content: center; gap: 3px; flex: 1; min-width: 0; }
 .amount-field--edit input {

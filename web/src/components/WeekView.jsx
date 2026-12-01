@@ -78,6 +78,7 @@ export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide
         aria-label={`${recipe.title}, rester fra ${DAY_NAMES[first].toLowerCase()}. Hold nede for at flytte.`}>
         <DishArt recipe={recipe} className="week-bg" />
         <span className="week-shade" aria-hidden="true" />
+        <span className="week-grip" aria-hidden="true" />
         <span className="week-text">
           <span className="week-title">{recipe.title}</span>
           <span className="muted small">Rester fra {DAY_NAMES[first].toLowerCase()}</span>
@@ -103,6 +104,7 @@ export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide
       >
         <DishArt recipe={recipe} className="week-bg" />
         <span className="week-shade" aria-hidden="true" />
+        <span className="week-grip" aria-hidden="true" />
         <span className="week-text">
           <span className="week-title">{recipe.title}</span>
           <span className="muted small">{when} · {item.people} pers.</span>
@@ -198,7 +200,7 @@ export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide
               <p className="shop-group-hint">Træk en ret op på en aften, eller gør en anden ret kortere.</p>
             </section>
           )}
-          <p className="muted small center">Hold en ret nede for at flytte den til en anden aften. Retter med samme varer deler pakkerne og prisen.</p>
+          <p className="muted small center">Hold en ret nede ved prikkerne – eller hvor som helst – for at flytte den til en anden aften. Retter med samme varer deler pakkerne og prisen.</p>
 
           {ideas.length > 0 && (
             <section className="shop-group" aria-label="Brug det, du allerede har">

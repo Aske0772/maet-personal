@@ -73,6 +73,7 @@ export default function App() {
   const [homeCat, setHomeCat] = useState(null);
   const [freeDay, setFreeDay] = useState(null); // the free evening tapped in the week
   const [storesOpen, setStoresOpen] = useState(false);
+  const [peopleOpen, setPeopleOpen] = useState(false);
   const [history, setHistory] = useState([]);
   const mainRef = useRef(null);
 
@@ -197,9 +198,17 @@ export default function App() {
 
   const remove = () => {
     const { item, recipe } = sheet;
-    setState((s) => ({ ...s, plan: s.plan.filter((p) => p.id !== item.id), seen: s.seen.filter((x) => x !== recipe.id) }));
+    let before = null;
+    setState((s) => {
+      before = { plan: s.plan, seen: s.seen };
+      return { ...s, plan: s.plan.filter((p) => p.id !== item.id), seen: s.seen.filter((x) => x !== recipe.id) };
+    });
     setSheet(null);
+    showUndo("Retten er fjernet fra ugen", () => setState((s) => ({ ...s, ...before })));
   };
+  // A short "Fortryd" after something is removed; it goes away by itself.
+  const [undo, setUndo] = useState(null); // { text, restore, key }
+  const showUndo = (text, restore) => setUndo({ text, restore, key: Date.now() });
 
   // Saving an own dish: it goes in the catalog, and a new one made from a free
   // evening goes on that evening too.
@@ -330,7 +339,7 @@ export default function App() {
             budgetLeft={prefs.budget && list ? prefs.budget - list.total : null}
             onSkip={onSkip} onLike={onLike} onUndo={onUndo} canUndo={history.length > 0}
             onOpen={(recipe) => setSheet({ recipe, mode: 'add' })}
-            onStores={() => setStoresOpen(true)}
+            onStores={() => setStoresOpen(true)} onPeople={() => setPeopleOpen(true)}
             onReset={() => setState((s) => ({ ...s, seen: s.seen.filter((id) => s.plan.some((p) => p.recipeId === id)) }))}
           />
         )}
@@ -373,6 +382,7 @@ export default function App() {
             data={data} prefs={prefs} pantry={storedPrefs.pantry ?? {}} onChange={setPantry} week={week}
             carried={storedPrefs.carried} onDismissCarried={() => setPrefs((p) => ({ ...p, carried: null }))}
             onOpen={(recipe) => setSheet({ recipe, mode: 'add' })} onBack={() => setHomeCat(null)}
+            onDeleted={(id, entry, name) => showUndo(`${name} er slettet`, () => setPantry((p) => ({ ...p, [id]: entry })))}
           />
         )}
         {tab === 'home' && homeCat !== 'hjemme' && (
@@ -443,15 +453,22 @@ export default function App() {
         />
       )}
 
+      <Sheet open={peopleOpen} onClose={() => setPeopleOpen(false)} label="Personer">
+        <div>
+          <h2 className="sheet-title">Hvor mange spiser med?</h2>
+          <p className="muted small">Bruges, når du tilføjer en ret. Du kan stadig ændre det for hver ret.</p>
+        </div>
+        <Stepper label="Personer" value={prefs.people} onChange={(people) => setPrefs((p) => ({ ...p, people }))} />
+        <button type="button" className="primary wide" onClick={() => setPeopleOpen(false)}>Færdig</button>
+      </Sheet>
+
+      {undo && <UndoToast key={undo.key} text={undo.text} onUndo={() => { undo.restore(); setUndo(null); }} onDone={() => setUndo(null)} />}
+
       <Sheet open={storesOpen} onClose={() => setStoresOpen(false)} label="Butikker">
         <h2 className="sheet-title">Hvor handler du?</h2>
         <StorePicker
           stores={data.stores} selected={prefs.stores}
           onChange={(stores) => stores.length && setPrefs((p) => ({ ...p, stores }))}
-        />
-        <Stepper
-          label="Personer som standard" value={prefs.people}
-          onChange={(people) => setPrefs((p) => ({ ...p, people }))}
         />
         <p className="muted small">Tilbud fra uge {data.week.split('-W')[1]} · {data.stores.reduce((n, s) => n + s.offerCount, 0)} madvarer på tilbud</p>
         <button type="button" className="primary wide" onClick={() => setStoresOpen(false)}>Færdig</button>
@@ -469,5 +486,19 @@ function TabButton({ id, tab, setTab, icon, label, badge }) {
       <span className="tab-icon">{icon}{badge ? <span className="badge">{badge}</span> : null}</span>
       <span className="tab-label">{label}</span>
     </button>
+  );
+}
+
+// "Retten er fjernet · Fortryd" above the tab bar, for five seconds.
+function UndoToast({ text, onUndo, onDone }) {
+  useEffect(() => {
+    const t = setTimeout(onDone, 5000);
+    return () => clearTimeout(t);
+  }, [onDone]);
+  return (
+    <div className="toast toast--undo" role="status">
+      <span>{text}</span>
+      <button type="button" onClick={onUndo}>Fortryd</button>
+    </div>
   );
 }
