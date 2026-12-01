@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { toOwnUnit, pantryAmounts, startAmount, migrateAtHome, stepFor, unitsFor, usesPantry, carryOver, fromOwnUnit } from './pantry.js';
+import { toOwnUnit, pantryAmounts, startAmount, migrateAtHome, stepFor, unitsFor, usesPantry, carryOver, fromOwnUnit, parseAmount } from './pantry.js';
 
 const loeg = { name: 'løg', unit: 'stk', gPerStk: 100, normal: [10, 12] };
 const pasta = { name: 'pasta', unit: 'g', normal: [500, 10] };
@@ -100,5 +100,19 @@ describe('rester af en vare, der blev købt under et andet navn', () => {
     const plan = [{ recipeId: 'a', people: 2, days: 1 }, { recipeId: 'b', people: 2, days: 1 }];
     const { pantry } = carryOver(data, { plan, checked: ['piskeflode'], bought: { piskeflode: 500 } }, {});
     expect(pantry).toEqual({ piskeflode: { amount: 50, unit: 'ml' } });
+  });
+});
+
+describe('parseAmount', () => {
+  it('reads what is typed in Hjemme', () => {
+    expect(parseAmount('250', 'g')).toEqual({ amount: 250, unit: 'g' });
+    expect(parseAmount('1,5 kg', 'g')).toEqual({ amount: 1500, unit: 'g' });
+    expect(parseAmount('2 l', 'ml')).toEqual({ amount: 2000, unit: 'ml' });
+    expect(parseAmount('2,5', 'stk')).toEqual({ amount: 2.5, unit: 'stk' });
+    expect(parseAmount('300 g', 'stk', ['stk', 'g'])).toEqual({ amount: 300, unit: 'g' });
+    expect(parseAmount('300 g', 'stk')).toBeUndefined(); // can't be weighed
+    expect(parseAmount('0', 'g')).toEqual({ amount: 0, unit: 'g' });
+    expect(parseAmount('', 'g')).toBeUndefined();
+    expect(parseAmount('lidt', 'g')).toBeUndefined();
   });
 });

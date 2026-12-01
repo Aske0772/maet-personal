@@ -691,6 +691,13 @@ ul, ol { margin: 0; padding: 0; }
 .home-carried p { margin: 0; flex: 1; }
 .home-carried-ok { min-height: 36px; padding: 0 16px; font-size: 14px; }
 .home-amount { min-width: 64px; white-space: nowrap; }
+.qty button.home-amount { width: auto; height: 30px; padding: 0 6px; border-radius: 999px; font: inherit; font-weight: 700; }
+.home-amount--edit { display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+.home-amount--edit input {
+  width: 52px; height: 30px; padding: 0 4px; border: 0; border-radius: 10px; background: var(--surface);
+  color: inherit; font: inherit; font-size: 16px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums;
+}
+.home-amount--edit input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .home-unit { height: 26px; padding: 0 10px; font-size: 12px; }
 /* Swipe a row to the left: it follows the finger a little, then fades behind a
    "Slet" button in the middle of the box. A tap anywhere else takes it back. */
