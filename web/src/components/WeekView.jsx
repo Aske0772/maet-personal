@@ -55,6 +55,7 @@ export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide
     for (const el of gridRef.current.parentElement.querySelectorAll('[data-flip]')) {
       const a = from[el.dataset.flip];
       if (!a) continue;
+      for (const run of el.getAnimations()) run.cancel();
       const b = el.getBoundingClientRect();
       const dx = a.left - b.left;
       const dy = a.top - b.top;
@@ -66,7 +67,17 @@ export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide
     }
   }, [plan]);
 
-  const { drag, bind } = useHoldDrag({ scroller, dayAt, onDrop: drop });
+  // Where every other card is on screen right before the target changes – mid-slide
+  // included – so the next slide starts from there instead of jumping.
+  const liveFrom = useRef(null);
+  const beforeTarget = () => {
+    liveFrom.current = Object.fromEntries(
+      [...(gridRef.current?.querySelectorAll('[data-flip]') ?? [])]
+        .filter((el) => !el.classList.contains('is-lifted'))
+        .map((el) => [el.dataset.flip, el.getBoundingClientRect().top])
+    );
+  };
+  const { drag, bind } = useHoldDrag({ scroller, dayAt, onDrop: drop, beforeTarget });
   const target = drag?.target != null ? Math.max(0, Math.min(drag.target, 7 - drag.span)) : null;
 
   // While a dish is held, the others already stand where they would go if it were
@@ -83,21 +94,20 @@ export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide
   else if (dragItem && nights[dragItem]) for (const d of nights[dragItem]) shownTaken[d] = true;
 
   // Slide the other dishes to their new evenings whenever the target changes.
-  const placedAt = useRef({});
   useLayoutEffect(() => {
-    const grid = gridRef.current;
-    if (!grid) return;
-    const now = {};
-    for (const el of grid.querySelectorAll('[data-flip]')) {
-      now[el.dataset.flip] = el.offsetTop;
-      const was = placedAt.current[el.dataset.flip];
-      if (!drag || el.classList.contains('is-lifted') || was == null || was === el.offsetTop || reducedMotion()) continue;
+    const from = liveFrom.current;
+    liveFrom.current = null;
+    if (!from || !drag || !gridRef.current || reducedMotion()) return;
+    for (const el of gridRef.current.querySelectorAll('[data-flip]')) {
+      if (el.classList.contains('is-lifted') || from[el.dataset.flip] == null) continue;
+      for (const a of el.getAnimations()) a.cancel();
+      const dy = from[el.dataset.flip] - el.getBoundingClientRect().top;
+      if (Math.abs(dy) < 1) continue;
       el.animate(
-        [{ transform: `translateY(${was - el.offsetTop}px)` }, { transform: 'none' }],
-        { duration: 220, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' }
+        [{ transform: `translateY(${dy}px)` }, { transform: 'none' }],
+        { duration: 200, easing: 'cubic-bezier(0.25, 0.9, 0.3, 1)' }
       );
     }
-    placedAt.current = now;
   });
 
   // A later run of a dish's evenings: the rest of what was cooked on its first evening.
