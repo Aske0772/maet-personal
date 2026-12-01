@@ -146,7 +146,10 @@ export function portionPrice(data, recipe, stores, people = 2, atHome = []) {
 // dishes in the week add up to the list total instead of each paying a whole bag.
 // adjust: packs bought beyond (or below) what the dishes need, per ingredient,
 // from + and − on the list. Never below one pack; dish prices ignore it.
-export function shoppingList(data, plan, { stores, atHome = [], extras = [], adjust = {} }) {
+// skip: ingredients taken off the list with the last −, per ingredient the plan items
+// they were taken off for ({ [ingredientId]: [planItemId] }). Such a line is left out
+// – not bought, not counted – until a dish that is not in that list needs it too.
+export function shoppingList(data, plan, { stores, atHome = [], extras = [], adjust = {}, skip = {} }) {
   const home = homeMap(atHome);
   const recipes = Object.fromEntries(data.recipes.map((r) => [r.id, r]));
   const needs = new Map();
@@ -193,7 +196,12 @@ export function shoppingList(data, plan, { stores, atHome = [], extras = [], adj
 
   const items = [];
   const fromHome = [];
+  const skipped = [];
   for (const entry of needs.values()) {
+    if (skip[entry.id] && Object.keys(entry.byItem).every((itemId) => skip[entry.id].includes(itemId))) {
+      skipped.push(entry);
+      continue;
+    }
     // What you have covers the dishes in plan order; only the rest is bought.
     const have = Math.min(entry.need, haveOf(home, entry.id));
     if (entry.need - have <= EPS) {
@@ -280,7 +288,7 @@ export function shoppingList(data, plan, { stores, atHome = [], extras = [], adj
 
   const total = dishTotal + extrasTotal;
   return {
-    total, dishTotal, extrasTotal, approx, meals, perMeal: meals ? dishTotal / meals : 0, groups: sorted, home: fromHome, shares,
+    total, dishTotal, extrasTotal, approx, meals, perMeal: meals ? dishTotal / meals : 0, groups: sorted, home: fromHome, skipped, shares,
     unpriced: [...unpriced.values()],
     // Needs per ingredient and what was bought for them (after + and −).
     needs: Object.fromEntries(items.map((i) => [i.id, { need: i.need, bought: i.source.packs * i.source.packSize }])),

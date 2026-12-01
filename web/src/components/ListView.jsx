@@ -5,7 +5,7 @@ import { isExact } from '../lib/pricing.js';
 import { kr, packSize, productSize, capitalize, sourceParts, updatedLabel, qty, freeQty, isLoose } from '../lib/format.js';
 import { AddItem } from './AddItem.jsx';
 
-export function ListView({ data, list, checked, stores, countOf, onCheck, onStep, onStepProduct, onBackHome }) {
+export function ListView({ data, list, checked, stores, countOf, onCheck, onStep, onStepProduct, onBackHome, onUnskip }) {
   const storesById = Object.fromEntries(data.stores.map((s) => [s.id, s]));
   const [toast, setToast] = useState('');
 
@@ -119,8 +119,7 @@ export function ListView({ data, list, checked, stores, countOf, onCheck, onStep
                     <span className="shop-side">
                       <span className="shop-price">{isExact(i.source) ? '' : 'ca. '}{kr(i.source.cost)}</span>
                       <Qty
-                        n={i.source.packs} label={i.extra ? i.extra.title : i.ing.name}
-                        atMin={i.extra ? 'remove' : i.ing.staple ? 'stop' : 'home'} onStep={(d) => onStep(i, d)}
+                        n={i.source.packs} label={i.extra ? i.extra.title : i.ing.name} onStep={(d) => onStep(i, d)}
                       />
                     </span>
                   </li>
@@ -166,6 +165,22 @@ export function ListView({ data, list, checked, stores, countOf, onCheck, onStep
             {list.home.map((i) => (
               <li key={i.id}>
                 <button type="button" className="shop-pill" aria-label={`Køb ${i.ing.name} alligevel`} onClick={() => onBackHome(i.id)}>
+                  {capitalize(i.ing.name)} <Undo size={14} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {list.skipped?.length > 0 && (
+        <section className="shop-group" aria-label="Fjernet fra listen">
+          <h2 className="shop-group-title"><span>Fjernet fra listen</span></h2>
+          <p className="shop-group-hint">Købes ikke og tæller ikke med i prisen. Tryk for at sætte det på listen igen.</p>
+          <ul className="shop-home-list">
+            {list.skipped.map((i) => (
+              <li key={i.id}>
+                <button type="button" className="shop-pill" aria-label={`Sæt ${i.ing.name} på listen igen`} onClick={() => onUnskip(i.id)}>
                   {capitalize(i.ing.name)} <Undo size={14} />
                 </button>
               </li>

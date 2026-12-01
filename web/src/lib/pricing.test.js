@@ -92,6 +92,20 @@ describe('shoppingList', () => {
     expect(list.meals).toBe(8);
     expect(list.approx).toBeGreaterThan(0);
   });
+
+  it('leaves out a line taken off with the last −, until another dish needs it', () => {
+    const plan = [{ id: 'a', recipeId: 'karry', days: 1, people: 4, staples: [] }];
+    const full = shoppingList(data, plan, { stores: ['netto'] });
+    const list = shoppingList(data, plan, { stores: ['netto'], skip: { kylling: ['a'] } });
+    const ids = list.groups.flatMap((g) => g.items.map((i) => i.id));
+    expect(ids).not.toContain('kylling');
+    expect(list.skipped.map((i) => i.id)).toEqual(['kylling']);
+    expect(list.home).toEqual([]); // not counted as at home
+    expect(list.total).toBeLessThan(full.total);
+    // A new dish with kylling puts it back on the list.
+    const more = shoppingList(data, [...plan, { id: 'b', recipeId: 'wok', days: 1, people: 4, staples: [] }], { stores: ['netto'], skip: { kylling: ['a'] } });
+    expect(more.groups.flatMap((g) => g.items.map((i) => i.id))).toContain('kylling');
+  });
 });
 
 it('only a running avis tilbud puts a dish in the deck', () => {

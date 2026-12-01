@@ -28,7 +28,9 @@ const PREFS = { onboarded: false, stores: [], people: 2, diet: 'alle', atHome: [
 // adjust: packs bought beyond what the dishes need, per ingredient (+ and − on the list).
 // bought: what the list bought of an ingredient when it was ticked off, so the rest
 // of the bag can go into Hjemme when the week ends.
-const WEEK = { week: null, plan: [], seen: [], checked: [], extras: [], adjust: {}, bought: {} };
+// skip: ingredients taken off the list with the last − ({ [ingredientId]: [planItemId] }),
+// not bought and not moved to Hjemme.
+const WEEK = { week: null, plan: [], seen: [], checked: [], extras: [], adjust: {}, bought: {}, skip: {} };
 // Dishes planned in earlier weeks, so the deck can rest them for a while. Stays on the phone.
 const PAST = { weeks: {} };
 
@@ -110,8 +112,8 @@ export default function App() {
   }, [data, state.week, state.plan, setState, setPast]);
 
   const list = useMemo(
-    () => (data ? shoppingList(data, state.plan, { stores: prefs.stores, atHome: prefs.atHome, extras: state.extras, adjust: state.adjust }) : null),
-    [data, state.plan, prefs.stores, prefs.atHome, state.extras, state.adjust]
+    () => (data ? shoppingList(data, state.plan, { stores: prefs.stores, atHome: prefs.atHome, extras: state.extras, adjust: state.adjust, skip: state.skip }) : null),
+    [data, state.plan, prefs.stores, prefs.atHome, state.extras, state.adjust, state.skip]
   );
   // What is left of Hjemme once the week's dishes are made: what new dishes can use.
   const homeLeft = useMemo(() => {
@@ -235,15 +237,25 @@ export default function App() {
     checked: s.checked.filter((c) => c !== `x-${id}`)
   }));
 
-  // + and − on the list. A dish's ingredient never goes below one pack: the last −
-  // means "har det hjemme". Basisvarer stop at one.
-  const atHome = (id) => {
-    setPantry((pantry) => ({ ...pantry, [id]: pantry[id] ?? { amount: null, unit: null } }));
-    setState((s) => ({ ...s, adjust: { ...s.adjust, [id]: 0 } }));
-  };
+  // + and − on the list. The last − takes a dish's ingredient off the list for the
+  // dishes that need it now; it is not bought and does not go into Hjemme.
+  const skip = (item) => setState((s) => {
+    const adjust = { ...s.adjust };
+    delete adjust[item.id];
+    return {
+      ...s, adjust,
+      skip: { ...(s.skip ?? {}), [item.id]: Object.keys(item.byItem) },
+      checked: s.checked.filter((c) => c !== item.id)
+    };
+  });
+  const unskip = (id) => setState((s) => {
+    const next = { ...(s.skip ?? {}) };
+    delete next[id];
+    return { ...s, skip: next };
+  });
   const step = (item, d) => {
     if (item.extra) return d > 0 ? addExtra(item.extra) : removeExtra(item.extra.id);
-    if (d < 0 && item.source.packs <= 1) return item.ing.staple ? undefined : atHome(item.id);
+    if (d < 0 && item.source.packs <= 1) return skip(item);
     setState((s) => ({ ...s, adjust: { ...s.adjust, [item.id]: (s.adjust?.[item.id] ?? 0) + d } }));
   };
   // A product from the search that a dish line already buys counts on that line,
@@ -252,8 +264,8 @@ export default function App() {
   const lineOf = (productId) => lines.find((i) => !i.extra && i.source.offer?.id === productId);
   const countOf = (product) => {
     const line = lineOf(product.id);
-    if (line) return { n: line.source.packs, home: !line.ing.staple };
-    return { n: state.extras.find((x) => x.id === product.id)?.qty ?? 0, home: false };
+    if (line) return { n: line.source.packs };
+    return { n: state.extras.find((x) => x.id === product.id)?.qty ?? 0 };
   };
   const stepProduct = (product, d) => {
     const line = lineOf(product.id);
@@ -323,6 +335,7 @@ export default function App() {
               else if (list.needs[id]) bought[id] = list.needs[id].bought;
               return { ...s, checked: toggleIn(s.checked, id), bought };
             })}
+            onUnskip={unskip}
             onBackHome={(id) => setPantry((pantry) => { const next = { ...pantry }; delete next[id]; return next; })}
           />
         )}
