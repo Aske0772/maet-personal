@@ -10,6 +10,7 @@ import { DishDetail } from './components/DishDetail.jsx';
 import { WeekView } from './components/WeekView.jsx';
 import { ListView } from './components/ListView.jsx';
 import { HomeView } from './components/HomeView.jsx';
+import { LibraryView } from './components/LibraryView.jsx';
 import { carryOver, migrateAtHome, pantryAmounts } from './lib/pantry.js';
 import { StorePicker } from './components/StorePicker.jsx';
 import { Sheet, Stepper } from './components/ui.jsx';
@@ -62,7 +63,8 @@ export default function App() {
   // The editor for an own dish: { course, initial?, day?, onSaved? } – day: the evening
   // a new dish goes on; onSaved: what the dish that asked for a new tilbehør does with it.
   const [editor, setEditor] = useState(null);
-  const [savedCat, setSavedCat] = useState(null); // the category open under Gemte
+  // The category open in the Hjemme tab: 'hjemme', a Gemte or Mine category, or null for the overview.
+  const [homeCat, setHomeCat] = useState(null);
   const [freeDay, setFreeDay] = useState(null); // the free evening tapped in the week
   const [storesOpen, setStoresOpen] = useState(false);
   const [history, setHistory] = useState([]);
@@ -213,10 +215,9 @@ export default function App() {
     const initial = own.recipes.find((r) => r.id === id);
     if (initial) setEditor({ course: initial.course, initial });
   };
-  const showSaved = (cat) => {
-    setPrefs((p) => ({ ...p, diet: 'gemte' }));
-    setSavedCat(cat);
-    setTab('swipe');
+  const showHome = (cat) => {
+    setHomeCat(cat);
+    setTab('home');
   };
 
   // Tapping + again buys one more; minus takes one off and removes the last.
@@ -296,8 +297,7 @@ export default function App() {
             data={data} prefs={prefs} setPrefs={setPrefs} plan={state.plan} seen={state.seen} past={past} week={week}
             budgetLeft={prefs.budget && list ? prefs.budget - list.total : null}
             onSkip={onSkip} onLike={onLike} onUndo={onUndo} canUndo={history.length > 0}
-            onOpen={(recipe) => setSheet({ recipe, mode: recipe.course === 'side' ? 'side' : 'add' })}
-            savedCat={savedCat} onSavedCat={setSavedCat} onNew={(course) => setEditor({ course })}
+            onOpen={(recipe) => setSheet({ recipe, mode: 'add' })}
             onStores={() => setStoresOpen(true)}
             onReset={() => setState((s) => ({ ...s, seen: s.seen.filter((id) => s.plan.some((p) => p.recipeId === id)) }))}
           />
@@ -326,11 +326,19 @@ export default function App() {
             onBackHome={(id) => setPantry((pantry) => { const next = { ...pantry }; delete next[id]; return next; })}
           />
         )}
-        {tab === 'home' && (
+        {tab === 'home' && homeCat === 'hjemme' && (
           <HomeView
             data={data} prefs={prefs} pantry={storedPrefs.pantry ?? {}} onChange={setPantry} week={week}
             carried={storedPrefs.carried} onDismissCarried={() => setPrefs((p) => ({ ...p, carried: null }))}
-            onOpen={(recipe) => setSheet({ recipe, mode: 'add' })}
+            onOpen={(recipe) => setSheet({ recipe, mode: 'add' })} onBack={() => setHomeCat(null)}
+          />
+        )}
+        {tab === 'home' && homeCat !== 'hjemme' && (
+          <LibraryView
+            data={data} prefs={prefs} plan={state.plan} week={week} cat={homeCat} onCat={setHomeCat}
+            pantryCount={Object.keys(storedPrefs.pantry ?? {}).length} carried={storedPrefs.carried?.items?.length > 0}
+            onOpen={(recipe) => setSheet({ recipe, mode: recipe.course === 'side' ? 'side' : 'add' })}
+            onNew={(course) => setEditor({ course })}
           />
         )}
       </main>
@@ -338,7 +346,7 @@ export default function App() {
       <nav className="tabbar" aria-label="Hovedmenu">
         <TabButton id="swipe" tab={tab} setTab={setTab} icon={<Cards />} label="Swipe" />
         <TabButton id="week" tab={tab} setTab={setTab} icon={<Calendar />} label="Uge" badge={days || null} />
-        <TabButton id="home" tab={tab} setTab={setTab} icon={<Home />} label="Hjemme" badge={Object.keys(storedPrefs.pantry ?? {}).length || null} />
+        <TabButton id="home" tab={tab} setTab={(id) => { if (tab === 'home') setHomeCat(null); setTab(id); }} icon={<Home />} label="Hjemme" badge={Object.keys(storedPrefs.pantry ?? {}).length || null} />
         <TabButton id="list" tab={tab} setTab={setTab} icon={<List />} label="Indkøb" />
       </nav>
 
@@ -372,7 +380,7 @@ export default function App() {
             <strong>Find en ret</strong><span>Swipe i ugens retter</span>
           </button>
           {own.recipes.some((r) => r.course === 'main') && (
-            <button type="button" className="choice" onClick={() => { setFreeDay(null); showSaved('mine-retter'); }}>
+            <button type="button" className="choice" onClick={() => { setFreeDay(null); showHome('mine-retter'); }}>
               <strong>Mine retter</strong><span>Vælg en, du har lavet før</span>
             </button>
           )}

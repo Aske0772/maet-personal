@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { DishArt, preloadImages } from './ui.jsx';
-import { X, Plus, Undo, Store, Chevron } from './icons.jsx';
-import { KIND_LABEL } from '../lib/sides.js';
+import { X, Plus, Undo, Store } from './icons.jsx';
 import { heroOffers, portionPrice, suggestions, expandRecipe, isSide, recipeById } from '../lib/pricing.js';
 import { rankDeck } from '../lib/rank.js';
 import { krSmall, andList, partLabel } from '../lib/format.js';
@@ -13,34 +12,23 @@ const FILTERS = [
   { id: 'fisk', label: 'Fisk' },
   { id: 'vegetar', label: 'Vegetar' },
   { id: 'hurtig', label: 'Hurtig' },
-  { id: 'hjemme', label: 'Fra Hjemme' },
-  { id: 'gemte', label: 'Gemte' }
+  { id: 'hjemme', label: 'Fra Hjemme' }
 ];
 
 export const DIET_LABEL = { kod: 'Kød', fisk: 'Fisk', vegetar: 'Vegetar' };
 
-// Gemte: what you saved with the heart, and the dishes and tilbehør you made yourself.
-const CATS = [
-  { id: 'retter', label: 'Gemte retter', one: 'ret', many: 'retter', empty: 'Tryk på hjertet i en ret for at gemme den her.' },
-  { id: 'tilbehor', label: 'Gemte tilbehør', one: 'tilbehør', many: 'tilbehør', empty: 'Tryk på hjertet i et tilbehør for at gemme det her.' },
-  { id: 'mine-retter', label: 'Mine retter', one: 'ret', many: 'retter', make: 'main', makeLabel: 'Lav ny ret' },
-  { id: 'mine-tilbehor', label: 'Mine tilbehør', one: 'tilbehør', many: 'tilbehør', make: 'side', makeLabel: 'Lav nyt tilbehør' }
-];
-const catOf = (r, saved) => (r.own ? (isSide(r) ? 'mine-tilbehor' : 'mine-retter') : !saved.includes(r.id) ? null : isSide(r) ? 'tilbehor' : 'retter');
-const subOf = (r) => [r.own ? (isSide(r) ? 'Mit tilbehør' : 'Min ret') : isSide(r) ? KIND_LABEL[r.kind] : `${r.minutes} min`, DIET_LABEL[r.diet]].join(' · ');
 
 // A dish not on offer still joins the deck when the week already buys most of it:
 // what it adds per portion is at most this share of its own portion price.
 export const REUSE_SHARE = 0.6;
 
-const passes = (filter, recipe, saved, home) => {
+const passes = (filter, recipe, home) => {
   if (filter === 'hurtig') return recipe.minutes <= 30;
   if (filter === 'hjemme') return home.length > 0;
-  if (filter === 'gemte') return saved.includes(recipe.id);
   return filter === 'alle' || recipe.diet === filter;
 };
 
-export function SwipeView({ data, prefs, setPrefs, plan = [], seen, past, week = {}, budgetLeft = null, onSkip, onLike, onUndo, canUndo, onOpen, onStores, onReset, savedCat = null, onSavedCat = () => {}, onNew = () => {} }) {
+export function SwipeView({ data, prefs, setPrefs, plan = [], seen, past, week = {}, budgetLeft = null, onSkip, onLike, onUndo, canUndo, onOpen, onStores, onReset }) {
   const storesById = useMemo(() => Object.fromEntries(data.stores.map((s) => [s.id, s])), [data]);
   const filter = FILTERS.some((f) => f.id === prefs.diet) ? prefs.diet : 'alle';
   const saved = prefs.saved ?? [];
@@ -63,7 +51,7 @@ export function SwipeView({ data, prefs, setPrefs, plan = [], seen, past, week =
     const items = data.recipes
       .filter((r) => !isSide(r) && !r.own)
       .map((r) => ({ r, home: usesPantry(r, left, data.ingredients, prefs.people) }))
-      .filter(({ r, home }) => filter !== 'gemte' && !seen.includes(r.id) && passes(filter, r, saved, home))
+      .filter(({ r, home }) => !seen.includes(r.id) && passes(filter, r, home))
       .map(({ r, home }) => {
         // With the tilbehør chosen for it, when there is any.
         const price = portionPrice(data, expandRecipe(data, r, prefs.sides?.[r.id]), prefs.stores, prefs.people, left);
@@ -73,25 +61,6 @@ export function SwipeView({ data, prefs, setPrefs, plan = [], seen, past, week =
       });
     return rankDeck(data, items.filter((x) => x.heroes.length > 0 || x.reuses || x.home.length > 0), { week: data.week, past });
   }, [data, plan, prefs.stores, prefs.people, prefs.atHome, prefs.sides, week.adjust, week.homeLeft, filter, saved, seen, past]);
-
-  // Gemte is a grid to look over, not a deck: every saved dish, cheapest first,
-  // also the ones skipped in the deck.
-  const savedGroups = useMemo(() => {
-    const groups = Object.fromEntries(CATS.map((c) => [c.id, []]));
-    if (filter !== 'gemte') return groups;
-    const left = week.homeLeft ?? prefs.atHome;
-    const inWeek = new Set(plan.flatMap((p) => [p.recipeId, ...(p.sides ?? [])]));
-    for (const r of data.recipes) {
-      const cat = catOf(r, saved);
-      if (!cat) continue;
-      // A dish in the week is priced with its tilbehør there, else with the last chosen.
-      const sides = isSide(r) ? [] : plan.find((p) => p.recipeId === r.id)?.sides ?? prefs.sides?.[r.id];
-      groups[cat].push({ recipe: r, price: portionPrice(data, expandRecipe(data, r, sides), prefs.stores, prefs.people, left), inWeek: inWeek.has(r.id) });
-    }
-    for (const c of CATS) groups[c.id].sort(c.make ? (a, b) => a.recipe.title.localeCompare(b.recipe.title, 'da') : (a, b) => a.price - b.price);
-    return groups;
-  }, [data, plan, prefs.stores, prefs.people, prefs.atHome, prefs.sides, week.homeLeft, filter, saved]);
-  const cat = CATS.find((c) => c.id === savedCat);
 
   const [fling, setFling] = useState(null);
   const top = deck[0];
@@ -132,79 +101,13 @@ export function SwipeView({ data, prefs, setPrefs, plan = [], seen, past, week =
         {FILTERS.map((f) => (
           <button
             key={f.id} type="button" className={`tab-link ${filter === f.id ? 'is-on' : ''}`}
-            aria-pressed={filter === f.id} onClick={() => { setPrefs((p) => ({ ...p, diet: f.id })); onSavedCat(null); }}
+            aria-pressed={filter === f.id} onClick={() => setPrefs((p) => ({ ...p, diet: f.id }))}
           >
             {f.label}
           </button>
         ))}
       </nav>
 
-      {filter === 'gemte' ? (
-        <div className="saved-view">
-          {!cat ? (
-            <ul className="saved-grid">
-              {CATS.map((c) => {
-                const items = savedGroups[c.id];
-                return (
-                  <li key={c.id}>
-                    <button type="button" className="saved-tile saved-tile--cat" onClick={() => onSavedCat(c.id)}>
-                      {items[0] && <DishArt recipe={items[0].recipe} className="card-photo" />}
-                      <span className="card-shade" aria-hidden="true" />
-                      <span className="saved-bottom">
-                        <span className="saved-cat">{c.label}</span>
-                        <span className="saved-sub">{items.length === 0 ? 'Ingen endnu' : `${items.length} ${items.length === 1 ? c.one : c.many}`}</span>
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : (
-            <>
-              <div className="saved-head">
-                <button type="button" className="saved-back" aria-label="Tilbage til Gemte" onClick={() => onSavedCat(null)}>
-                  <Chevron size={18} />
-                </button>
-                <h2>{cat.label}</h2>
-              </div>
-              {savedGroups[cat.id].length === 0 && !cat.make ? (
-                <div className="deck-empty saved-empty">
-                  <p className="deck-empty-title">Ingen {cat.label.toLocaleLowerCase('da-DK')} endnu</p>
-                  <p className="muted">{cat.empty}</p>
-                </div>
-              ) : (
-                <ul className="saved-grid">
-                  {cat.make && (
-                    <li>
-                      <button type="button" className="saved-new" onClick={() => onNew(cat.make)}>
-                        <Plus size={24} />
-                        <span>{cat.makeLabel}</span>
-                      </button>
-                    </li>
-                  )}
-                  {savedGroups[cat.id].map(({ recipe, price, inWeek }) => (
-                    <li key={recipe.id}>
-                      <button type="button" className="saved-tile" onClick={() => onOpen(recipe)}>
-                        <DishArt recipe={recipe} className="card-photo" />
-                        <span className="card-shade" aria-hidden="true" />
-                        <span className="saved-top">
-                          <span className="saved-title">{recipe.title}</span>
-                          <span className="saved-sub">{subOf(recipe)}</span>
-                        </span>
-                        <span className="saved-bottom">
-                          {inWeek && <span className="glass-chip saved-chip">I ugen</span>}
-                          <span className="saved-price">{krSmall(price)}<small>pr. portion</small></span>
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </>
-          )}
-        </div>
-      ) : (
-      <>
       <div className="deck">
         {deck.length === 0 && (
           <div className="deck-empty">
@@ -293,8 +196,6 @@ export function SwipeView({ data, prefs, setPrefs, plan = [], seen, past, week =
           <Plus size={30} />
         </button>
       </div>
-      </>
-      )}
     </div>
   );
 }
