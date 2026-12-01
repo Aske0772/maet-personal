@@ -138,3 +138,18 @@ export function formatAmount(amount, unit) {
   if (unit === 'ml' && amount >= 1000) return `${(amount / 1000).toLocaleString('da-DK')} l`;
   return `${amount.toLocaleString('da-DK')} ${unit}`;
 }
+
+// An amount typed by hand in Hjemme: "250", "1,5", "1,5 kg", "2 l" or "3 stk".
+// unit: the row's unit; units: the units the ingredient can be counted in. A unit
+// written after the number switches the row to it when it can ("300 g" of æbler).
+// Returns { amount, unit }, amount 0 meaning none left, or undefined when it is not
+// an amount of this ingredient.
+export function parseAmount(text, unit, units = [unit]) {
+  const m = String(text).trim().toLowerCase().replace(/\s+/g, '').match(/^(\d+(?:[.,]\d+)?)(kg|g|l|ml|stk)?$/);
+  if (!m) return undefined;
+  let n = Number(m[1].replace(',', '.'));
+  const written = { kg: 'g', l: 'ml' }[m[2]] ?? m[2] ?? unit;
+  if (!units.includes(written)) return undefined;
+  if (m[2] === 'kg' || m[2] === 'l') n *= 1000;
+  return { amount: written === 'stk' ? Math.round(n * 10) / 10 : Math.round(n), unit: written };
+}
