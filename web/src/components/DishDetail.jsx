@@ -5,7 +5,7 @@ import { DIET_LABEL } from './SwipeView.jsx';
 import { priceDish, isExact, coverage, expandRecipe, recipeById } from '../lib/pricing.js';
 import { sideOptions, KIND_LABEL } from '../lib/sides.js';
 import { kr, krSmall, qty, capitalize, sourceParts, freeQty } from '../lib/format.js';
-import { layoutWeek, tapNight, resizeNights, DAY_SHORT, DAY_NAMES } from '../lib/week.js';
+import { layoutWeek, toggleNight, resizeNights, DAY_SHORT, DAY_NAMES } from '../lib/week.js';
 
 // Order of ingredient groups in the dish view (keys from server CATEGORIES).
 const CATEGORY_ORDER = ['kod', 'fisk', 'gront', 'mejeri', 'brod', 'kolonial', 'frost'];
@@ -156,7 +156,7 @@ export function DishDetail({
               <Counter label="Dage" value={days} max={7} onChange={changeDays} />
               <Counter label="Personer" value={people} max={12} onChange={setPeople} />
             </div>
-            <DayPicker nights={shownNights} onTap={(d) => setNights(tapNight(nights, days, d))} />
+            <DayPicker nights={shownNights} onTap={(d) => { const n = toggleNight(shownNights, d); setNights(n); setDays(n.length); }} />
           </>
         )}
 
@@ -552,8 +552,8 @@ function IngredientBody({ line, storesById, week }) {
   );
 }
 
-// Seven evenings, Monday first. Every evening the dish is eaten lights up: tap one to
-// start there, tap a free one to move the latest evening to it.
+// Seven evenings, Monday first. Every evening the dish is eaten lights up; each is
+// switched on and off with a tap, and Dage follows.
 function DayPicker({ nights, onTap }) {
   return (
     <div className="counter" role="group" aria-label="Aftener">

@@ -154,13 +154,12 @@ export function moveRun(plan, id, from, to) {
   return placeNights(plan, id, [...rest, ...moved]);
 }
 
-// The day picker: tapping an evening. With none chosen, or on one already chosen,
-// the dish gets that evening and the next ones in a row; on a free evening it takes
-// the place of the latest chosen one ("onsdag og torsdag", tap lørdag → "onsdag og lørdag").
-export function tapNight(nights, days, tapped) {
-  if (days === 1) return [tapped];
-  if (!nights || nights.length !== days || nights.includes(tapped)) return range(clampStart(tapped, days), days);
-  return sorted([...sorted(nights).slice(0, -1), tapped]);
+// The day picker: every evening is switched on and off on its own, like the repeat
+// days of an alarm. The last evening stays, so a dish always has one.
+export function toggleNight(nights, tapped) {
+  const n = nights ?? [];
+  if (!n.includes(tapped)) return sorted([...n, tapped]);
+  return n.length > 1 ? n.filter((d) => d !== tapped) : n;
 }
 
 // More or fewer evenings: an extra one goes after the last (or before the first at
