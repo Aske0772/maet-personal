@@ -8,12 +8,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 24 }
+        with:
+          node-version: 24
       - run: npm ci --prefix server && npm ci --prefix web
       - run: npm run build --prefix web
-        env: { BASE_PATH: /, VITE_WEEK_URL: week.json, VITE_CATALOG_URL: catalog-{store}.json }
+        env:
+          BASE_PATH: /
+          VITE_WEEK_URL: week.json
+          VITE_CATALOG_URL: 'catalog-{store}.json'
       - uses: actions/cache/restore@v4
-        with: { path: server/data/cache, key: none, restore-keys: shelf-cache- }
+        with:
+          path: server/data/cache
+          key: none
+          restore-keys: shelf-cache-
       - run: npm run export --prefix server -- ../web/dist
       - run: |
           cd web && npx --yes playwright@1.49 install chromium >/dev/null
