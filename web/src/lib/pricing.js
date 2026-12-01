@@ -23,11 +23,21 @@ export function recipeById(data) {
 // A main course with its tilbehør as one recipe, for prices, the list and Hjemme:
 // each side scaled from its own servings to the main's, and the same ingredient
 // summed (agurk in the dish and in the salad is one need). Unknown ids are dropped.
-export function expandRecipe(data, recipe, sideIds = []) {
-  if (!recipe || !sideIds?.length) return recipe;
+// added: what the user put in the dish on top of the recipe, for the recipe's own
+// number of servings: { items: [{ id, amount, unit }], free: ['name without a price'] }.
+// Same as pantry.js toOwnUnit (which imports this file).
+const inOwnUnit = (amount, unit, ing) => {
+  if (unit === 'g' && ing.unit === 'stk' && ing.gPerStk) return amount / ing.gPerStk;
+  if (unit === 'stk' && ing.unit === 'g' && ing.gPerStk) return amount * ing.gPerStk;
+  return amount;
+};
+export const hasAdded = (added) => (added?.items?.length ?? 0) + (added?.free?.length ?? 0) > 0;
+
+export function expandRecipe(data, recipe, sideIds = [], added = null) {
+  if (!recipe) return recipe;
   const byId = recipeById(data);
-  const sides = sideIds.map((id) => byId[id]).filter(isSide);
-  if (!sides.length) return recipe;
+  const sides = (sideIds ?? []).map((id) => byId[id]).filter(isSide);
+  if (!sides.length && !hasAdded(added)) return recipe;
   const qty = new Map(recipe.ingredients.map(({ id, qty: q }) => [id, q]));
   const extra = [...(recipe.extra ?? [])];
   for (const side of sides) {
@@ -35,6 +45,11 @@ export function expandRecipe(data, recipe, sideIds = []) {
     for (const { id, qty: q } of side.ingredients) qty.set(id, (qty.get(id) ?? 0) + q * f);
     for (const x of side.extra ?? []) extra.push({ ...x, amount: x.amount == null ? null : x.amount * f });
   }
+  for (const x of added?.items ?? []) {
+    const ing = data.ingredients[x.id];
+    if (ing && x.amount > 0) qty.set(x.id, (qty.get(x.id) ?? 0) + inOwnUnit(x.amount, x.unit, ing));
+  }
+  for (const name of added?.free ?? []) if (!extra.some((x) => x.name === name)) extra.push({ name, amount: null, unit: null });
   return { ...recipe, ingredients: [...qty].map(([id, q]) => ({ id, qty: q })), extra, sides: sides.map((x) => x.id) };
 }
 const packsFor = (need, packSize) => Math.max(1, Math.ceil(need / packSize - EPS));
@@ -168,7 +183,7 @@ export function shoppingList(data, plan, { stores, atHome = [], extras = [], adj
   const unpriced = new Map();
   let meals = 0;
   for (const item of plan) {
-    const recipe = expandRecipe(data, recipes[item.recipeId], item.sides);
+    const recipe = expandRecipe(data, recipes[item.recipeId], item.sides, item.added);
     if (!recipe) continue;
     meals += item.people * item.days;
     const factor = (item.people * item.days) / recipe.serves;
@@ -323,7 +338,7 @@ export function addedCost(data, plan, newItem, opts) {
 // leaves 500 g in the bag: fromWeek 500, buy 100, cost = whatever the list now
 // buys on top. `base` is the list without the dish, when the caller has it.
 export function coverage(data, plan, newItem, opts, base = shoppingList(data, plan, opts)) {
-  const recipe = expandRecipe(data, recipeById(data)[newItem.recipeId], newItem.sides);
+  const recipe = expandRecipe(data, recipeById(data)[newItem.recipeId], newItem.sides, newItem.added);
   if (!recipe) return { lines: [], total: 0 };
   const next = [...plan, { id: '__new', ...newItem }];
   const adjust = keepAdjust(data, plan, next, opts, base);

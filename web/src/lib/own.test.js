@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { toRecipe, dietOf, canSave, upsert, removeEverywhere, usedIn } from './own.js';
-import { shoppingList } from './pricing.js';
+import { toRecipe, dietOf, canSave, upsert, removeEverywhere, usedIn, copyOf, withAdded, alaTitle } from './own.js';
+import { shoppingList, expandRecipe } from './pricing.js';
 
 const ingredients = {
   yoghurt: { name: 'græsk yoghurt', cat: 'mejeri', unit: 'g', normal: [500, 15] },
@@ -63,5 +63,38 @@ describe('egne retter', () => {
     const list = shoppingList(data, [{ id: 'p', recipeId: 'own-1', people: 4, days: 1 }], { stores: ['netto'] });
     expect(list.dishTotal).toBe(22);
     expect(list.unpriced.map((u) => u.name)).toEqual(['sumakdrys']);
+  });
+});
+
+describe('tilføjede ingredienser', () => {
+  const ret = { id: 'gryde', title: 'Gryde', serves: 4, image: 'foto.jpg', minutes: 30, steps: ['Steg.', 'Kog.'],
+    ingredients: [{ id: 'kylling', qty: 400 }, { id: 'agurk', qty: 1 }], extra: [{ name: 'laurbær', amount: 1, unit: 'stk' }] };
+  const added = { items: [{ id: 'yoghurt', amount: 200, unit: 'g' }, { id: 'agurk', amount: 300, unit: 'g' }], free: ['sumak'] };
+  const data = { ingredients, recipes: [ret], offers: {} };
+
+  it('tæller med i retten og på indkøbslisten', () => {
+    const full = expandRecipe(data, ret, [], added);
+    expect(full.ingredients).toEqual([{ id: 'kylling', qty: 400 }, { id: 'agurk', qty: 2 }, { id: 'yoghurt', qty: 200 }]);
+    expect(full.extra.map((x) => x.name)).toEqual(['laurbær', 'sumak']);
+    const list = shoppingList(data, [{ id: 'p', recipeId: 'gryde', days: 1, people: 4, staples: [], added }], { stores: [] });
+    expect(Object.keys(list.needs).sort()).toEqual(['agurk', 'kylling', 'yoghurt']);
+    expect(list.unpriced.map((u) => u.name)).toEqual(['laurbær', 'sumak']);
+  });
+
+  it('gemmes som en kopi à la brugeren, med foto og fremgangsmåde', () => {
+    const store = { recipes: [] };
+    const copy = copyOf(ret, added, 'Aske', ingredients, store);
+    expect(copy).toMatchObject({ title: 'Gryde à la Aske', course: 'main', serves: 4, base: 'gryde', image: 'foto.jpg', minutes: 30, method: 'Steg.\nKog.' });
+    expect(copy.items).toEqual([{ id: 'kylling', amount: 400, unit: 'g' }, { id: 'agurk', amount: 2, unit: 'stk' }, { id: 'yoghurt', amount: 200, unit: 'g' }]);
+    expect(copy.free).toEqual(['laurbær', 'sumak']);
+    const r = toRecipe(copy, ingredients);
+    expect(r).toMatchObject({ own: true, image: 'foto.jpg', minutes: 30, base: 'gryde' });
+    expect(alaTitle('Gryde', 'Aske', { recipes: [copy] })).toBe('Gryde à la Aske 2');
+  });
+
+  it('gemmes ind i en egen ret', () => {
+    const next = withAdded(tzatziki, { items: [{ id: 'yoghurt', amount: 100, unit: 'g' }], free: ['sumakdrys', 'mynte'] }, ingredients);
+    expect(next.items.find((x) => x.id === 'yoghurt')).toEqual({ id: 'yoghurt', amount: 600, unit: 'g' });
+    expect(next.free).toEqual(['sumakdrys', 'mynte']);
   });
 });

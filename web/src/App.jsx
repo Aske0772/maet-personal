@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { fetchWeek } from './lib/api.js';
 import { usePersistent } from './lib/persist.js';
-import { keepAdjust, shoppingList } from './lib/pricing.js';
+import { keepAdjust, shoppingList, hasAdded } from './lib/pricing.js';
 import { archiveWeek } from './lib/rank.js';
 import { moveItem, moveRun, placeNights, DAY_NAMES } from './lib/week.js';
 import { Onboarding } from './components/Onboarding.jsx';
@@ -16,7 +16,7 @@ import { StorePicker } from './components/StorePicker.jsx';
 import { Sheet, Stepper } from './components/ui.jsx';
 import { Cards, Calendar, List, Home } from './components/icons.jsx';
 import { OwnEditor } from './components/OwnEditor.jsx';
-import { OWN, removeEverywhere, toRecipe, upsert, usedIn } from './lib/own.js';
+import { OWN, removeEverywhere, toRecipe, upsert, usedIn, copyOf, withAdded } from './lib/own.js';
 
 // pantry: Hjemme, { [ingredientId]: { amount, unit } }.
 // picks: the product chosen for an ingredient on the list ({ [ingredientId]: offerId }), kept between weeks.
@@ -24,7 +24,7 @@ import { OWN, removeEverywhere, toRecipe, upsert, usedIn } from './lib/own.js';
 const PREFS = { onboarded: false, stores: [], people: 2, diet: 'alle', atHome: [], pantry: {}, saved: [], budget: null, sides: {}, picks: {} };
 // Weekly state is tagged with the ISO week and starts fresh when the avis changes.
 // extras: products added by hand in "Tilføj vare" ({ id, store, title, price, amount, unit, kind, until, qty }).
-// plan items: { id, recipeId, days, people, staples, sides?, day? } – day 0 = Monday, see lib/week.js;
+// plan items: { id, recipeId, days, people, staples, sides?, added?, day?, nights? } – day 0 = Monday, see lib/week.js;
 // sides: tilbehør recipe ids that follow the dish's day, days and people.
 // adjust: packs bought beyond what the dishes need, per ingredient (+ and − on the list).
 // bought: what the list bought of an ingredient when it was ticked off, so the rest
@@ -152,13 +152,16 @@ export default function App() {
   }, [sheet]);
 
   // nights: the evenings picked in the dish view, or null to take the first free ones.
-  const confirm = ({ days, people, staples, nights, sides = [] }) => {
+  // recipeId: the dish was kept as a copy of the user's own, which the week then uses.
+  // added: ingredients added on top of the recipe, for this week.
+  const confirm = ({ days, people, staples, nights, sides = [], added = null, recipeId = null }) => {
     const { recipe, item } = sheet;
     setState((s) => {
       const id = item?.id ?? crypto.randomUUID();
+      const fields = { recipeId: recipeId ?? recipe.id, days, people, staples, sides, added: hasAdded(added) ? added : undefined };
       let plan = item
-        ? s.plan.map((p) => (p.id === item.id ? { ...p, days, people, staples, sides } : p))
-        : [...s.plan, { id, recipeId: recipe.id, days, people, staples, sides }];
+        ? s.plan.map((p) => (p.id === item.id ? { ...p, ...fields } : p))
+        : [...s.plan, { id, ...fields }];
       if (nights?.length === days) plan = placeNights(plan, id, nights);
       const seen = s.seen.includes(recipe.id) ? s.seen : [...s.seen, recipe.id];
       // Extra packs from + become the new dish's packs, as its price promised.
@@ -169,10 +172,12 @@ export default function App() {
   };
 
   // The new dish takes the old one's place, days and people; the old one goes back in the deck.
-  const replace = (old, { staples, sides = [] }) => {
+  const replace = (old, { staples, sides = [], added = null }) => {
     const { recipe } = sheet;
     setState((s) => {
-      const plan = s.plan.map((p) => (p.id === old.id ? { ...p, id: crypto.randomUUID(), recipeId: recipe.id, staples, sides } : p));
+      const plan = s.plan.map((p) => (p.id === old.id
+        ? { ...p, id: crypto.randomUUID(), recipeId: recipe.id, staples, sides, added: hasAdded(added) ? added : undefined }
+        : p));
       const seen = s.seen.filter((x) => x !== old.recipeId);
       return { ...s, plan, seen: seen.includes(recipe.id) ? seen : [...seen, recipe.id] };
     });
@@ -217,6 +222,17 @@ export default function App() {
     if (sheet?.recipe.id === id) setSheet(null);
     setEditor(null);
   };
+  // A dish with what the user added, kept as "Ret à la Navn" in the catalog. → its id
+  const saveCopy = (recipe, added, name) => {
+    const dish = copyOf(recipe, added, name, data.ingredients, own);
+    setOwn((o) => upsert(o, dish));
+    if (name && name !== storedPrefs.name) setPrefs((p) => ({ ...p, name }));
+    return dish.id;
+  };
+  const saveIntoOwn = (id, added) => setOwn((o) => {
+    const dish = o.recipes.find((r) => r.id === id);
+    return dish ? upsert(o, withAdded(dish, added, data.ingredients)) : o;
+  });
   const editOwn = (id) => {
     const initial = own.recipes.find((r) => r.id === id);
     if (initial) setEditor({ course: initial.course, initial });
@@ -381,6 +397,7 @@ export default function App() {
           key={sheet.recipe.id + (sheet.item?.id ?? '')}
           data={data} recipe={open} item={sheet.item} mode={sheet.mode} prefs={prefs} plan={state.plan} week={week}
           onToggleSave={(id) => setPrefs((p) => ({ ...p, saved: toggleIn(p.saved, id) }))}
+          onSaveCopy={saveCopy} onSaveOwn={saveIntoOwn} catalog={own}
           onEdit={editOwn} onNewSide={(onSaved) => setEditor({ course: 'side', onSaved })}
           onAttach={(itemId) => {
             setState((s) => ({ ...s, plan: s.plan.map((p) => (p.id === itemId && !(p.sides ?? []).includes(open.id) ? { ...p, sides: [...(p.sides ?? []), open.id] } : p)) }));

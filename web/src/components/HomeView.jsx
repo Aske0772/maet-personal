@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { fetchCatalog } from '../lib/api.js';
 import { capitalize, krSmall, productSize, andList } from '../lib/format.js';
 import { nameScore, wordsOf } from '../lib/search.js';
-import { formatAmount, pantryAmounts, parseAmount, startAmount, stepFor, unitsFor, usesPantry } from '../lib/pantry.js';
+import { formatAmount, pantryAmounts, startAmount, stepFor, unitsFor, usesPantry } from '../lib/pantry.js';
+import { AmountField } from './AmountField.jsx';
 import { portionPrice, isSide } from '../lib/pricing.js';
 import { SwipeRow, SearchField, useAsking } from './SwipeRow.jsx';
 import { Minus, Plus, X, Chevron } from './icons.jsx';
@@ -226,7 +227,10 @@ function PantryRow({ ing, entry, uses, onSet, asking, onAsk, onDelete }) {
           <button type="button" aria-label={`Mindre ${ing.name}`} onClick={() => step(-1)}>
             {entry.amount <= stepFor(entry.unit, entry.amount) ? <X size={16} /> : <Minus size={16} />}
           </button>
-          <AmountField ing={ing} entry={entry} onSet={onSet} />
+          <AmountField
+            className="qty-n home-amount" amount={entry.amount} unit={entry.unit} units={units} name={ing.name}
+            onSet={(typed) => onSet(typed.amount > 0 ? typed : null)}
+          />
           <button type="button" aria-label={`Mere ${ing.name}`} onClick={() => step(1)}><Plus size={16} /></button>
         </span>
         {units.length > 1 && (
@@ -236,43 +240,5 @@ function PantryRow({ ing, entry, uses, onSet, asking, onAsk, onDelete }) {
         )}
       </span>
     </SwipeRow>
-  );
-}
-
-// The amount in the middle of − and +: tap it to type the amount yourself.
-// Enter or tapping away saves it; 0 removes the row, anything else that is not a number keeps the old amount.
-function AmountField({ ing, entry, onSet }) {
-  const [text, setText] = useState(null); // null while not typing
-  const unit = entry.unit;
-  const commit = () => {
-    if (text == null) return;
-    const typed = parseAmount(text, unit, unitsFor(ing));
-    setText(null);
-    if (!typed) return;
-    onSet(typed.amount > 0 ? typed : null);
-  };
-  if (text == null) {
-    return (
-      <button
-        type="button" className="qty-n home-amount" aria-live="polite" aria-label={`${formatAmount(entry.amount, entry.unit)} – skriv mængden`}
-        onClick={() => setText(String(entry.amount).replace('.', ','))}
-      >
-        {formatAmount(entry.amount, entry.unit)}
-      </button>
-    );
-  }
-  return (
-    <span className="qty-n home-amount home-amount--edit">
-      <input
-        autoFocus type="text" inputMode="decimal" enterKeyHint="done" aria-label={`Hvor meget ${ing.name} i ${unit}`}
-        value={text} onChange={(e) => setText(e.target.value)} onBlur={commit}
-        onFocus={(e) => e.target.select()}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter') e.currentTarget.blur();
-          if (e.key === 'Escape') { e.stopPropagation(); setText(null); }
-        }}
-      />
-      <span>{unit}</span>
-    </span>
   );
 }
