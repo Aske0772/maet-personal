@@ -200,7 +200,6 @@ export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide
               <p className="shop-group-hint">Træk en ret op på en aften, eller gør en anden ret kortere.</p>
             </section>
           )}
-          <p className="muted small center">Hold en ret nede ved prikkerne – eller hvor som helst – for at flytte den til en anden aften. Retter med samme varer deler pakkerne og prisen.</p>
 
           {ideas.length > 0 && (
             <section className="shop-group" aria-label="Brug det, du allerede har">
