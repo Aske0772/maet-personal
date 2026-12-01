@@ -7,6 +7,7 @@ import { AmountField } from './AmountField.jsx';
 import { portionPrice, isSide } from '../lib/pricing.js';
 import { SwipeRow, SearchField, useAsking } from './SwipeRow.jsx';
 import { Minus, Plus, X, Chevron } from './icons.jsx';
+import { DishArt } from './ui.jsx';
 
 const LIMIT = 12;
 const IDEAS = 6;
@@ -182,15 +183,17 @@ export function HomeView({ data, prefs, pantry, onChange, onOpen, week = {}, car
       {ideas.length > 0 && (
         <section className="shop-group" aria-label="Retter med det, du har">
           <h2 className="shop-group-title"><span>Retter med det, du har</span></h2>
-          <ul className="shop-items">
+          <ul className="week-list">
             {ideas.map(({ recipe, uses, price }) => (
-              <li key={recipe.id} className="shop-item">
-                <button type="button" className="home-idea" onClick={() => onOpen(recipe)}>
-                  <span className="shop-text">
-                    <span className="shop-name">{recipe.title}</span>
-                    <span className="shop-product">Bruger {andList(uses.map((u) => ings[u].name))}</span>
+              <li key={recipe.id}>
+                <button type="button" className="week-item" onClick={() => onOpen(recipe)}>
+                  <DishArt recipe={recipe} className="week-bg" />
+                  <span className="week-shade" aria-hidden="true" />
+                  <span className="week-text">
+                    <span className="week-title">{recipe.title}</span>
+                    <span className="week-sub">Bruger {andList(uses.map((u) => ings[u].name))}</span>
                   </span>
-                  <span className="shop-price">{krSmall(price)}<small className="muted"> /portion</small></span>
+                  <span className="week-price">{krSmall(price)}<small> /portion</small></span>
                 </button>
               </li>
             ))}

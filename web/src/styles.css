@@ -507,6 +507,8 @@ ul, ol { margin: 0; padding: 0; }
 .week-text { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .week-item .muted { color: rgba(255, 255, 255, 0.82); }
 .week-title { font-size: 16px; font-weight: 700; }
+.week-sub { font-size: 13px; opacity: 0.85; }
+.week-price small { font-size: 12px; font-weight: 500; opacity: 0.85; }
 .week-price { font-weight: 700; font-variant-numeric: tabular-nums; }
 /* Week as seven evenings: day labels on the left, dishes span the evenings they cover. */
 .week-grid {
@@ -769,10 +771,6 @@ ul, ol { margin: 0; padding: 0; }
   .home-row-body { transition: opacity 0.2s ease; }
   .home-delete { animation: none; }
 }
-.home-idea {
-  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; color: inherit; font: inherit;
-}
-.home-idea::after { content: ''; position: absolute; inset: 0; border-radius: 18px; }
 
 /* Ugebudget in the week summary */
 .budget { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
