@@ -12,7 +12,7 @@ const FILTERS = [
   { id: 'fisk', label: 'Fisk' },
   { id: 'vegetar', label: 'Vegetar' },
   { id: 'hurtig', label: 'Hurtig' },
-  { id: 'hjemme', label: 'Det du har' }
+  { id: 'hjemme', label: 'Råvarer til overs' }
 ];
 
 export const DIET_LABEL = { kod: 'Kød', fisk: 'Fisk', vegetar: 'Vegetar' };
@@ -22,7 +22,7 @@ export const DIET_LABEL = { kod: 'Kød', fisk: 'Fisk', vegetar: 'Vegetar' };
 // what it adds per portion is at most this share of its own portion price.
 export const REUSE_SHARE = 0.6;
 
-// "Det du har": dishes using Hjemme or what the week's dishes leave over.
+// "Råvarer til overs": dishes using Hjemme or what the week's dishes leave over.
 const passes = (filter, recipe, home, reuses) => {
   if (filter === 'hurtig') return recipe.minutes <= 30;
   if (filter === 'hjemme') return home.length > 0 || reuses;
@@ -57,7 +57,7 @@ export function SwipeView({ data, prefs, setPrefs, plan = [], seen, past, week =
         // With the tilbehør chosen for it, when there is any.
         const price = portionPrice(data, expandRecipe(data, r, prefs.sides?.[r.id]), prefs.stores, prefs.people, left);
         const r2 = reuse.get(r.id);
-        // In "Det du har" every dish using the week's rest counts; else only cheap ones.
+        // In "Råvarer til overs" every dish using the week's rest counts; else only cheap ones.
         const reuses = r2 && (filter === 'hjemme' || r2.perMeal <= REUSE_SHARE * price) ? r2 : null;
         return { recipe: r, heroes: heroOffers(data, r, prefs.stores), price: reuses ? reuses.perMeal : price, reuses, home };
       });
