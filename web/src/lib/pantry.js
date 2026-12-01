@@ -1,7 +1,7 @@
 import { expandRecipe } from './pricing.js';
 // Hjemme: what's in the cupboard, per ingredient. Stored on the phone as
-// prefs.pantry = { [ingredientId]: { amount, unit } }, where amount is in `unit`
-// and null means "har nok" (enough for anything – the old "har hjemme").
+// prefs.pantry = { [ingredientId]: { amount, unit } }, where amount is in `unit`.
+// Older phones may still hold amount null ("har nok"); migratePantry turns it into a pack.
 
 // Units the user can type an amount in for an ingredient: its own, plus grams ↔
 // pieces when we know what a piece weighs.
@@ -49,11 +49,19 @@ export function startAmount(ing, product) {
   return { amount: ing.normal[0], unit: ing.unit };
 }
 
-// Old "har hjemme" ids become "har nok" entries.
-export function migrateAtHome(prefs) {
-  if (!prefs.atHome?.length) return prefs;
+// "Har nok" is gone: the old "har hjemme" ids and entries without an amount become
+// a normal pack of the ingredient, which can then be changed like any other amount.
+// Returns prefs itself when there is nothing to change.
+export function migratePantry(prefs, ingredients) {
+  const old = Object.entries(prefs.pantry ?? {}).filter(([, e]) => e?.amount == null);
+  if (!prefs.atHome?.length && !old.length) return prefs;
   const pantry = { ...(prefs.pantry ?? {}) };
-  for (const id of prefs.atHome) pantry[id] ??= { amount: null, unit: null };
+  for (const id of prefs.atHome ?? []) pantry[id] ??= { amount: null, unit: null };
+  for (const [id, entry] of Object.entries(pantry)) {
+    if (entry?.amount != null) continue;
+    if (ingredients[id]) pantry[id] = startAmount(ingredients[id]);
+    else delete pantry[id];
+  }
   return { ...prefs, pantry, atHome: [] };
 }
 
@@ -133,7 +141,6 @@ export function carryOver(data, week, pantry = {}, fallback = {}) {
 }
 
 export function formatAmount(amount, unit) {
-  if (amount == null) return 'Har nok';
   if (unit === 'g' && amount >= 1000) return `${(amount / 1000).toLocaleString('da-DK')} kg`;
   if (unit === 'ml' && amount >= 1000) return `${(amount / 1000).toLocaleString('da-DK')} l`;
   return `${amount.toLocaleString('da-DK')} ${unit}`;

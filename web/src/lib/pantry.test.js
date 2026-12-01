@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { toOwnUnit, pantryAmounts, startAmount, migrateAtHome, stepFor, unitsFor, usesPantry, carryOver, fromOwnUnit, parseAmount } from './pantry.js';
+import { toOwnUnit, pantryAmounts, startAmount, migratePantry, stepFor, unitsFor, usesPantry, carryOver, fromOwnUnit, parseAmount } from './pantry.js';
 
 const loeg = { name: 'løg', unit: 'stk', gPerStk: 100, normal: [10, 12] };
 const pasta = { name: 'pasta', unit: 'g', normal: [500, 10] };
@@ -21,7 +21,13 @@ describe('pantry', () => {
     expect(startAmount(pasta)).toEqual({ amount: 500, unit: 'g' });
   });
   it('turns the old "har hjemme" list into "har nok"', () => {
-    expect(migrateAtHome({ atHome: ['loeg'], pantry: {} })).toEqual({ atHome: [], pantry: { loeg: { amount: null, unit: null } } });
+    const ings = { loeg, pasta };
+    expect(migratePantry({ atHome: ['loeg'], pantry: {} }, ings)).toEqual({ atHome: [], pantry: { loeg: { amount: 10, unit: 'stk' } } });
+    // "Har nok" becomes a normal pack; amounts stay; unknown ingredients go.
+    expect(migratePantry({ pantry: { pasta: { amount: null, unit: null }, loeg: { amount: 2, unit: 'stk' }, x: { amount: null } } }, ings).pantry)
+      .toEqual({ pasta: { amount: 500, unit: 'g' }, loeg: { amount: 2, unit: 'stk' } });
+    const same = { pantry: { loeg: { amount: 2, unit: 'stk' } } };
+    expect(migratePantry(same, ings)).toBe(same);
   });
   it('steps sensibly', () => {
     expect(stepFor('stk', 3)).toBe(1);

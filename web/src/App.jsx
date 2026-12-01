@@ -11,14 +11,14 @@ import { WeekView } from './components/WeekView.jsx';
 import { ListView } from './components/ListView.jsx';
 import { HomeView } from './components/HomeView.jsx';
 import { LibraryView } from './components/LibraryView.jsx';
-import { carryOver, migrateAtHome, pantryAmounts } from './lib/pantry.js';
+import { carryOver, migratePantry, pantryAmounts } from './lib/pantry.js';
 import { StorePicker } from './components/StorePicker.jsx';
 import { Sheet, Stepper } from './components/ui.jsx';
 import { Cards, Calendar, List, Home } from './components/icons.jsx';
 import { OwnEditor } from './components/OwnEditor.jsx';
 import { OWN, removeEverywhere, toRecipe, upsert, usedIn } from './lib/own.js';
 
-// pantry: Hjemme, { [ingredientId]: { amount, unit } } – amount null means "har nok".
+// pantry: Hjemme, { [ingredientId]: { amount, unit } }.
 // sides: the tilbehør last chosen per dish ({ [recipeId]: [sideId] }), kept when a dish is closed without adding it.
 const PREFS = { onboarded: false, stores: [], people: 2, diet: 'alle', atHome: [], pantry: {}, saved: [], budget: null, sides: {} };
 // Weekly state is tagged with the ISO week and starts fresh when the avis changes.
@@ -47,10 +47,10 @@ export default function App() {
   const [error, setError] = useState(null);
   const [waiting, setWaiting] = useState(false);
   const [storedPrefs, setPrefs] = usePersistent('mad.prefs', PREFS);
-  // The old "har hjemme" list lives on as "har nok" entries in Hjemme.
+  // "Har nok" (and the old "har hjemme" list) become normal amounts in Hjemme.
   useEffect(() => {
-    if (storedPrefs.atHome?.length) setPrefs(migrateAtHome);
-  }, [storedPrefs.atHome, setPrefs]);
+    if (fetched) setPrefs((p) => migratePantry(p, fetched.ingredients));
+  }, [fetched, storedPrefs.atHome, storedPrefs.pantry, setPrefs]);
   // Every price in the app reads atHome: what Hjemme holds, in each ingredient's unit.
   const home = useMemo(
     () => (data ? pantryAmounts(storedPrefs.pantry, data.ingredients) : {}),
