@@ -50,6 +50,98 @@ export function usePullDown(onClose) {
   return ref;
 }
 
+// Swipe in from the left edge to go back, like a pushed page on iPhone: the page
+// follows the finger and shows the page it goes back to under it (`under`), which
+// slides in from a little to the left. Past a third of the width (or with a flick)
+// it goes back; else it springs into place. onBack null: an ordinary page.
+const EDGE_PX = 28;
+export function PushPage({ under = null, onBack, className = 'page', children }) {
+  const [el, ref] = useState(null);
+  const [underEl, underRef] = useState(null);
+  const back = useRef(onBack);
+  back.current = onBack;
+  useEffect(() => {
+    if (!el) return undefined;
+    let g = null; // { x, y, t, on, dx, w }
+    const reset = () => {
+      for (const k of ['transition', 'transform', 'boxShadow', 'background', 'minHeight', 'position', 'zIndex']) el.style[k] = '';
+      if (underEl) underEl.style.cssText = '';
+    };
+    const paint = (dx) => {
+      const p = dx / g.w;
+      el.style.transform = `translateX(${dx}px)`;
+      if (underEl) {
+        underEl.style.transform = `translateX(${-28 * (1 - p)}%)`;
+        underEl.style.filter = `brightness(${0.9 + 0.1 * p})`;
+      }
+    };
+    const start = (e) => {
+      const t = e.touches[0];
+      // Not when a sheet or a dish is open on top of the page.
+      const covered = document.querySelector('[role="dialog"]');
+      g = back.current && !covered && e.touches.length === 1 && t.clientX <= EDGE_PX ? { x: t.clientX, y: t.clientY, t: Date.now(), on: false, dx: 0 } : null;
+    };
+    const lift = () => {
+      const box = (el.closest('.main') ?? document.documentElement).getBoundingClientRect();
+      g.w = el.offsetWidth;
+      Object.assign(el.style, {
+        position: 'relative', zIndex: '1', background: 'var(--bg)', minHeight: `${box.height}px`,
+        boxShadow: '-14px 0 30px -16px rgba(0, 0, 0, 0.35)', transition: 'none'
+      });
+      if (underEl) {
+        Object.assign(underEl.style, {
+          display: 'block', top: `${box.top}px`, left: `${box.left}px`, width: `${box.width}px`, height: `${box.height}px`, transition: 'none'
+        });
+      }
+    };
+    const move = (e) => {
+      if (!g) return;
+      const dx = e.touches[0].clientX - g.x;
+      const dy = e.touches[0].clientY - g.y;
+      if (!g.on) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) > dx) { g = null; return; } // a scroll
+        if (dx < 8) return;
+        g.on = true;
+        lift();
+      }
+      e.preventDefault();
+      g.dx = Math.max(0, dx);
+      paint(g.dx);
+    };
+    const end = () => {
+      if (!g?.on) { g = null; return; }
+      const gone = g.dx > g.w / 3 || (g.dx > 40 && g.dx / (Date.now() - g.t) > 0.5);
+      const ease = 'transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.22s ease';
+      el.style.transition = ease;
+      if (underEl) underEl.style.transition = ease;
+      paint(gone ? g.w : 0);
+      g = null;
+      setTimeout(() => {
+        if (gone) back.current?.();
+        reset();
+      }, 210);
+    };
+    // On the document: the edge is outside the page's own padding box.
+    document.addEventListener('touchstart', start, { passive: true });
+    document.addEventListener('touchmove', move, { passive: false });
+    document.addEventListener('touchend', end);
+    document.addEventListener('touchcancel', end);
+    return () => {
+      document.removeEventListener('touchstart', start);
+      document.removeEventListener('touchmove', move);
+      document.removeEventListener('touchend', end);
+      document.removeEventListener('touchcancel', end);
+      reset();
+    };
+  }, [el, underEl]);
+  return (
+    <>
+      {under && onBack && <div className="push-under" ref={underRef} aria-hidden="true" inert="">{under}</div>}
+      <div className={className} ref={ref}>{children}</div>
+    </>
+  );
+}
+
 export function Sheet({ open, onClose, children, label }) {
   useEffect(() => {
     if (!open) return;

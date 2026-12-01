@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { DishArt } from './ui.jsx';
+import { DishArt, PushPage } from './ui.jsx';
 import { Plus, Chevron } from './icons.jsx';
 import { DIET_LABEL } from './SwipeView.jsx';
 import { KIND_LABEL } from '../lib/sides.js';
@@ -45,49 +45,48 @@ export function LibraryView({ data, prefs, plan = [], week = {}, pantryCount = 0
   );
 
   const cat = CATS.find((c) => c.id === catId);
-  if (!cat) {
-    return (
-      <div className="page">
-        <header className="page-head"><h1>Hjemme</h1></header>
-        <ul className="saved-grid">
-          <li className="saved-wide">
-            <button type="button" className="saved-tile saved-tile--cat saved-tile--home" onClick={() => onCat('hjemme')}>
-              {homeDishes.find((r) => r.image) && <DishArt recipe={homeDishes.find((r) => r.image)} className="card-photo" />}
-              <span className="card-shade" aria-hidden="true" />
-              {carried && <span className="glass-chip saved-chip saved-new-chip">Nyt fra sidste uge</span>}
-              <span className="saved-bottom">
-                <span className="saved-cat">Hjemme</span>
-                <span className="saved-sub">
-                  {pantryCount === 0
-                    ? 'Skriv, hvad du har i køleskab og skab'
-                    : `${pantryCount} ${pantryCount === 1 ? 'vare' : 'varer'}${homeDishes.length ? ` · ${homeDishes.length} retter kan bruge det` : ''}`}
-                </span>
+  const overview = (
+    <div className="page">
+      <header className="page-head"><h1>Hjemme</h1></header>
+      <ul className="saved-grid">
+        <li className="saved-wide">
+          <button type="button" className="saved-tile saved-tile--cat saved-tile--home" onClick={() => onCat('hjemme')}>
+            {homeDishes.find((r) => r.image) && <DishArt recipe={homeDishes.find((r) => r.image)} className="card-photo" />}
+            <span className="card-shade" aria-hidden="true" />
+            {carried && <span className="glass-chip saved-chip saved-new-chip">Nyt fra sidste uge</span>}
+            <span className="saved-bottom">
+              <span className="saved-cat">Hjemme</span>
+              <span className="saved-sub">
+                {pantryCount === 0
+                  ? 'Skriv, hvad du har i køleskab og skab'
+                  : `${pantryCount} ${pantryCount === 1 ? 'vare' : 'varer'}${homeDishes.length ? ` · ${homeDishes.length} retter kan bruge det` : ''}`}
               </span>
-            </button>
-          </li>
-          {CATS.map((c) => {
-            const items = groups[c.id];
-            const art = items.find((x) => x.recipe.image) ?? items[0];
-            return (
-              <li key={c.id}>
-                <button type="button" className="saved-tile saved-tile--cat" onClick={() => onCat(c.id)}>
-                  {art && <DishArt recipe={art.recipe} className="card-photo" />}
-                  <span className="card-shade" aria-hidden="true" />
-                  <span className="saved-bottom">
-                    <span className="saved-cat">{c.label}</span>
-                    <span className="saved-sub">{items.length === 0 ? 'Ingen endnu' : `${items.length} ${items.length === 1 ? c.one : c.many}`}</span>
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    );
-  }
+            </span>
+          </button>
+        </li>
+        {CATS.map((c) => {
+          const items = groups[c.id];
+          const art = items.find((x) => x.recipe.image) ?? items[0];
+          return (
+            <li key={c.id}>
+              <button type="button" className="saved-tile saved-tile--cat" onClick={() => onCat(c.id)}>
+                {art && <DishArt recipe={art.recipe} className="card-photo" />}
+                <span className="card-shade" aria-hidden="true" />
+                <span className="saved-bottom">
+                  <span className="saved-cat">{c.label}</span>
+                  <span className="saved-sub">{items.length === 0 ? 'Ingen endnu' : `${items.length} ${items.length === 1 ? c.one : c.many}`}</span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+  if (!cat) return overview;
 
   return (
-    <div className="page">
+    <PushPage under={overview} onBack={() => onCat(null)}>
       <div className="saved-head">
         <button type="button" className="saved-back" aria-label="Tilbage til Hjemme" onClick={() => onCat(null)}>
           <Chevron size={18} />
@@ -127,6 +126,6 @@ export function LibraryView({ data, prefs, plan = [], week = {}, pantryCount = 0
           ))}
         </ul>
       )}
-    </div>
+    </PushPage>
   );
 }
