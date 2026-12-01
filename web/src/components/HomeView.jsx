@@ -5,14 +5,14 @@ import { nameScore, wordsOf } from '../lib/search.js';
 import { formatAmount, pantryAmounts, startAmount, stepFor, unitsFor, usesPantry } from '../lib/pantry.js';
 import { portionPrice, isSide } from '../lib/pricing.js';
 import { gesture, pull, commits } from '../lib/swipe.js';
-import { Minus, Plus, X } from './icons.jsx';
+import { Minus, Plus, X, Chevron } from './icons.jsx';
 
 const LIMIT = 12;
 const IDEAS = 6;
 
 // Hjemme: what's in the cupboard. Search an ingredient (or a product that is one),
 // set how much you have, and the dishes use it first: their price leaves it out.
-export function HomeView({ data, prefs, pantry, onChange, onOpen, week = {}, carried = null, onDismissCarried }) {
+export function HomeView({ data, prefs, pantry, onChange, onOpen, week = {}, carried = null, onDismissCarried, onBack }) {
   const [query, setQuery] = useState('');
   const [catalog, setCatalog] = useState(null);
   const [loadError, setLoadError] = useState('');
@@ -115,9 +115,14 @@ export function HomeView({ data, prefs, pantry, onChange, onOpen, week = {}, car
 
   return (
     <div className="page">
-      <header className="page-head">
+      <div className="saved-head">
+        {onBack && (
+          <button type="button" className="saved-back" aria-label="Tilbage" onClick={onBack}>
+            <Chevron size={18} />
+          </button>
+        )}
         <h1>Hjemme</h1>
-      </header>
+      </div>
       <p className="muted small home-intro">
         Skriv, hvad du har i køleskab og skab. Retterne bruger det først, og det trækkes fra prisen.
       </p>
