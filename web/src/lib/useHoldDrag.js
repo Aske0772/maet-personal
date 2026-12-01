@@ -9,14 +9,19 @@ const SLOP = 8;
 const EDGE = 72;
 const MAX_SPEED = 14;
 
+// How far into the next evening the card's middle must come before the target
+// changes: near a border the target stays, so it does not flicker back and forth.
+const HYSTERESIS = 16;
+
 // scroller: ref to the scrolling element. dayAt(y): evening under a viewport y.
 // onDrop(id, day): called while the card is still lifted, so its position can be measured.
-export function useHoldDrag({ scroller, dayAt, onDrop }) {
+// beforeTarget(): called just before the target evening changes, to measure the other cards.
+export function useHoldDrag({ scroller, dayAt, onDrop, beforeTarget }) {
   const [drag, setDrag] = useState(null); // { id, span, target }
   const gesture = useRef(null);
   const suppressClick = useRef(false);
-  const latest = useRef({ dayAt, onDrop });
-  latest.current = { dayAt, onDrop };
+  const latest = useRef({ dayAt, onDrop, beforeTarget });
+  latest.current = { dayAt, onDrop, beforeTarget };
 
   // Stops the page scrolling under a lifted card. Must be non-passive and
   // registered before the touch starts (iOS).
@@ -69,9 +74,12 @@ export function useHoldDrag({ scroller, dayAt, onDrop }) {
         const sc = scroller.current;
         const dy = g.y - g.y0 + (sc ? sc.scrollTop - g.scroll0 : 0);
         el.style.transform = `translate3d(0, ${dy}px, 0) scale(1.03)`;
-        // Aim with the card's first evening: its top edge plus half a row.
-        const day = latest.current.dayAt(g.top0 + (g.y - g.y0) + 32);
-        if (day !== g.target) {
+        // Aim with the middle of the card's first evening, and only switch once it is
+        // well inside another evening.
+        const aim = g.top0 + (g.y - g.y0) + g.half;
+        const day = latest.current.dayAt(aim);
+        if (day !== g.target && day === latest.current.dayAt(aim - HYSTERESIS) && day === latest.current.dayAt(aim + HYSTERESIS)) {
+          latest.current.beforeTarget?.();
           g.target = day;
           setDrag({ id, span, target: day });
         }
@@ -94,7 +102,9 @@ export function useHoldDrag({ scroller, dayAt, onDrop }) {
 
       const lift = () => {
         g.active = true;
-        g.top0 = el.getBoundingClientRect().top;
+        const box = el.getBoundingClientRect();
+        g.top0 = box.top;
+        g.half = box.height / Math.max(1, span) / 2;
         g.scroll0 = scroller.current?.scrollTop ?? 0;
         try { el.setPointerCapture(g.pointerId); } catch { /* pointer already gone */ }
         el.classList.add('is-lifted');
