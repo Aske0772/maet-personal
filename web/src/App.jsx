@@ -382,6 +382,13 @@ export default function App() {
             data={data} prefs={prefs} pantry={storedPrefs.pantry ?? {}} onChange={setPantry} week={week}
             carried={storedPrefs.carried} onDismissCarried={() => setPrefs((p) => ({ ...p, carried: null }))}
             onOpen={(recipe) => setSheet({ recipe, mode: 'add' })} onBack={() => setHomeCat(null)}
+            under={(
+              <LibraryView
+                data={data} prefs={prefs} plan={state.plan} week={week} cat={null} onCat={() => {}}
+                pantryCount={Object.keys(storedPrefs.pantry ?? {}).length} carried={storedPrefs.carried?.items?.length > 0}
+                onOpen={() => {}} onNew={() => {}}
+              />
+            )}
             onDeleted={(id, entry, name) => showUndo(`${name} er slettet`, () => setPantry((p) => ({ ...p, [id]: entry })))}
           />
         )}
