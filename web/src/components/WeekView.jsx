@@ -3,17 +3,19 @@ import { DishArt } from './ui.jsx';
 import { Chevron } from './icons.jsx';
 import { priceDish, suggestions, expandRecipe } from '../lib/pricing.js';
 import { kr, krSmall, updatedLabel, andList, partLabel } from '../lib/format.js';
-import { layoutWeek, weekMonday, DAY_SHORT, DAY_NAMES } from '../lib/week.js';
+import { layoutWeek, runsOf, weekMonday, DAY_SHORT, DAY_NAMES } from '../lib/week.js';
 import { useHoldDrag } from '../lib/useHoldDrag.js';
 
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide, onMove, onSuggest, onSwipe, onFree = onSwipe, onNew, onBudget, week = {} }) {
   const recipes = Object.fromEntries(data.recipes.map((r) => [r.id, r]));
-  const { starts, unplaced } = layoutWeek(plan);
-  const placed = plan.filter((p) => starts[p.id] != null);
+  const { nights, unplaced } = layoutWeek(plan);
+  const placed = plan.filter((p) => nights[p.id]);
   const taken = Array(7).fill(false);
-  for (const p of placed) for (let d = starts[p.id]; d < starts[p.id] + p.days; d++) taken[d] = true;
+  for (const p of placed) for (const d of nights[p.id]) taken[d] = true;
+  // "Ons–Tor + Lør": a dish's evenings, the ones in a row joined.
+  const whenOf = (n) => runsOf(n).map((r) => (r.len === 1 ? DAY_SHORT[r.start] : `${DAY_SHORT[r.start]}–${DAY_SHORT[r.start + r.len - 1]}`)).join(' + ');
   const evenings = taken.filter(Boolean).length;
 
   // Dates for the day labels, and which evening is tonight.
@@ -43,7 +45,8 @@ export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide
         [...gridRef.current.parentElement.querySelectorAll('[data-id]')].map((el) => [el.dataset.id, el.getBoundingClientRect()])
       );
     }
-    onMove(id, day);
+    const [itemId, from] = id.split('@');
+    onMove(itemId, from === '' ? null : Number(from), day);
   };
   useLayoutEffect(() => {
     const from = flipFrom.current;
@@ -66,6 +69,24 @@ export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide
   const { drag, bind } = useHoldDrag({ scroller, dayAt, onDrop: drop });
   const target = drag?.target != null ? Math.max(0, Math.min(drag.target, 7 - drag.span)) : null;
 
+  // A later run of a dish's evenings: the rest of what was cooked on its first evening.
+  const restCard = (item, first) => {
+    const recipe = recipes[item.recipeId];
+    if (!recipe) return null;
+    return (
+      <button type="button" className="week-item week-item--rest" onClick={() => onOpen(recipe, item)}
+        aria-label={`${recipe.title}, rester fra ${DAY_NAMES[first].toLowerCase()}. Hold nede for at flytte.`}>
+        <DishArt recipe={recipe} className="week-bg" />
+        <span className="week-shade" aria-hidden="true" />
+        <span className="week-text">
+          <span className="week-title">{recipe.title}</span>
+          <span className="muted small">Rester fra {DAY_NAMES[first].toLowerCase()}</span>
+        </span>
+        <Chevron size={18} className="muted" />
+      </button>
+    );
+  };
+
   const card = (item, start) => {
     const recipe = recipes[item.recipeId];
     if (!recipe) return null;
@@ -74,7 +95,7 @@ export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide
     const sides = (item.sides ?? []).map((id) => recipes[id]).filter(Boolean);
     const when = start == null
       ? `${item.days} ${item.days === 1 ? 'dag' : 'dage'}`
-      : item.days === 1 ? DAY_NAMES[start] : `${DAY_SHORT[start]}–${DAY_SHORT[start + item.days - 1]}`;
+      : item.days === 1 ? DAY_NAMES[start] : whenOf(nights[item.id]);
     const main = (
       <button
         type="button" className="week-item" onClick={() => onOpen(recipe, item)}
@@ -159,17 +180,20 @@ export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide
             {target != null && (
               <div className="week-drop" style={{ gridRow: `${target + 1} / span ${drag.span}` }} aria-hidden="true" />
             )}
-            {placed.map((item) => (
-              <div key={item.id} className="week-slot" style={{ gridRow: `${starts[item.id] + 1} / span ${item.days}` }} {...bind(item.id, starts[item.id], item.days)}>
-                {card(item, starts[item.id])}
+            {placed.flatMap((item) => runsOf(nights[item.id]).map((run, k) => (
+              <div
+                key={`${item.id}@${run.start}`} className="week-slot" style={{ gridRow: `${run.start + 1} / span ${run.len}` }}
+                {...bind(`${item.id}@${run.start}`, run.start, run.len)}
+              >
+                {k === 0 ? card(item, run.start) : restCard(item, nights[item.id][0])}
               </div>
-            ))}
+            )))}
           </div>
           {unplaced.length > 0 && (
             <section className="week-over" aria-label="Ikke plads i ugen">
               <h2 className="shop-group-title"><span>Ikke plads i ugen</span></h2>
               {unplaced.map((item) => (
-                <div key={item.id} className="week-slot" {...bind(item.id, null, item.days)}>{card(item, null)}</div>
+                <div key={item.id} className="week-slot" {...bind(`${item.id}@`, null, item.days)}>{card(item, null)}</div>
               ))}
               <p className="shop-group-hint">Træk en ret op på en aften, eller gør en anden ret kortere.</p>
             </section>

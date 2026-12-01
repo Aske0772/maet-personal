@@ -3,7 +3,7 @@ import { fetchWeek } from './lib/api.js';
 import { usePersistent } from './lib/persist.js';
 import { keepAdjust, shoppingList } from './lib/pricing.js';
 import { archiveWeek } from './lib/rank.js';
-import { moveItem, DAY_NAMES } from './lib/week.js';
+import { moveItem, moveRun, placeNights, DAY_NAMES } from './lib/week.js';
 import { Onboarding } from './components/Onboarding.jsx';
 import { SwipeView } from './components/SwipeView.jsx';
 import { DishDetail } from './components/DishDetail.jsx';
@@ -151,15 +151,15 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sheet]);
 
-  // day: the evening picked in the dish view, or null to take the first free one.
-  const confirm = ({ days, people, staples, day, sides = [] }) => {
+  // nights: the evenings picked in the dish view, or null to take the first free ones.
+  const confirm = ({ days, people, staples, nights, sides = [] }) => {
     const { recipe, item } = sheet;
     setState((s) => {
       const id = item?.id ?? crypto.randomUUID();
       let plan = item
         ? s.plan.map((p) => (p.id === item.id ? { ...p, days, people, staples, sides } : p))
         : [...s.plan, { id, recipeId: recipe.id, days, people, staples, sides }];
-      if (day != null) plan = moveItem(plan, id, day);
+      if (nights?.length === days) plan = placeNights(plan, id, nights);
       const seen = s.seen.includes(recipe.id) ? s.seen : [...s.seen, recipe.id];
       // Extra packs from + become the new dish's packs, as its price promised.
       const adjust = item ? s.adjust : keepAdjust(data, s.plan, plan, { stores: prefs.stores, atHome: prefs.atHome, adjust: s.adjust });
@@ -323,7 +323,7 @@ export default function App() {
             data={data} plan={state.plan} prefs={prefs} list={list} scroller={mainRef} week={week}
             onOpen={(recipe, item) => setSheet({ recipe, item, mode: 'edit' })}
             onOpenSide={(side, item) => setSheet({ recipe: side, item, mode: 'side' })}
-            onMove={(id, day) => setState((s) => ({ ...s, plan: moveItem(s.plan, id, day) }))}
+            onMove={(id, from, day) => setState((s) => ({ ...s, plan: moveRun(s.plan, id, from, day) }))}
             onSuggest={(recipe) => setSheet({ recipe, mode: 'add' })}
             onSwipe={() => setTab('swipe')} onFree={setFreeDay} onNew={() => setEditor({ course: 'main' })}
             onBudget={(budget) => setPrefs((p) => ({ ...p, budget }))}

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { layoutWeek, moveItem, weekMonday } from './week.js';
+import { layoutWeek, moveItem, moveRun, placeNights, tapNight, resizeNights, runsOf, weekMonday } from './week.js';
 
 const item = (id, days = 1, day) => (day == null ? { id, days } : { id, days, day });
 const daysOf = (plan) => Object.fromEntries(plan.map((p) => [p.id, p.day]));
@@ -51,6 +51,46 @@ describe('moveItem', () => {
   it('writes a day on every placed dish so the layout stays', () => {
     const plan = moveItem([item('a'), item('b'), item('c')], 'c', 0);
     expect(daysOf(plan)).toEqual({ c: 0, a: 2, b: 1 });
+  });
+});
+
+describe('evenings that need not follow each other', () => {
+  it('keeps a dish on Wednesday and Saturday', () => {
+    const plan = placeNights([{ id: 'a', days: 2 }, { id: 'b', days: 1 }], 'a', [2, 5]);
+    expect(layoutWeek(plan).nights).toEqual({ a: [2, 5], b: [0] });
+    expect(runsOf([2, 3, 5])).toEqual([{ start: 2, len: 2 }, { start: 5, len: 1 }]);
+  });
+
+  it('swaps the dish in the way onto the evening that was left', () => {
+    const plan = placeNights([{ id: 'a', days: 2, nights: [2, 3] }, { id: 'b', days: 1, day: 5 }], 'a', [2, 5]);
+    expect(layoutWeek(plan).nights).toEqual({ a: [2, 5], b: [3] });
+  });
+
+  it('drags one run of a dish and leaves the rest', () => {
+    const plan = moveRun([{ id: 'a', days: 2, nights: [2, 5] }], 'a', 5, 6);
+    expect(layoutWeek(plan).nights.a).toEqual([2, 6]);
+  });
+
+  it('reads an older item that only has a start day', () => {
+    expect(layoutWeek([{ id: 'a', days: 3, day: 1 }]).nights.a).toEqual([1, 2, 3]);
+  });
+});
+
+describe('the day picker', () => {
+  it('starts a run on a tapped evening and moves the latest one on a free evening', () => {
+    expect(tapNight(null, 2, 2)).toEqual([2, 3]);          // onsdag → onsdag og torsdag
+    expect(tapNight([2, 3], 2, 5)).toEqual([2, 5]);        // lørdag → torsdag rykker til lørdag
+    expect(tapNight([2, 5], 2, 5)).toEqual([5, 6]);        // tap a chosen evening: a new run from there
+    expect(tapNight([1, 2], 2, 6)).toEqual([1, 6]);
+    expect(tapNight([0, 1, 2], 3, 6)).toEqual([0, 1, 6]);
+    expect(tapNight(null, 3, 6)).toEqual([4, 5, 6]);       // runs stay inside the week
+    expect(tapNight([3], 1, 0)).toEqual([0]);
+  });
+
+  it('adds or drops evenings when the number of days changes', () => {
+    expect(resizeNights([2, 5], 3)).toEqual([2, 5, 6]);
+    expect(resizeNights([5, 6], 3)).toEqual([4, 5, 6]);
+    expect(resizeNights([2, 5, 6], 2)).toEqual([2, 5]);
   });
 });
 
