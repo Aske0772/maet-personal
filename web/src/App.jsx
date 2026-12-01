@@ -19,8 +19,9 @@ import { OwnEditor } from './components/OwnEditor.jsx';
 import { OWN, removeEverywhere, toRecipe, upsert, usedIn } from './lib/own.js';
 
 // pantry: Hjemme, { [ingredientId]: { amount, unit } }.
+// picks: the product chosen for an ingredient on the list ({ [ingredientId]: offerId }), kept between weeks.
 // sides: the tilbehør last chosen per dish ({ [recipeId]: [sideId] }), kept when a dish is closed without adding it.
-const PREFS = { onboarded: false, stores: [], people: 2, diet: 'alle', atHome: [], pantry: {}, saved: [], budget: null, sides: {} };
+const PREFS = { onboarded: false, stores: [], people: 2, diet: 'alle', atHome: [], pantry: {}, saved: [], budget: null, sides: {}, picks: {} };
 // Weekly state is tagged with the ISO week and starts fresh when the avis changes.
 // extras: products added by hand in "Tilføj vare" ({ id, store, title, price, amount, unit, kind, until, qty }).
 // plan items: { id, recipeId, days, people, staples, sides?, day? } – day 0 = Monday, see lib/week.js;
@@ -38,15 +39,18 @@ export default function App() {
   const [fetched, setData] = useState(null);
   // Mine retter og mine tilbehør: the user's own catalog, kept apart from the week.
   const [own, setOwn] = usePersistent('mad.own', OWN);
-  // The app's dishes and the user's own as one list, so prices, the week and the
-  // shopping list treat them alike.
-  const data = useMemo(
-    () => (fetched ? { ...fetched, recipes: [...fetched.recipes, ...own.recipes.map((r) => toRecipe(r, fetched.ingredients))] } : null),
-    [fetched, own]
-  );
   const [error, setError] = useState(null);
   const [waiting, setWaiting] = useState(false);
   const [storedPrefs, setPrefs] = usePersistent('mad.prefs', PREFS);
+  // The app's dishes and the user's own as one list, so prices, the week and the
+  // shopping list treat them alike; picks: the products chosen on the list.
+  const data = useMemo(
+    () => (fetched ? {
+      ...fetched, picks: storedPrefs.picks ?? {},
+      recipes: [...fetched.recipes, ...own.recipes.map((r) => toRecipe(r, fetched.ingredients))]
+    } : null),
+    [fetched, own, storedPrefs.picks]
+  );
   // "Har nok" (and the old "har hjemme" list) become normal amounts in Hjemme.
   useEffect(() => {
     if (fetched) setPrefs((p) => migratePantry(p, fetched.ingredients));
@@ -339,6 +343,12 @@ export default function App() {
             onDelete={(item) => (item.extra
               ? setState((s) => ({ ...s, extras: s.extras.filter((x) => x.id !== item.extra.id), checked: s.checked.filter((c) => c !== item.id) }))
               : skip(item))}
+            onPick={(id, offerId) => setPrefs((p) => {
+              const picks = { ...(p.picks ?? {}) };
+              if (offerId) picks[id] = offerId;
+              else delete picks[id];
+              return { ...p, picks };
+            })}
             onBackHome={(id) => setPantry((pantry) => { const next = { ...pantry }; delete next[id]; return next; })}
           />
         )}

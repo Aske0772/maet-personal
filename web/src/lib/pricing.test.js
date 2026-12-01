@@ -93,6 +93,17 @@ describe('shoppingList', () => {
     expect(list.approx).toBeGreaterThan(0);
   });
 
+  it('buys the product you picked while your stores sell it', () => {
+    const plan = [{ id: 'a', recipeId: 'risret', days: 1, people: 4, staples: [] }];
+    const auto = shoppingList(data, plan, { stores: ['lidl', 'rema'] });
+    expect(auto.groups[0].items[0].source.offer.id).toBe('l');
+    const picked = shoppingList({ ...data, picks: { ris: 'rh' } }, plan, { stores: ['lidl', 'rema'] });
+    expect(picked.groups[0].items[0].source.offer.id).toBe('rh');
+    // Not in your stores: the cheapest again.
+    const gone = shoppingList({ ...data, picks: { ris: 'rh' } }, plan, { stores: ['lidl'] });
+    expect(gone.groups[0].items[0].source.offer.id).toBe('l');
+  });
+
   it('leaves out a line taken off with the last −, until another dish needs it', () => {
     const plan = [{ id: 'a', recipeId: 'karry', days: 1, people: 4, staples: [] }];
     const full = shoppingList(data, plan, { stores: ['netto'] });

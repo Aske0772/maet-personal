@@ -75,9 +75,20 @@ const best = (candidates, need, kindOf) => {
   return { kind: kindOf(w.offer), offer: w.offer, packs: w.packs, packSize: w.offer.amount, cost: w.cost };
 };
 
+// Buying `need` units of one product.
+export function sourceFor(offer, need) {
+  const packs = packsFor(need, offer.amount);
+  return { kind: offer.kind ?? 'tilbud', offer, packs, packSize: offer.amount, cost: packs * offer.price, picked: true };
+}
+
 // Cheapest way to buy `need` units at a real price in your stores; otherwise the
 // closest real reference; otherwise an estimate.
+// data.picks: the product you chose for an ingredient ({ [ingredientId]: offerId });
+// used while it is sold in your stores, else the cheapest is taken as usual.
 export function cheapest(data, ingredientId, need, stores) {
+  const picked = data.picks?.[ingredientId];
+  const offer = picked && offersFor(data, ingredientId, stores).find((o) => o.id === picked);
+  if (offer) return sourceFor(offer, need);
   const exact = best(offersFor(data, ingredientId, stores), need, (o) => o.kind ?? 'tilbud');
   if (exact) return exact;
   const shelf = (data.offers[ingredientId] ?? []).filter((o) => o.kind === 'hylde');

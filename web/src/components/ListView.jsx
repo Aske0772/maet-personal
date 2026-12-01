@@ -1,13 +1,15 @@
-import { useState } from 'react';
-import { Check, Share, Undo } from './icons.jsx';
+import { useMemo, useState } from 'react';
+import { Check, Share, Undo, Chevron } from './icons.jsx';
+import { Sheet } from './ui.jsx';
 import { Qty } from './Qty.jsx';
-import { isExact } from '../lib/pricing.js';
-import { kr, packSize, productSize, capitalize, sourceParts, updatedLabel, qty, freeQty, isLoose } from '../lib/format.js';
+import { isExact, offersFor, sourceFor, cheapest } from '../lib/pricing.js';
+import { kr, krPrice, packSize, productSize, unitPrice, capitalize, sourceParts, updatedLabel, qty, freeQty, isLoose } from '../lib/format.js';
 import { AddItem } from './AddItem.jsx';
 import { SwipeRow, useAsking } from './SwipeRow.jsx';
 
-export function ListView({ data, list, checked, stores, countOf, onCheck, onStep, onStepProduct, onBackHome, onUnskip, onDelete }) {
+export function ListView({ data, list, checked, stores, countOf, onCheck, onStep, onStepProduct, onBackHome, onUnskip, onDelete, onPick }) {
   const [asking, setAsking] = useAsking();
+  const [choosing, setChoosing] = useState(null); // the line whose product is being chosen
   const storesById = Object.fromEntries(data.stores.map((s) => [s.id, s]));
   const [toast, setToast] = useState('');
 
@@ -52,6 +54,7 @@ export function ListView({ data, list, checked, stores, countOf, onCheck, onStep
     }
   };
 
+  const lines = list.groups.flatMap((g) => g.items).filter((i) => !i.extra);
   const empty = list.groups.length === 0 && unpriced.length === 0;
   const items = [...list.groups.flatMap((g) => g.items), ...unpriced];
   const done = items.filter((i) => checked.includes(i.id)).length;
@@ -120,7 +123,14 @@ export function ListView({ data, list, checked, stores, countOf, onCheck, onStep
                     <span className="shop-text">
                       <span className="shop-name">{nameOf(i)}</span>
                       <span className="shop-product">{[pack(i), totalOf(i), i.fromHome > 0 ? `${qty(i.fromHome, i.ing)} fra Hjemme` : ''].filter(Boolean).join(' · ')}</span>
-                      <span className={`shop-kind ${i.source.kind}`}>{store ? note : [where, note].filter(Boolean).join(' · ')}</span>
+                      <span className="shop-pick-row">
+                        <span className={`shop-kind ${i.source.kind}`}>{store ? note : [where, note].filter(Boolean).join(' · ')}</span>
+                        {!i.extra && offersFor(data, i.id, stores).length > 1 && (
+                          <button type="button" className="shop-pick" onClick={() => setChoosing(i.id)} aria-label={`Skift vare: ${nameOf(i)}`}>
+                            Skift <Chevron size={12} />
+                          </button>
+                        )}
+                      </span>
                     </span>
                     <span className="shop-side">
                       <span className="shop-price">{isExact(i.source) ? '' : 'ca. '}{kr(i.source.cost)}</span>
@@ -195,7 +205,71 @@ export function ListView({ data, list, checked, stores, countOf, onCheck, onStep
         </section>
       )}
 
+      {choosing && lines.find((l) => l.id === choosing) && (
+        <ProductPicker
+          data={data} line={lines.find((l) => l.id === choosing)} stores={stores} storesById={storesById}
+          onPick={(offerId) => { onPick(choosing, offerId); setChoosing(null); }} onClose={() => setChoosing(null)}
+        />
+      )}
+
       {toast && <div className="toast" role="status">{toast}</div>}
     </div>
+  );
+}
+
+// "Øko. hvidløg", "økologisk", "Hvidløg øko." – \b does not work before ø.
+const ORGANIC = /(^|[^a-zæøå])øko/i;
+
+// Every product of the ingredient in your stores, priced for what the list needs of
+// it, cheapest first. The one you pick is bought from now on; "Lad appen vælge"
+// goes back to the cheapest.
+function ProductPicker({ data, line, stores, storesById, onPick, onClose }) {
+  const need = Math.max(0, line.need - (line.fromHome ?? 0));
+  const auto = useMemo(() => cheapest({ ...data, picks: {} }, line.id, need, stores), [data, line.id, need, stores]);
+  const options = useMemo(
+    () => offersFor(data, line.id, stores)
+      .map((o) => sourceFor(o, need))
+      .sort((a, b) => a.cost - b.cost || a.offer.price / a.offer.amount - b.offer.price / b.offer.amount),
+    [data, line.id, need, stores]
+  );
+  const current = line.source.offer?.id;
+  const picked = !!data.picks?.[line.id] && line.source.picked;
+  return (
+    <Sheet open onClose={onClose} label={`Vælg ${line.ing.name}`}>
+      <div>
+        <h2 className="sheet-title">Vælg {line.ing.name}</h2>
+        <p className="muted small">Du skal bruge {qty(need, line.ing)}. Prisen er for det, du skal købe af varen.</p>
+      </div>
+      {picked && (
+        <button type="button" className="secondary" onClick={() => onPick(null)}>Lad appen vælge den billigste</button>
+      )}
+      <ul className="pick-list">
+        {options.map((src) => {
+          const o = src.offer;
+          const { store, note } = sourceParts(src, storesById);
+          const on = o.id === current;
+          return (
+            <li key={o.id}>
+              <button type="button" className={`pick-option ${on ? 'is-on' : ''}`} aria-pressed={on} onClick={() => onPick(o.id)}>
+                <span className="pick-main">
+                  <span className="pick-title">{o.title}</span>
+                  <span className="pick-sub">{[store, productSize(o.size, o.sizeUnit), unitPrice(o.price, o.size, o.sizeUnit)].filter(Boolean).join(' · ')}</span>
+                  <span className="pick-chips">
+                    {ORGANIC.test(o.title) && <span className="pick-chip is-eco">Øko</span>}
+                    <span className={`pick-chip ${src.kind === 'tilbud' ? 'is-tilbud' : ''}`}>{note}</span>
+                    {o.id === auto.offer?.id && <span className="pick-chip">Billigst</span>}
+                  </span>
+                </span>
+                <span className="pick-price">
+                  <strong>{kr(src.cost)}</strong>
+                  {src.packs > 1 && <small>{src.packs} × {krPrice(o.price)}</small>}
+                  {on && <span className="pick-check"><Check size={14} /></span>}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </Sheet>
   );
 }
