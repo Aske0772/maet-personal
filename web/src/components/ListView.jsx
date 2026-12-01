@@ -127,7 +127,7 @@ export function ListView({ data, list, checked, stores, countOf, onCheck, onStep
                         <span className={`shop-kind ${i.source.kind}`}>{store ? note : [where, note].filter(Boolean).join(' · ')}</span>
                         {!i.extra && offersFor(data, i.id, stores).length > 1 && (
                           <button type="button" className="shop-pick" onClick={() => setChoosing(i.id)} aria-label={`Skift vare: ${nameOf(i)}`}>
-                            Skift <Chevron size={12} />
+                            Skift <Chevron size={14} />
                           </button>
                         )}
                       </span>
