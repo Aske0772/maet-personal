@@ -8,7 +8,15 @@ export function useAsking() {
   const [asking, setAsking] = useState(null);
   useEffect(() => {
     if (!asking) return undefined;
-    const away = (e) => { if (!e.target.closest?.('.home-delete')) setAsking(null); };
+    // A tap anywhere else only takes the question back: the click that follows it
+    // must not also tick the row off or press a button under the finger.
+    const away = (e) => {
+      if (e.target.closest?.('.home-delete')) return;
+      setAsking(null);
+      const eat = (c) => { c.preventDefault(); c.stopPropagation(); };
+      document.addEventListener('click', eat, { capture: true, once: true });
+      setTimeout(() => document.removeEventListener('click', eat, true), 500);
+    };
     const esc = (e) => { if (e.key === 'Escape') setAsking(null); };
     document.addEventListener('pointerdown', away, true);
     document.addEventListener('keydown', esc);
@@ -20,8 +28,8 @@ export function useAsking() {
   return [asking, setAsking];
 }
 
-// A list row that can be swiped to the left: it fades and asks "Slet" in the
-// middle; that button removes it. label: what is removed, for screen readers.
+// A list row that can be swiped to the left: it fades and asks "Slet" at the right
+// edge, where the swipe ended; one tap on that button removes it. label: what is removed, for screen readers.
 export function SwipeRow({ className = '', label, asking, onAsk, onDelete, children }) {
   const [dx, setDx] = useState(0);
   const touch = useRef(null); // { x, y, kind } while a finger is down
@@ -44,10 +52,12 @@ export function SwipeRow({ className = '', label, asking, onAsk, onDelete, child
     if (touch.current?.kind === 'swipe' && commits(dx)) onAsk();
     touch.current = null;
     setDx(0);
+    // A swipe by finger ends without a click: forget it, so the first tap on Slet counts.
+    setTimeout(() => { swiped.current = false; }, 0);
   };
   // The finger ended on a button: that was the end of a swipe, not a press.
   const swallow = (e) => {
-    if (!swiped.current) return;
+    if (!swiped.current || e.target.closest?.('.home-delete')) return;
     swiped.current = false;
     e.preventDefault();
     e.stopPropagation();

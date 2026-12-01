@@ -1,5 +1,54 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Minus, Plus } from './icons.jsx';
+
+// Pull a bottom sheet down to close it, like a native sheet: from the handle always,
+// from the content when it is scrolled to the top. Let go past a third of the way (or
+// with a quick flick) and it closes; else it springs back.
+export function usePullDown(onClose) {
+  const ref = useRef(null);
+  const close = useRef(onClose);
+  close.current = onClose;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    let g = null; // { y, t, top, dy, on }
+    const start = (e) => {
+      if (e.touches.length !== 1) return;
+      const onHandle = !!e.target.closest?.('.sheet-handle');
+      g = { y: e.touches[0].clientY, t: Date.now(), free: onHandle || el.scrollTop <= 0, dy: 0, on: false };
+    };
+    const move = (e) => {
+      if (!g || !g.free) return;
+      const dy = e.touches[0].clientY - g.y;
+      if (!g.on && dy < 6) { if (dy < -6) g = null; return; }
+      g.on = true;
+      g.dy = Math.max(0, dy);
+      e.preventDefault(); // the sheet follows the finger instead of scrolling
+      el.style.transition = 'none';
+      el.style.transform = `translateY(${g.dy}px)`;
+    };
+    const end = () => {
+      if (!g?.on) { g = null; return; }
+      const fast = g.dy > 40 && g.dy / (Date.now() - g.t) > 0.5;
+      const gone = g.dy > Math.min(160, el.offsetHeight / 3) || fast;
+      g = null;
+      el.style.transition = 'transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1)';
+      el.style.transform = gone ? 'translateY(100%)' : '';
+      if (gone) setTimeout(() => close.current(), 160);
+    };
+    el.addEventListener('touchstart', start, { passive: true });
+    el.addEventListener('touchmove', move, { passive: false });
+    el.addEventListener('touchend', end);
+    el.addEventListener('touchcancel', end);
+    return () => {
+      el.removeEventListener('touchstart', start);
+      el.removeEventListener('touchmove', move);
+      el.removeEventListener('touchend', end);
+      el.removeEventListener('touchcancel', end);
+    };
+  }, []);
+  return ref;
+}
 
 export function Sheet({ open, onClose, children, label }) {
   useEffect(() => {
@@ -9,10 +58,15 @@ export function Sheet({ open, onClose, children, label }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onClose]);
   if (!open) return null;
+  return <SheetBody onClose={onClose} label={label}>{children}</SheetBody>;
+}
+
+function SheetBody({ onClose, label, children }) {
+  const ref = usePullDown(onClose);
   return (
     <div className="sheet-backdrop" onClick={onClose}>
       <div
-        className="sheet" role="dialog" aria-modal="true" aria-label={label}
+        ref={ref} className="sheet" role="dialog" aria-modal="true" aria-label={label}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sheet-handle" />
