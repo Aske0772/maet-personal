@@ -15,7 +15,7 @@ const LIMIT = 30;
 // "Tilføj vare": search every food item in your stores this week and put it on
 // the list yourself, for what no recipe covers (coffee, oats, a snack). The aisle
 // chips narrow the search, or show an aisle on their own.
-// countOf(product) → { n, home }: how many are on the list, also as part of a dish line.
+// countOf(product) → { n }: how many are on the list, also as part of a dish line.
 export function AddItem({ stores, storesById, ingredients, countOf, onStep }) {
   const [query, setQuery] = useState('');
   const [cat, setCat] = useState(null);
@@ -92,7 +92,7 @@ export function AddItem({ stores, storesById, ingredients, countOf, onStep }) {
       {hits.length > 0 && (
         <ul className="shop-items">
           {hits.map((i) => {
-            const { n, home } = countOf(i);
+            const { n } = countOf(i);
             const { store, note } = sourceParts({ kind: i.kind, offer: i }, storesById);
             return (
               <li key={i.id} className="shop-item">
@@ -105,7 +105,7 @@ export function AddItem({ stores, storesById, ingredients, countOf, onStep }) {
                 </span>
                 <span className="shop-price">{krPrice(i.price)}</span>
                 {n ? (
-                  <Qty n={n} label={i.title} atMin={home ? 'home' : 'remove'} accent onStep={(d) => onStep(i, d)} />
+                  <Qty n={n} label={i.title} accent onStep={(d) => onStep(i, d)} />
                 ) : (
                   <button type="button" className="add-btn" onClick={() => onStep(i, 1)} aria-label={`Tilføj ${i.title} til listen`}>
                     <Plus size={18} />
