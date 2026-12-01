@@ -91,7 +91,7 @@ export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide
     const recipe = recipes[item.recipeId];
     if (!recipe) return null;
     // Its part of the shared packs: two dishes with carrots share one bag and its price.
-    const share = list.shares[item.id] ?? priceDish(data, expandRecipe(data, recipe, item.sides), { ...item, atHome: prefs.atHome, stores: prefs.stores }).total;
+    const share = list.shares[item.id] ?? priceDish(data, expandRecipe(data, recipe, item.sides, item.added), { ...item, atHome: prefs.atHome, stores: prefs.stores }).total;
     const sides = (item.sides ?? []).map((id) => recipes[id]).filter(Boolean);
     const when = start == null
       ? `${item.days} ${item.days === 1 ? 'dag' : 'dage'}`

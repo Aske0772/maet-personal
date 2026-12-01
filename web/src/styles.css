@@ -475,6 +475,15 @@ ul, ol { margin: 0; padding: 0; }
 }
 .replace-diff.is-cheaper { color: #ffc27a; }
 .replace-cancel { width: 100%; }
+/* "Du har ændret retten", above a tilbehør opened over its dish. */
+.keep-backdrop { z-index: 38; }
+.keep-name { display: flex; flex-direction: column; gap: 6px; padding: 0 4px; font-size: 13px; font-weight: 600; opacity: 0.95; }
+.keep-name input {
+  height: 46px; padding: 0 16px; border-radius: 999px; color: #fff; font: inherit; font-size: 16px;
+  background: rgba(255, 255, 255, 0.1); border: 1px solid var(--glass-border);
+}
+.keep-name input:focus-visible { outline: 2px solid var(--accent-on-photo); outline-offset: 2px; }
+.ing-add { aspect-ratio: auto; height: 64px; flex-direction: row; gap: 8px; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .replace-sheet { background: rgba(20, 21, 24, 0.94); }
 }
@@ -725,13 +734,15 @@ ul, ol { margin: 0; padding: 0; }
 .home-carried p { margin: 0; flex: 1; }
 .home-carried-ok { min-height: 36px; padding: 0 16px; font-size: 14px; }
 .home-amount { min-width: 64px; white-space: nowrap; }
-.qty button.home-amount { width: auto; height: 30px; padding: 0 6px; border-radius: 999px; font: inherit; font-weight: 700; }
-.home-amount--edit { display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
-.home-amount--edit input {
+/* The amount between − and +, which can be typed. */
+.qty button.amount-field, .own-qty button.amount-field { width: auto; height: 30px; padding: 0 6px; border-radius: 999px; font: inherit; font-weight: 700; flex: 1; }
+.amount-field--edit { display: inline-flex; align-items: center; justify-content: center; gap: 3px; flex: 1; min-width: 0; }
+.amount-field--edit input {
   width: 52px; height: 30px; padding: 0 4px; border: 0; border-radius: 10px; background: var(--surface);
-  color: inherit; font: inherit; font-size: 16px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums;
+  color: var(--ink); font: inherit; font-size: 16px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums;
 }
-.home-amount--edit input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.amount-field--edit input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.own-qty .amount-field--edit input { background: rgba(255, 255, 255, 0.92); }
 .home-unit { height: 26px; padding: 0 10px; font-size: 12px; }
 /* Swipe a row to the left: it follows the finger a little, then fades behind a
    "Slet" button in the middle of the box. A tap anywhere else takes it back. */

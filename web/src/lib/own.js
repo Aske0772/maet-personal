@@ -30,9 +30,9 @@ export function toRecipe(own, ingredients) {
   const items = own.items.filter((x) => ingredients[x.id] && x.amount > 0);
   const diet = dietOf(items.map((x) => x.id), ingredients);
   return {
-    id: own.id, own: true, title: own.title.trim() || 'Uden navn', blurb: '', minutes: null,
-    diet, serves: Math.max(1, own.serves), emoji: EMOJI[diet], hue: hueOf(own.title), image: null, color: null,
-    source: null, tags: [], hero: [],
+    id: own.id, own: true, title: own.title.trim() || 'Uden navn', blurb: own.blurb ?? '', minutes: own.minutes ?? null,
+    diet, serves: Math.max(1, own.serves), emoji: EMOJI[diet], hue: hueOf(own.title), image: own.image ?? null, color: own.color ?? null,
+    source: own.source ?? null, tags: [], hero: [], ...(own.base ? { base: own.base } : {}),
     ...(own.course === 'side' ? { course: 'side', kind: 'eget' } : {}),
     ingredients: items.map((x) => ({ id: x.id, qty: toOwnUnit(x.amount, x.unit, ingredients[x.id]) })),
     extra: (own.free ?? []).map((name) => ({ name, amount: null, unit: null })),
@@ -70,4 +70,62 @@ export function removeEverywhere({ store, week, prefs }, id) {
 // Where a dish is in use right now, for the question before deleting.
 export function usedIn(week, id) {
   return week.plan.filter((p) => p.recipeId === id || p.sides?.includes(id)).length;
+}
+
+// Merge what was added into a list of items; the same ingredient twice becomes one line.
+function mergeItems(items, added, ingredients) {
+  const out = items.map((x) => ({ ...x }));
+  for (const x of added ?? []) {
+    const ing = ingredients[x.id];
+    if (!ing || !(x.amount > 0)) continue;
+    const at = out.find((y) => y.id === x.id);
+    if (!at) out.push({ ...x });
+    else {
+      at.amount = toOwnUnit(at.amount, at.unit, ing) + toOwnUnit(x.amount, x.unit, ing);
+      at.unit = ing.unit;
+    }
+  }
+  return out;
+}
+const mergeFree = (free, added) => [...new Set([...(free ?? []), ...(added ?? [])])];
+
+// "Ungarsk kylling à la Aske" – with a number when that name is taken.
+export function alaTitle(title, name, store) {
+  const base = `${title} à la ${name.trim()}`;
+  const taken = new Set(store.recipes.map((r) => r.title));
+  if (!taken.has(base)) return base;
+  for (let n = 2; ; n++) if (!taken.has(`${base} ${n}`)) return `${base} ${n}`;
+}
+
+// One of the app's dishes (or tilbehør) with what the user added, as a dish of their
+// own: a copy that keeps the photo, the time, the steps and where it came from.
+export function copyOf(recipe, added, name, ingredients, store) {
+  const items = recipe.ingredients
+    .filter(({ id }) => ingredients[id])
+    .map(({ id, qty }) => ({ id, amount: Math.round(qty * 100) / 100, unit: ingredients[id].unit }));
+  return {
+    id: `own-${crypto.randomUUID()}`, course: recipe.course === 'side' ? 'side' : 'main',
+    title: alaTitle(recipe.title, name, store), serves: recipe.serves,
+    items: mergeItems(items, added?.items, ingredients),
+    free: mergeFree((recipe.extra ?? []).map((x) => x.name), added?.free),
+    method: (recipe.steps ?? []).join('\n'),
+    base: recipe.base ?? recipe.id, image: recipe.image ?? null, color: recipe.color ?? null,
+    minutes: recipe.minutes ?? null, blurb: recipe.blurb ?? '', source: recipe.source ?? null
+  };
+}
+
+// What was added to one of the user's own dishes, saved into that dish.
+export function withAdded(own, added, ingredients) {
+  return { ...own, items: mergeItems(own.items, added?.items, ingredients), free: mergeFree(own.free, added?.free) };
+}
+
+// Several sets of added ingredients as one.
+export function mergeAdded(sets, ingredients) {
+  let items = [];
+  let free = [];
+  for (const a of sets) {
+    items = mergeItems(items, a?.items, ingredients);
+    free = mergeFree(free, a?.free);
+  }
+  return { items, free };
 }

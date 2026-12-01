@@ -97,7 +97,7 @@ export function carryOver(data, week, pantry = {}, fallback = {}) {
   const need = {};
   for (const item of week.plan ?? []) {
     // The dish with its tilbehør, as the list bought it.
-    const recipe = expandRecipe(data, recipes[item.recipeId], item.sides);
+    const recipe = expandRecipe(data, recipes[item.recipeId], item.sides, item.added);
     if (!recipe) continue;
     const factor = (item.people * item.days) / recipe.serves;
     for (const { id, qty } of recipe.ingredients) {
