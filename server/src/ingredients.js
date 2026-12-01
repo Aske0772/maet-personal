@@ -214,7 +214,7 @@ export const INGREDIENTS = {
   hvidloeg: {
     name: 'hvidløg', unit: 'stk', cat: 'gront', normal: [30, 12], gPerStk: 5, pcsAs: 10, label: 'fed',
     match: word('hvidløg|hvidløgsfed'),
-    not: has('smør|brød|flute|dressing|dip|sauce|pulver|granulat|salt|olie|pasta|chips|pesto|aioli|gyros|mørbrad|kotelet|flæsk|kylling|med hvidløg|/hvidløg|i chili|& urter|philadelphia|krydderolie|crouton')
+    not: has('smør|brød|flute|grissini|dressing|dip|sauce|pulver|granulat|salt|olie|pasta|chips|pesto|aioli|gyros|mørbrad|kotelet|flæsk|kylling|med hvidløg|/hvidløg|i chili|& urter|philadelphia|krydderolie|crouton')
   },
   gulerod: {
     name: 'gulerødder', unit: 'stk', cat: 'gront', normal: [12, 12], gPerStk: 85,
@@ -334,7 +334,7 @@ export const INGREDIENTS = {
   ingefaer: {
     name: 'frisk ingefær', convert: { stk: 30, density: 0.6 }, unit: 'g', cat: 'gront', normal: [100, 6],
     match: has('ingefær'),
-    not: has('marmelade|shot|juice|kage|drik|te|øl|syltet|kiks|pulver|chokolade|bolsje|ale|lemonade|stødt')
+    not: has('marmelade|shot|juice|kage|drik|te|øl|syltet|kiks|pulver|chokolade|bolsje|ale|lemon|stødt')
   },
   mango: {
     name: 'mango', unit: 'stk', cat: 'gront', normal: [1, 10], gPerStk: 350,
