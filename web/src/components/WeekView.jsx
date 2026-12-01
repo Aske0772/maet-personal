@@ -3,7 +3,7 @@ import { DishArt } from './ui.jsx';
 import { Chevron } from './icons.jsx';
 import { priceDish, suggestions, expandRecipe } from '../lib/pricing.js';
 import { kr, krSmall, updatedLabel, andList, partLabel } from '../lib/format.js';
-import { layoutWeek, runsOf, weekMonday, DAY_SHORT, DAY_NAMES } from '../lib/week.js';
+import { layoutWeek, moveRun, runsOf, weekMonday, DAY_SHORT, DAY_NAMES } from '../lib/week.js';
 import { useHoldDrag } from '../lib/useHoldDrag.js';
 
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -42,7 +42,7 @@ export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide
   const drop = (id, day) => {
     if (!reducedMotion()) {
       flipFrom.current = Object.fromEntries(
-        [...gridRef.current.parentElement.querySelectorAll('[data-id]')].map((el) => [el.dataset.id, el.getBoundingClientRect()])
+        [...gridRef.current.parentElement.querySelectorAll('[data-flip]')].map((el) => [el.dataset.flip, el.getBoundingClientRect()])
       );
     }
     const [itemId, from] = id.split('@');
@@ -52,8 +52,8 @@ export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide
     const from = flipFrom.current;
     flipFrom.current = null;
     if (!from || !gridRef.current) return;
-    for (const el of gridRef.current.parentElement.querySelectorAll('[data-id]')) {
-      const a = from[el.dataset.id];
+    for (const el of gridRef.current.parentElement.querySelectorAll('[data-flip]')) {
+      const a = from[el.dataset.flip];
       if (!a) continue;
       const b = el.getBoundingClientRect();
       const dx = a.left - b.left;
@@ -68,6 +68,37 @@ export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide
 
   const { drag, bind } = useHoldDrag({ scroller, dayAt, onDrop: drop });
   const target = drag?.target != null ? Math.max(0, Math.min(drag.target, 7 - drag.span)) : null;
+
+  // While a dish is held, the others already stand where they would go if it were
+  // let go here, and slide there as the finger moves. The held dish keeps its own place
+  // in the grid (the finger moves it).
+  const [dragItem, dragFrom] = drag ? drag.id.split('@') : [null, null];
+  const preview = target != null
+    ? layoutWeek(moveRun(plan, dragItem, dragFrom === '' ? null : Number(dragFrom), target)).nights
+    : nights;
+  const shown = (item) => (item.id === dragItem ? nights[item.id] : preview[item.id] ?? nights[item.id]);
+  const shownTaken = Array(7).fill(false);
+  for (const p of plan) if (p.id !== dragItem) for (const d of preview[p.id] ?? []) shownTaken[d] = true;
+  if (target != null) for (let d = target; d < target + drag.span; d++) shownTaken[d] = true;
+  else if (dragItem && nights[dragItem]) for (const d of nights[dragItem]) shownTaken[d] = true;
+
+  // Slide the other dishes to their new evenings whenever the target changes.
+  const placedAt = useRef({});
+  useLayoutEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    const now = {};
+    for (const el of grid.querySelectorAll('[data-flip]')) {
+      now[el.dataset.flip] = el.offsetTop;
+      const was = placedAt.current[el.dataset.flip];
+      if (!drag || el.classList.contains('is-lifted') || was == null || was === el.offsetTop || reducedMotion()) continue;
+      el.animate(
+        [{ transform: `translateY(${was - el.offsetTop}px)` }, { transform: 'none' }],
+        { duration: 220, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' }
+      );
+    }
+    placedAt.current = now;
+  });
 
   // A later run of a dish's evenings: the rest of what was cooked on its first evening.
   const restCard = (item, first) => {
@@ -96,7 +127,7 @@ export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide
     const sides = (item.sides ?? []).map((id) => recipes[id]).filter(Boolean);
     const when = start == null
       ? `${item.days} ${item.days === 1 ? 'dag' : 'dage'}`
-      : item.days === 1 ? DAY_NAMES[start] : whenOf(nights[item.id]);
+      : item.days === 1 ? DAY_NAMES[start] : whenOf(shown(item));
     const main = (
       <button
         type="button" className="week-item" onClick={() => onOpen(recipe, item)}
@@ -174,7 +205,7 @@ export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide
                 {dates[i] && <small>{i === today ? 'i dag' : `${dates[i].getDate()}.`}</small>}
               </div>
             ))}
-            {taken.map((on, i) => !on && (
+            {shownTaken.map((on, i) => !on && (
               <button key={`free-${i}`} type="button" className="week-free" style={{ gridRow: i + 1 }} onClick={() => onFree(i)} aria-label={`${DAY_NAMES[i]}: ledig aften. Find eller lav en ret.`}>
                 Ledig aften
               </button>
@@ -182,12 +213,12 @@ export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide
             {target != null && (
               <div className="week-drop" style={{ gridRow: `${target + 1} / span ${drag.span}` }} aria-hidden="true" />
             )}
-            {placed.flatMap((item) => runsOf(nights[item.id]).map((run, k) => (
+            {placed.flatMap((item) => runsOf(shown(item)).map((run, k) => (
               <div
-                key={`${item.id}@${run.start}`} className="week-slot" style={{ gridRow: `${run.start + 1} / span ${run.len}` }}
+                key={`${item.id}#${k}`} data-flip={`${item.id}#${k}`} className="week-slot" style={{ gridRow: `${run.start + 1} / span ${run.len}` }}
                 {...bind(`${item.id}@${run.start}`, run.start, run.len)}
               >
-                {k === 0 ? card(item, run.start) : restCard(item, nights[item.id][0])}
+                {k === 0 ? card(item, run.start) : restCard(item, shown(item)[0])}
               </div>
             )))}
           </div>
@@ -195,7 +226,7 @@ export function WeekView({ data, plan, prefs, list, scroller, onOpen, onOpenSide
             <section className="week-over" aria-label="Ikke plads i ugen">
               <h2 className="shop-group-title"><span>Ikke plads i ugen</span></h2>
               {unplaced.map((item) => (
-                <div key={item.id} className="week-slot" {...bind(`${item.id}@`, null, item.days)}>{card(item, null)}</div>
+                <div key={item.id} data-flip={`${item.id}#u`} className="week-slot" {...bind(`${item.id}@`, null, item.days)}>{card(item, null)}</div>
               ))}
               <p className="shop-group-hint">Træk en ret op på en aften, eller gør en anden ret kortere.</p>
             </section>
